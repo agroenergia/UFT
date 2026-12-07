@@ -70,7 +70,7 @@ const RESEARCHERS = [
   {name: 'Valci Ferreira Victor', line: 'Tecnologia e Inovação em Agroenergia Digital', lattes: ''}
 ];
 
-const SLIDE_IDS = ['sec-visao-geral', 'sec-semestres', 'sec-linhas', 'sec-pesquisadores'];
+const SLIDE_IDS = ['sec-visao-geral', 'sec-semestres', 'sec-linhas', 'sec-pesquisadores', 'sec-gestao-capes', 'sec-auditoria-ia'];
 
 const state = {
   lineId: 'all',
