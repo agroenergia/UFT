@@ -1,7 +1,5 @@
-// RigorAtlas Home — Vitrine Diamante (Bento Grid), Smart Chips, Ctrl+K, Calculadora APC & Shortlist
+// RigorAtlas Home — Vitrine (>50%, Bioenergia prioritária, Nacionais & APC R$), Smart Chips, Ctrl+K & Shortlist
 const SHORTLIST_KEY = 'rigoratlas_shortlist_v1';
-const USD_TO_BRL = 5.5;
-const AVG_APC_USD = 2200;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +18,22 @@ function isCapes(r) {
 function isDiamante(r) {
   const m = String(r.modeloCusto || '').toLowerCase();
   const c = String(r.custo || '').toLowerCase();
-  return r.apcBRL === 0 || m.includes('diamante') || m.includes('gratuit') || c.includes('sem apc');
+  return r.apcBRL === 0 || m.includes('diamante') || m.includes('gratuit') || c.includes('sem apc') || c.includes('sem taxas');
+}
+
+function isNacional(r) {
+  const orig = String(r.origem || '').toLowerCase();
+  const idm = String(r.idioma || '').toLowerCase();
+  const cust = String(r.custo || '').toLowerCase();
+  return orig.includes('brasil') || idm.includes('portugu') || cust.includes('r$');
+}
+
+function bioScore(r) {
+  const text = `${r.area || ''} ${r.titulo || ''} ${r.alinhamento || ''} ${r.escopo || ''}`.toLowerCase();
+  let score = 0;
+  if (/bioener|agroener|biocombust|biomass|bioprocess|biodiesel|bioetanol|biog[áa]s/.test(text)) score += 3;
+  if (/energia|energy|fuel|sustentab|biotecnolog|agronom|agrotec|agricult/.test(text)) score += 2;
+  return score;
 }
 
 function getEstrato(r) {
@@ -45,51 +58,71 @@ function saveShortlist() {
   renderShortlistDrawer();
 }
 
+function formatApcLine(r) {
+  if (isDiamante(r)) return 'APC: R$ 0,00 (Gratuita)';
+  if (r.apcBRL != null && Number(r.apcBRL) > 0) return `APC: R$ ${Number(r.apcBRL).toLocaleString('pt-BR')}`;
+  const c = String(r.custo || '').trim();
+  if (c) return c.length > 68 ? c.slice(0, 65) + '…' : c;
+  return 'Consultar portal';
+}
+
 function renderBentoGrid() {
   const grid = $('bento-cards-grid');
   if (!grid || !allJournals.length) return;
 
+  // Regulamento da capa: apenas periódicos com escore > 50% e priorização silenciosa por Bioenergia/Energia
+  const eligible = allJournals.filter(r => Number(r.maiorPercentil) > 50);
+
   let items = [];
   if (activeTab === 'diamante') {
-    items = allJournals.filter(isDiamante).sort((a, b) => (b.maiorPercentil || 0) - (a.maiorPercentil || 0)).slice(0, 6);
-  } else if (activeTab === 'rapidas') {
-    items = allJournals
-      .filter(r => isDiamante(r) || isCapes(r))
-      .sort((a, b) => (Number(a.prazoPublicacaoDias || 180) - Number(b.prazoPublicacaoDias || 180)))
+    items = eligible
+      .filter(r => isDiamante(r) || (isCapes(r) && bioScore(r) > 0))
+      .sort((a, b) => (isDiamante(b) ? 1 : 0) - (isDiamante(a) ? 1 : 0) || bioScore(b) - bioScore(a) || (b.maiorPercentil || 0) - (a.maiorPercentil || 0))
+      .slice(0, 6);
+  } else if (activeTab === 'nacionais') {
+    items = eligible
+      .filter(isNacional)
+      .sort((a, b) => (isDiamante(b) ? 1 : 0) - (isDiamante(a) ? 1 : 0) || bioScore(b) - bioScore(a) || (b.maiorPercentil || 0) - (a.maiorPercentil || 0))
       .slice(0, 6);
   } else {
-    items = allJournals
-      .filter(r => isCapes(r))
-      .sort((a, b) => (Number(b.maiorPercentil || 0) - Number(a.maiorPercentil || 0)))
+    items = eligible
+      .filter(isCapes)
+      .sort((a, b) => bioScore(b) - bioScore(a) || (b.maiorPercentil || 0) - (a.maiorPercentil || 0))
       .slice(0, 6);
   }
 
   grid.innerHTML = items.map((r, idx) => {
     const diam = isDiamante(r);
+    const nac = isNacional(r);
     const est = getEstrato(r);
     const cs = r.citescore != null ? r.citescore : '—';
     const pct = r.maiorPercentil != null ? `${r.maiorPercentil}%` : '—';
     const saved = shortlist.has(r.id);
     const featuredClass = idx === 0 ? 'bento-card bento-featured' : 'bento-card';
 
+    let badge = '<span class="bento-badge capes">🏛️ Isento CAPES PADICT</span>';
+    if (diam) badge = '<span class="bento-badge diamante">💎 Diamante · APC R$ 0,00</span>';
+    else if (nac) badge = '<span class="bento-badge capes" style="background:#fef3c7;color:#92400e">🇧🇷 Nacional · APC em R$</span>';
+
     return `
       <article class="${featuredClass}">
         <div class="bento-card-top">
-          <span class="bento-badge ${diam ? 'diamante' : 'capes'}">${diam ? '💎 Diamante · APC R$ 0,00' : '🏛️ Isento CAPES PADICT'}</span>
+          ${badge}
           <span class="bento-issn tabular-nums">${esc(r.issn || 'ISSN —')}</span>
         </div>
         <h3 class="bento-title">${esc(r.titulo)}</h3>
-        <p class="bento-pub">${esc(r.editora || 'Editora científica auditada')}</p>
+        <p class="bento-pub">${esc(r.editora || r.area || 'Periódico científico auditado')}</p>
         <div class="bento-metrics tabular-nums">
           <div><span>Estrato</span><strong>${esc(est)}</strong></div>
           <div><span>CiteScore</span><strong>${esc(cs)}</strong></div>
           <div><span>Percentil</span><strong>${esc(pct)}</strong></div>
         </div>
+        <p class="bento-apc-line" style="margin:0;font-size:.8rem;color:#334155"><strong>Custo:</strong> ${esc(formatApcLine(r))}</p>
         <div class="bento-signals">
-          ${diam ? '<span class="sig-pill">DOAJ / Diamante ✓</span>' : ''}
+          ${nac ? '<span class="sig-pill">Brasil / PT ✓</span>' : ''}
           ${r.indexacaoScopus || r.citescore != null ? '<span class="sig-pill">Scopus ✓</span>' : ''}
           ${r.indexacaoWos || r.fatorImpacto != null ? '<span class="sig-pill">WoS ✓</span>' : ''}
-          <span class="sig-pill">Auditado ✓</span>
+          <span class="sig-pill">&gt; 50% ✓</span>
         </div>
         <div class="bento-actions">
           ${r.url ? `<a class="bento-cta" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Ver Escopo &amp; Submeter ↗</a>` : ''}
@@ -104,26 +137,17 @@ function renderShortlistDrawer() {
   if (!wrap) return;
   const savedItems = allJournals.filter(r => shortlist.has(r.id));
   if (!savedItems.length) {
-    wrap.innerHTML = '<p style="color:#475569;font-size:.9rem">Nenhum periódico salvo ainda. Clique em <strong>☆ Salvar</strong> nos cards da vitrine.</p>';
+    wrap.innerHTML = '<p style="color:#475569;font-size:.9rem">Nenhum periódico salvo ainda. Clique em <strong>☆ Salvar</strong> nos cards da vitrine ou catálogo.</p>';
     return;
   }
   wrap.innerHTML = savedItems.map(r => `
     <div class="shortlist-item">
       <div>
         <strong>${esc(r.titulo)}</strong>
-        <div style="font-size:.8rem;color:#475569">${esc(r.issn || '')} · Estrato ${esc(getEstrato(r))} · ${isDiamante(r) ? 'Diamante (APC R$ 0)' : 'Acordo CAPES'}</div>
+        <div style="font-size:.8rem;color:#475569">${esc(r.issn || '')} · Estrato ${esc(getEstrato(r))} · ${esc(formatApcLine(r))}</div>
       </div>
       <button type="button" class="shortlist-remove" data-home-remove="${r.id}" aria-label="Remover">✕</button>
     </div>`).join('');
-}
-
-function updateApcCalculator() {
-  const n = Number($('calc-articles-input')?.value || 5);
-  const usd = n * AVG_APC_USD;
-  const brl = usd * USD_TO_BRL;
-  if ($('calc-articles-val')) $('calc-articles-val').textContent = n;
-  if ($('calc-savings-brl')) $('calc-savings-brl').textContent = brl.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  if ($('calc-savings-usd')) $('calc-savings-usd').textContent = `(~USD ${usd.toLocaleString('pt-BR')} evitados em taxas APC)`;
 }
 
 function triggerSmartSearch(queryKey) {
@@ -153,7 +177,6 @@ async function initHomeGrowth() {
 
   renderBentoGrid();
   saveShortlist();
-  updateApcCalculator();
 
   document.querySelectorAll('.bento-tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -194,9 +217,9 @@ async function initHomeGrowth() {
   $('home-shortlist-export')?.addEventListener('click', () => {
     const rows = allJournals.filter(r => shortlist.has(r.id));
     if (!rows.length) return;
-    const lines = ['Titulo;ISSN;Editora;Estrato;CiteScore;Enquadramento'];
+    const lines = ['Titulo;ISSN;Editora;Estrato;CiteScore;Custo'];
     for (const r of rows) {
-      lines.push(`"${r.titulo}";"${r.issn || ''}";"${r.editora || ''}";"${getEstrato(r)}";${r.citescore ?? ''};"${isDiamante(r) ? 'Diamante APC Zero' : 'CAPES PADICT'}"`);
+      lines.push(`"${r.titulo}";"${r.issn || ''}";"${r.editora || ''}";"${getEstrato(r)}";${r.citescore ?? ''};"${formatApcLine(r)}"`);
     }
     const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
@@ -205,8 +228,6 @@ async function initHomeGrowth() {
     a.click();
     URL.revokeObjectURL(a.href);
   });
-
-  $('calc-articles-input')?.addEventListener('input', updateApcCalculator);
 
   document.querySelectorAll('.smart-chip').forEach(ch => {
     ch.addEventListener('click', () => triggerSmartSearch(ch.getAttribute('data-smart-query')));
