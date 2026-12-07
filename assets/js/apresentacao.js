@@ -12,39 +12,39 @@ const YEARS = Array.from({length: 5}, (_, i) => CURRENT_YEAR - 4 + i);
 const RESEARCH_LINES = [
   {
     id: 'all',
-    short: 'Todas as linhas',
-    name: 'Panorama Integrado — Agroenergia Digital & Biocombustíveis',
-    query: 'bioenergy OR biofuel OR biomass OR "digital agriculture" OR agroenergy',
-    crossrefQuery: 'bioenergy biofuel biomass digital agriculture',
+    short: 'Panorama Nacional',
+    name: 'Panorama Nacional Integrado — Produção Científica & Acesso Aberto',
+    query: 'sustainability OR "machine learning" OR bioeconomy OR "digital transformation"',
+    crossrefQuery: 'sustainability machine learning bioeconomy digital transformation',
     color: '#15803d',
-    desc: 'Visão consolidada das produções científicas internacionais nos eixos de bioenergia, biocombustíveis, sustentabilidade e agricultura digital.'
+    desc: 'Visão consolidada da produção científica em grandes áreas estratégicas de pós-graduação e inovação.'
   },
   {
     id: 'sustentabilidade',
-    short: 'Sustentabilidade & Sistemas',
-    name: 'Linha I — Sustentabilidade de Arranjos Produtivos e Sistemas Agroenergéticos',
-    query: '(bioenergy OR agroenergy OR biomass) AND (sustainability OR "life cycle" OR carbon OR bioeconomy)',
-    crossrefQuery: 'bioenergy sustainability life cycle carbon bioeconomy',
+    short: 'Ciências Ambientais & Bioeconomia',
+    name: 'Eixo I — Ciências Ambientais, Sustentabilidade & Bioeconomia',
+    query: '(sustainability OR bioeconomy OR climate OR biodiversity) AND ("life cycle" OR carbon OR environment)',
+    crossrefQuery: 'sustainability bioeconomy climate biodiversity carbon',
     color: '#15803d',
-    desc: 'Bioeconomia, balanço de carbono, culturas energéticas, manejo sustentável do solo e avaliação de ciclo de vida.'
+    desc: 'Bioeconomia, balanço de carbono, recursos hídricos, mudanças climáticas e avaliação de ciclo de vida.'
   },
   {
     id: 'bioprocessos',
-    short: 'Bioprocessos & Biocombustíveis',
-    name: 'Linha II — Bioprocessos para Obtenção de Biocombustíveis',
-    query: '(biofuel OR bioethanol OR biodiesel OR biogas) AND (fermentation OR pyrolysis OR lignocellulosic OR biomass)',
-    crossrefQuery: 'biofuel bioethanol biodiesel biogas fermentation pyrolysis biomass',
+    short: 'Engenharias & Processos',
+    name: 'Eixo II — Engenharias, Energia & Processos Sustentáveis',
+    query: '(energy OR materials OR bioprocess OR fermentation) AND (optimization OR efficiency OR renewable)',
+    crossrefQuery: 'renewable energy materials bioprocess optimization efficiency',
     color: '#0e7490',
-    desc: 'Etanol 1G/2G, biodiesel, biogás, pirólise, hidrólise enzimática, fermentação e conversão termoquímica de biomassa.'
+    desc: 'Energias renováveis, novos materiais, bioprocessos, eficiência industrial e conversão sustentável.'
   },
   {
     id: 'digital',
-    short: 'Tecnologia & Agroenergia Digital',
-    name: 'Linha III — Tecnologia e Inovação em Agroenergia Digital',
-    query: '("digital agriculture" OR "precision agriculture" OR "smart farming") AND ("machine learning" OR IoT OR "remote sensing" OR biomass OR bioenergy)',
-    crossrefQuery: 'digital agriculture precision agriculture machine learning remote sensing bioenergy',
+    short: 'Computação, IA & Dados',
+    name: 'Eixo III — Computação, Inteligência Artificial & Ciência de Dados',
+    query: '("machine learning" OR "artificial intelligence" OR "data science") AND (governance OR healthcare OR agriculture OR education)',
+    crossrefQuery: 'machine learning artificial intelligence data science governance',
     color: '#b45309',
-    desc: 'Agricultura digital, inteligência artificial, sensores IoT, sensoriamento remoto por drones/satélites e otimização energética.'
+    desc: 'Inteligência artificial aplicada, ciência de dados, governança digital, IoT e sistemas de apoio à decisão.'
   }
 ];
 
