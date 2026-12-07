@@ -678,7 +678,7 @@ function renderAuditResult(result) {
         </div>
         <div>
           <h3>Diagnóstico de Rigor da Escrita (Prevenção de Desk Rejection)</h3>
-          <p class="pre-audit-sub">Auditoria baseada em critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Workers AI' : '· Regras Editoriais'}.</p>
+          <p class="pre-audit-sub">Auditoria baseada em critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Análise Editorial' : '· Regras Editoriais'}.</p>
         </div>
       </div>
 
@@ -697,7 +697,7 @@ function renderAuditResult(result) {
         <h4>Sugestões Práticas de Reescrita</h4>
         <ul>${result.rewriteSuggestions.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         <p class="pre-audit-citations"><strong>Sinais de Referências Citadas:</strong> ${esc(result.citationSignals)}</p>
-        ${result.aiRawProse ? `<details class="pre-audit-prose-details"><summary>Ver parecer completo da Workers AI</summary><p class="pre-audit-prose">${esc(result.aiRawProse)}</p></details>` : ''}
+        ${result.aiRawProse ? `<details class="pre-audit-prose-details"><summary>Ver parecer editorial completo</summary><p class="pre-audit-prose">${esc(result.aiRawProse)}</p></details>` : ''}
       </div>
 
       <div class="pre-audit-checklist">
@@ -790,7 +790,7 @@ async function handleAuditSubmit() {
       }
     }
 
-    if (statusEl) statusEl.textContent = 'Etapa 2/2: Executando Auditoria Pré-Submissão na Workers AI…';
+    if (statusEl) statusEl.textContent = 'Etapa 2/2: Executando auditoria pré-submissão e cruzamento editorial…';
     const prompt = buildAuditPrompt(sanitized, designKey, expectationKey, finalPool.map(x => x.compact));
 
     let aiAnswer = '';
