@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RigorAtlas | Escolha sua revista com rigor científico</title>
-<meta name="description" content="Encontre e compare revistas em agroenergia, sustentabilidade e tecnologias digitais. Consulte indicadores, idiomas, custos e tire dúvidas com o assistente do RigorAtlas.">
+<meta name="description" content="Descubra periódicos científicos gratuitos (Acesso Aberto Diamante / APC Zero) e elegíveis aos Acordos CAPES PADICT. Compare indicadores Scopus®, Web of Science™ e DOAJ no RigorAtlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
@@ -13,15 +13,16 @@
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand-lockup" href="#inicio" aria-label="RigorAtlas — início"><img class="brand-logo" src="assets/img/logo-rigoratlas.svg?v=20261124" alt="Símbolo do RigorAtlas: lupa, globo e folhas verdes"><span class="brand-text"><strong>Rigor<span>Atlas</span></strong><small>Bioenergia &amp; Pesquisa Científica</small></span></a>
+    <a class="brand-lockup" href="#inicio" aria-label="RigorAtlas — início"><img class="brand-logo" src="assets/img/logo-rigoratlas.svg?v=20261124" alt="Símbolo do RigorAtlas: lupa, globo e folhas verdes"><span class="brand-text"><strong>Rigor<span>Atlas</span></strong><small>Acesso Aberto Diamante &amp; BI</small></span></a>
     <form id="ai-search-form" class="header-search" role="search">
       <label class="sr-only" for="ai-question">Pesquise por tema do artigo, nome da revista, ISSN, editora ou área científica</label>
       <div class="search-field-group">
-        <input id="ai-question" type="search" maxlength="1500" placeholder="Busque tema (bioenergia, IA), revista (Bragantia), ISSN ou editora" title="Pesquise por tema da pesquisa, nome da revista, ISSN, editora ou área científica" aria-describedby="search-hint-text" autocomplete="off">
-        <span id="search-hint-text" class="search-hint">Sugestões: <strong>tema do artigo</strong> (biomassa, glicose, sensores) · <strong>revista</strong> (Bragantia) · <strong>ISSN</strong> · <strong>editora</strong></span>
+        <input id="ai-question" type="search" maxlength="1500" placeholder="Busque tema, revista, ISSN ou editora (Ctrl+K)" title="Pesquise por tema da pesquisa, nome da revista, ISSN, editora ou área científica" aria-describedby="search-hint-text" autocomplete="off">
+        <span id="search-hint-text" class="search-hint">Atalho <strong>Ctrl+K</strong> · <strong>ISSN</strong> · <strong>Diamante (APC Zero)</strong> · <strong>Acordos CAPES</strong></span>
       </div>
       <div class="header-actions">
         <button type="submit" id="ai-search-button" aria-label="Pesquisar revistas">Pesquisar</button>
+        <button type="button" id="home-shortlist-btn" class="home-shortlist-btn" aria-label="Abrir lista salva">★ Shortlist (<span id="home-shortlist-count">0</span>)</button>
       </div>
     </form>
   </div>
@@ -55,15 +56,26 @@
 <main id="inicio">
 <section class="intro discovery-banner" aria-labelledby="banner-title">
   <div class="banner-copy">
-    <p class="banner-kicker"><span aria-hidden="true"></span> CIÊNCIA COM DIREÇÃO · BIOENERGIA &amp; RIGOR EDITORIAL</p>
-    <h1 id="banner-title">Encontre a <em>revista certa</em> para publicar sua pesquisa.</h1>
-    <p class="banner-lead">Compare periódicos auditados com indicadores Scopus® e Web of Science™, Acordos CAPES e dados científicos em tempo real.</p>
+    <p class="banner-kicker"><span aria-hidden="true"></span> ACESSO ABERTO DIAMANTE · APC ZERO &amp; RIGOR EDITORIAL</p>
+    <h1 id="banner-title">Publique em Periódicos Qualificados com <em class="apc-zero-highlight">APC Zero</em>.</h1>
+    <p class="banner-lead">Descubra revistas científicas 100% gratuitas (Acesso Aberto Diamante) e elegíveis aos Acordos CAPES PADICT, com métricas Scopus®, Web of Science™ e verificação no DOAJ.</p>
+    <div class="hero-smart-chips" role="group" aria-label="Filtros rápidos de busca">
+      <button type="button" class="smart-chip featured-chip" data-smart-query="diamante">💎 100% Gratuito / Diamante</button>
+      <button type="button" class="smart-chip" data-smart-query="capes">🏛️ Isento via CAPES PADICT</button>
+      <button type="button" class="smart-chip" data-smart-query="a1">📊 Estrato A1 / A2</button>
+      <button type="button" class="smart-chip" data-smart-query="rapida">⚡ Decisão Rápida</button>
+    </div>
     <div class="banner-actions">
-      <a class="banner-primary" href="#revistas">Explorar catálogo <span aria-hidden="true">↗</span></a>
-      <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Apresentação Ao Vivo</a>
+      <a class="banner-primary" href="#vitrine-diamante">Ver revistas gratuitas <span aria-hidden="true">↓</span></a>
+      <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Painel BI Ao Vivo</a>
       <button type="button" id="hero-play-btn" class="banner-secondary">▶ Guia em vídeo</button>
     </div>
-    <div class="banner-prompts" aria-label="Dúvidas frequentes"><span>Atalhos rápidos:</span><a href="#faq-portugues">Aceita português?</a><a href="#faq-sem-taxa">Sem taxa?</a><a href="#faq-combina">Meu artigo combina?</a></div>
+    <div class="hero-routing" aria-label="Trilhas por objetivo">
+      <span class="routing-label">Seu objetivo:</span>
+      <a href="#vitrine-diamante" class="route-pill" data-route="diamante">Quero publicar sem pagar taxas</a>
+      <a href="#revistas" class="route-pill" data-route="capes">Tenho vínculo IFES (CAPES)</a>
+      <a href="apresentacao.html" class="route-pill">Gestão de PPG / Power BI ↗</a>
+    </div>
   </div>
   <div id="apresentacao" class="banner-video-hero" aria-labelledby="hero-video-title">
     <div class="hero-video-head">
@@ -90,6 +102,40 @@
     <p id="featured-criteria" class="featured-criteria">Seleção por faixas de percentil CiteScore™ acima de 50% (faixa inicial, 75% e 99%).</p>
     <div id="featured-journals" class="featured-journals" aria-describedby="featured-criteria"><p>Carregando destaques do catálogo…</p></div>
     <noscript><p>Ative o JavaScript para carregar os destaques e filtros.</p></noscript>
+  </div>
+</section>
+<section id="vitrine-diamante" class="bento-showcase site-stage" aria-label="Vitrine de periódicos gratuitos e calculadora de economia">
+  <div class="bento-head">
+    <div>
+      <span class="eyebrow">VITRINE VIVA · ACESSO ABERTO DIAMANTE &amp; CAPES</span>
+      <h2>Periódicos Gratuitos Auditados (APC = R$ 0,00)</h2>
+      <p class="bento-sub">Seleção instantânea sem taxa de submissão ou publicação, com sinais anti-predatórios e métricas normalizadas.</p>
+    </div>
+    <div class="bento-tabs" role="tablist" aria-label="Recortes da vitrine">
+      <button type="button" class="bento-tab active" data-bento-tab="diamante">💎 Diamante (APC Zero)</button>
+      <button type="button" class="bento-tab" data-bento-tab="rapidas">⚡ Decisão Rápida</button>
+      <button type="button" class="bento-tab" data-bento-tab="impacto">📊 Top Impacto CAPES</button>
+    </div>
+  </div>
+  <div id="bento-cards-grid" class="bento-cards-grid" aria-live="polite">
+    <div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div>
+  </div>
+
+  <div class="apc-calc-card" aria-label="Calculadora de economia de APC">
+    <div class="apc-calc-info">
+      <span class="eyebrow">SIMULADOR ORÇAMENTÁRIO (IFES / PPG)</span>
+      <h3>Calculadora de Economia de APC</h3>
+      <p>Estime quanto seu pesquisador ou Programa de Pós-Graduação economiza ao priorizar rotas <strong>Diamante</strong> ou <strong>Acordos CAPES PADICT</strong> frente à média comercial (~USD 2.200/artigo).</p>
+    </div>
+    <div class="apc-calc-controls">
+      <label for="calc-articles-input">Artigos previstos/ano: <strong id="calc-articles-val" class="tabular-nums">5</strong></label>
+      <input type="range" id="calc-articles-input" min="1" max="30" value="5">
+      <div class="apc-calc-result">
+        <span>Economia anual estimada:</span>
+        <strong id="calc-savings-brl" class="tabular-nums">R$ 60.500,00</strong>
+        <small id="calc-savings-usd" class="tabular-nums">(~USD 11.000 evitados em taxas APC)</small>
+      </div>
+    </div>
   </div>
 </section>
 <section id="tech-telemetry" class="tech-telemetry site-stage" aria-label="Painel gráfico e indicadores do catálogo">
@@ -423,9 +469,24 @@
   <a href="#apresentacao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg><span>Vídeos</span></a>
   <a class="mobile-nav-whatsapp" href="https://wa.me/5548996390391?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20portal%20RigorAtlas." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (48) 99639-0391"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.9a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 11.9z"/><path d="M9.4 8.8c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2.6 1 3.2.8 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4s-1.9-.9-2.2-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2z"/></svg><span>WhatsApp</span></a>
 </nav>
+<aside id="home-shortlist-drawer" class="home-shortlist-drawer" aria-label="Gaveta de curadoria pessoal" aria-hidden="true">
+  <div class="shortlist-head">
+    <div>
+      <h2>★ Minha Shortlist de Submissão</h2>
+      <p>Salva localmente no navegador e sincronizada com o Painel BI.</p>
+    </div>
+    <button type="button" id="home-shortlist-close" class="shortlist-close" aria-label="Fechar shortlist">✕</button>
+  </div>
+  <div id="home-shortlist-items" class="shortlist-items"></div>
+  <div class="shortlist-foot">
+    <button type="button" id="home-shortlist-export" class="banner-primary" style="width:100%">⬇ Exportar Shortlist (CSV)</button>
+    <a href="apresentacao.html" class="banner-accent-live" style="width:100%;justify-content:center;margin-top:8px">Abrir no Painel BI ↗</a>
+  </div>
+</aside>
 <script type="module" src="assets/js/app.js?v=20261124nat7"></script>
 <script type="module" src="assets/js/accessibility.js?v=20261124nat7"></script>
 <script type="module" src="assets/js/contact.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/visitor-tracker.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
-<script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script></body></html>
+<script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
+<script type="module" src="assets/js/home-growth.js?v=20261207"></script></body></html>
