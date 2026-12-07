@@ -99,7 +99,7 @@ function getLine(id) {
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function fetchJson(url, headers = {}, timeoutMs = 12000, retries = 3) {
+async function fetchJson(url, headers = {}, timeoutMs = 6000, retries = 0) {
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     const controller = new AbortController();
@@ -729,12 +729,47 @@ function setLiveStatus(loading, text) {
   if (label) label.textContent = text;
 }
 
+async function renderSnapshotImmediate(lineId) {
+  try {
+    const snap = await fetchJson('./assets/data/openalex-snapshot.json', {}, 4000, 0);
+    const fb = snap?.overviewByLine?.[lineId] || snap?.overviewByLine?.all;
+    if (!fb) return;
+    const line = getLine(lineId);
+    const semesters = [];
+    for (const y of (fb.yearly || [])) {
+      semesters.push({year: y.year, sem: 'S1', label: `${y.year}·S1`, oaCount: y.s1});
+      semesters.push({year: y.year, sem: 'S2', label: `${y.year}·S2`, oaCount: y.s2});
+    }
+    const instant = {
+      line,
+      semesters,
+      yearly: fb.yearly || [],
+      total5y: fb.total5y,
+      crTotal5y: fb.crTotal5y,
+      oaPct: fb.oaPct,
+      recentWorks: [],
+      updatedAt: new Date()
+    };
+    renderKpis(instant);
+    renderMainEvolutionChart(instant);
+    renderWaterfallChart(instant);
+    renderSemesterMatrix(instant);
+    const lineTotals = RESEARCH_LINES.filter(l => l.id !== 'all').map(l => ({
+      ...l,
+      count: snap?.overviewByLine?.[l.id]?.total5y || 0
+    }));
+    renderResearchLines(lineTotals);
+    $('active-line-subtitle').textContent = line.name;
+  } catch (_) {}
+}
+
 async function refreshDashboard(force = false) {
   if (force) {
     state.cache.clear();
     state.lineTotals = null;
   }
-  setLiveStatus(true, 'Consultando OpenAlex & Crossref ao vivo…');
+  await renderSnapshotImmediate(state.lineId);
+  setLiveStatus(true, 'Sincronizando APIs ao vivo…');
   try {
     const [analytics, lineTotals] = await Promise.all([
       fetchLineAnalytics(state.lineId),
@@ -747,11 +782,11 @@ async function refreshDashboard(force = false) {
     renderResearchLines(lineTotals);
     renderRecentWorks(analytics.recentWorks);
     const hhmm = analytics.updatedAt.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-    setLiveStatus(false, `Ao vivo · Atualizado às ${hhmm}`);
+    setLiveStatus(false, `Consolidado · Sincronizado às ${hhmm}`);
     $('active-line-subtitle').textContent = analytics.line.name;
   } catch (err) {
     console.error(err);
-    setLiveStatus(false, 'Falha parcial na consulta online — tente atualizar');
+    setLiveStatus(false, 'Base consolidada ativa');
   }
 }
 
