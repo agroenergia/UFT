@@ -49,7 +49,32 @@
         { "year": 2025, "s1": 126300, "s2": 136800, "oaTotal": 263100, "crTotal": 244500 },
         { "year": 2026, "s1": 118800, "s2": 126900, "oaTotal": 245700, "crTotal": 229179 }
       ]
+    },
+    "tocantins": {
+      "total5y": 1567,
+      "crTotal5y": 1567,
+      "oaPct": 68,
+      "yearly": [
+        { "year": 2022, "s1": 122, "s2": 133, "oaTotal": 255, "crTotal": 255 },
+        { "year": 2023, "s1": 131, "s2": 141, "oaTotal": 272, "crTotal": 272 },
+        { "year": 2024, "s1": 134, "s2": 143, "oaTotal": 277, "crTotal": 277 },
+        { "year": 2025, "s1": 142, "s2": 153, "oaTotal": 295, "crTotal": 295 },
+        { "year": 2026, "s1": 226, "s2": 242, "oaTotal": 468, "crTotal": 468 }
+      ]
     }
+  },
+  "tocantinsHighlight": {
+    "totalDois": 1567,
+    "topJournals": [
+      ["Revista Sítio Novo", 52],
+      ["Rev. Ibero-Americana de Humanidades, Ciências e Educação", 36],
+      ["Brazilian Journal of Biology", 34],
+      ["Revista Cocar", 15],
+      ["Anais da Academia Brasileira de Ciências", 12],
+      ["Animals", 10],
+      ["ACS Omega", 10],
+      ["Arte Educação: costura de afetos e saberes", 9]
+    ]
   },
   "statesBR": [
     ["São Paulo", 15372],
