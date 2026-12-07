@@ -357,7 +357,9 @@ function heuristicStageA(text, designKey) {
 }
 
 function extractJsonObject(raw) {
-  if (!raw || typeof raw !== 'string') return null;
+  if (!raw) return null;
+  if (typeof raw === 'object') return raw;
+  if (typeof raw !== 'string') return null;
   const cleaned = raw.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
   const start = cleaned.indexOf('{');
   const end = cleaned.lastIndexOf('}');
@@ -380,9 +382,12 @@ function extractProseBullets(raw) {
 }
 
 function buildFinalResult(aiRawAnswer, manuscriptText, designKey, expectationKey, top15Entries) {
+  const rawStr = typeof aiRawAnswer === 'string'
+    ? aiRawAnswer.trim()
+    : (aiRawAnswer && typeof aiRawAnswer === 'object' ? JSON.stringify(aiRawAnswer) : '');
   const fallback = heuristicStageA(manuscriptText, designKey);
   const parsed = extractJsonObject(aiRawAnswer) || {};
-  const proseBullets = !parsed.rewriteSuggestions ? extractProseBullets(aiRawAnswer) : [];
+  const proseBullets = !parsed.rewriteSuggestions ? extractProseBullets(rawStr) : [];
   const byId = new Map(top15Entries.map(x => [x.compact.id, x.compact]));
   const byTitle = new Map(top15Entries.map(x => [normText(x.compact.titulo), x.compact]));
 
@@ -445,8 +450,8 @@ function buildFinalResult(aiRawAnswer, manuscriptText, designKey, expectationKey
     citationSignals,
     checklist,
     recommendations: picked.slice(0, 3),
-    aiUsed: Boolean(aiRawAnswer && aiRawAnswer.trim().length > 20),
-    aiRawProse: (!parsed.readinessScore && aiRawAnswer && aiRawAnswer.trim().length > 20) ? aiRawAnswer.trim() : '',
+    aiUsed: Boolean(rawStr.length > 20 || parsed.readinessScore || parsed.recommendations),
+    aiRawProse: (!parsed.readinessScore && rawStr.length > 20) ? rawStr : '',
   };
 }
 
@@ -635,8 +640,8 @@ async function handleAuditSubmit() {
       });
       if (resp.ok) {
         const data = await resp.json();
-        if (!data.blocked && data.answer) {
-          aiAnswer = data.answer;
+        if (!data.blocked && data.answer != null) {
+          aiAnswer = typeof data.answer === 'string' ? data.answer : JSON.stringify(data.answer);
         }
       }
     } catch {
