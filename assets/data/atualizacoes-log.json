@@ -1,7 +1,24 @@
 {
-  "ultimaAtualizacaoSemanal": "2026-11-30",
+  "ultimaAtualizacaoSemanal": "2026-12-07",
   "ultimaAuditoriaTrimestralCapes": "2026-11-18",
   "historico": [
+    {
+      "tipo": "semanal_openalex",
+      "data": "2026-12-07",
+      "fonte": "OpenAlex REST API",
+      "enriquecidas": 19,
+      "novasAdicionadas": 8,
+      "exemplosAdicionados": [
+        "Biofuel Research Journal",
+        "Caraka Tani Journal of Sustainable Agriculture",
+        "Water and Environment Journal",
+        "FEMS Yeast Research",
+        "Frontiers in Agronomy",
+        "Frontiers in Energy Research",
+        "Frontiers in Environmental Science",
+        "Frontiers in Industrial Microbiology"
+      ]
+    },
     {
       "tipo": "semanal_openalex",
       "data": "2026-11-30",
@@ -68,10 +85,10 @@
   ],
   "proximaAuditoriaTrimestralCapes": "2027-02-16",
   "totaisAtuais": {
-    "totalRevistas": 420,
+    "totalRevistas": 428,
     "comScopus": 397,
     "comWos": 357,
-    "comAcordoCapes": 270
+    "comAcordoCapes": 334
   },
   "fonteSemanal": "OpenAlex REST API"
 }
