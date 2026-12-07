@@ -70,7 +70,7 @@ const RESEARCHERS = [
   {name: 'Valci Ferreira Victor', line: 'Tecnologia e Inovação em Agroenergia Digital', lattes: ''}
 ];
 
-const SLIDE_IDS = ['sec-visao-geral', 'sec-semestres', 'sec-linhas', 'sec-pesquisadores', 'sec-gestao-capes', 'sec-auditoria-ia', 'sec-lattes-bi'];
+const SLIDE_IDS = ['sec-visao-geral', 'sec-pesquisadores', 'sec-gestao-capes', 'sec-lattes-bi'];
 
 const state = {
   lineId: 'all',
@@ -456,7 +456,6 @@ function renderMainEvolutionChart(analytics) {
     <svg class="pres-svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico interativo da evolução de publicações científicas nos últimos 5 anos">
       ${gridLines}
       ${bars}
-      ${trendD ? `<path d="${trendD}" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${trendDots}` : ''}
     </svg>`;
 
   wrap.querySelectorAll('[data-tip]').forEach(g => {
