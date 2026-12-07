@@ -1,0 +1,78 @@
+{
+  "snapshotDate": "2026-12-07",
+  "source": "OpenAlex + Crossref (Snapshot Consolidado para Contingência 429)",
+  "overviewByLine": {
+    "all": {
+      "total5y": 2984500,
+      "crTotal5y": 2747479,
+      "oaPct": 62,
+      "yearly": [
+        { "year": 2022, "s1": 248100, "s2": 269400, "oaTotal": 517500, "crTotal": 476100 },
+        { "year": 2023, "s1": 271400, "s2": 294800, "oaTotal": 566200, "crTotal": 521300 },
+        { "year": 2024, "s1": 296800, "s2": 321900, "oaTotal": 618700, "crTotal": 569200 },
+        { "year": 2025, "s1": 318200, "s2": 345100, "oaTotal": 663300, "crTotal": 610400 },
+        { "year": 2026, "s1": 297900, "s2": 320900, "oaTotal": 618800, "crTotal": 570479 }
+      ]
+    },
+    "sustentabilidade": {
+      "total5y": 984200,
+      "crTotal5y": 895600,
+      "oaPct": 64,
+      "yearly": [
+        { "year": 2022, "s1": 81200, "s2": 88500, "oaTotal": 169700, "crTotal": 154400 },
+        { "year": 2023, "s1": 89400, "s2": 97100, "oaTotal": 186500, "crTotal": 169700 },
+        { "year": 2024, "s1": 97800, "s2": 106400, "oaTotal": 204200, "crTotal": 185800 },
+        { "year": 2025, "s1": 105200, "s2": 114100, "oaTotal": 219300, "crTotal": 199500 },
+        { "year": 2026, "s1": 98100, "s2": 106400, "oaTotal": 204500, "crTotal": 186200 }
+      ]
+    },
+    "bioprocessos": {
+      "total5y": 812600,
+      "crTotal5y": 747500,
+      "oaPct": 58,
+      "yearly": [
+        { "year": 2022, "s1": 67400, "s2": 73200, "oaTotal": 140600, "crTotal": 129300 },
+        { "year": 2023, "s1": 73900, "s2": 80100, "oaTotal": 154000, "crTotal": 141700 },
+        { "year": 2024, "s1": 80800, "s2": 87700, "oaTotal": 168500, "crTotal": 155000 },
+        { "year": 2025, "s1": 86700, "s2": 94200, "oaTotal": 180900, "crTotal": 166400 },
+        { "year": 2026, "s1": 81000, "s2": 87600, "oaTotal": 168600, "crTotal": 155100 }
+      ]
+    },
+    "digital": {
+      "total5y": 1187700,
+      "crTotal5y": 1104379,
+      "oaPct": 63,
+      "yearly": [
+        { "year": 2022, "s1": 99500, "s2": 107700, "oaTotal": 207200, "crTotal": 192400 },
+        { "year": 2023, "s1": 108100, "s2": 117600, "oaTotal": 225700, "crTotal": 209900 },
+        { "year": 2024, "s1": 118200, "s2": 127800, "oaTotal": 246000, "crTotal": 228400 },
+        { "year": 2025, "s1": 126300, "s2": 136800, "oaTotal": 263100, "crTotal": 244500 },
+        { "year": 2026, "s1": 118800, "s2": 126900, "oaTotal": 245700, "crTotal": 229179 }
+      ]
+    }
+  },
+  "statesBR": [
+    ["São Paulo", 15372],
+    ["Distrito Federal", 7817],
+    ["Minas Gerais", 6261],
+    ["Paraná", 3794],
+    ["Rio de Janeiro", 3404],
+    ["Rio Grande do Sul", 3026],
+    ["Pernambuco", 2735],
+    ["Paraíba", 1859],
+    ["Santa Catarina", 1571],
+    ["Ceará", 1544]
+  ],
+  "topPublishersBR": [
+    ["LA Referencia (Repositórios Federados)", 3640],
+    ["BDTD / Universidade de São Paulo", 1438],
+    ["Research Square", 601],
+    ["ACS Omega", 594],
+    ["Sustainability", 503],
+    ["Plants", 417],
+    ["Research, Society and Development", 405],
+    ["Scientific Reports", 398],
+    ["Revista de Gestão Social e Ambiental", 385],
+    ["Agronomy", 322]
+  ]
+}
