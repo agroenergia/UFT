@@ -3404,6 +3404,100 @@ body.nature-glass-site { background: var(--bg-canvas); }
 .pre-audit-link-btn:hover, .pre-audit-catalog-btn:hover { background: #f1f5f9; }
 .pre-audit-save-btn.saved { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
 
+/* === SaaS Word Meter, Segmented Controls, Veredito Principal & Trilha Dupla === */
+.pre-audit-meter-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 0.75rem; color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+.pre-audit-word-count { font-weight: 700; color: #0f172a; white-space: nowrap; }
+.pre-audit-quality-track {
+  flex: 1; height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; max-width: 180px;
+}
+.pre-audit-quality-fill { height: 100%; width: 0%; transition: width 0.2s ease, background 0.2s ease; border-radius: 999px; }
+.pre-audit-quality-fill.state-short { background: #f59e0b; }
+.pre-audit-quality-fill.state-good { background: #10b981; }
+.pre-audit-quality-fill.state-ideal { background: #059669; }
+.pre-audit-quality-fill.state-long { background: #0284c7; }
+.pre-audit-quality-label { color: #64748b; }
+
+.pre-audit-seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.pre-audit-seg-btn {
+  border: 1px solid #cbd5e1; background: #f8fafc; color: #334155;
+  border-radius: 8px; padding: 6px 10px; font-size: 0.77rem; font-weight: 600;
+  transition: all 0.14s ease;
+}
+.pre-audit-seg-btn:hover { border-color: #059669; color: #047857; }
+.pre-audit-seg-btn.active {
+  background: #ecfdf5; border-color: #059669; color: #047857;
+  box-shadow: 0 1px 4px rgba(5, 150, 105, 0.16);
+}
+
+.pre-audit-verdict-hero {
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 65%);
+  border: 1.5px solid #6ee7b7; border-left: 5px solid #059669; border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 8px 22px rgba(5, 150, 105, 0.1);
+}
+.pre-audit-verdict-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.pre-audit-verdict-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; color: #047857; }
+.pre-audit-adherence-pill {
+  font-size: 0.76rem; font-weight: 800; color: #fff; background: #059669;
+  padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+.pre-audit-verdict-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.pre-audit-verdict-main h3 { margin: 0 0 4px; font-size: 1.15rem; font-family: Georgia, serif; color: #0f172a; }
+.pre-audit-verdict-actions { display: flex; flex-direction: column; gap: 7px; min-width: 170px; }
+
+.pre-audit-dual-track { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.pre-audit-track-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+.pre-audit-track-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0;
+}
+.pre-audit-track-head h4 { margin: 0; font-size: 0.88rem; color: #0f172a; }
+.pre-audit-track-head span { font-size: 0.73rem; font-weight: 700; color: #059669; }
+.pre-audit-track-head.impact span { color: #1e3a8a; }
+.pre-audit-paid-badge {
+  font-size: 0.72rem; font-weight: 700; color: #b45309; background: #fffbeb;
+  border: 1px solid #fde68a; padding: 2px 8px; border-radius: 999px;
+}
+.pre-audit-empty-track { font-size: 0.8rem; color: #64748b; margin: 6px 0; }
+
+.pre-audit-radar {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; margin-bottom: 16px;
+}
+.pre-audit-radar summary { cursor: pointer; font-size: 0.82rem; font-weight: 700; color: #047857; }
+.pre-audit-radar-table-wrap { overflow-x: auto; margin-top: 8px; }
+.pre-audit-radar-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.pre-audit-radar-table th, .pre-audit-radar-table td {
+  border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left;
+}
+.pre-audit-radar-table th { color: #475569; font-weight: 700; background: #f8fafc; }
+
+.pre-audit-rewrite-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.pre-audit-rewrite-btns { display: flex; gap: 6px; }
+.pre-audit-mini-btn {
+  font-size: 0.72rem; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+  border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a;
+}
+.pre-audit-mini-btn:hover { background: #dbeafe; }
+.pre-audit-condensed-box {
+  margin-top: 8px; padding: 8px 10px; background: #ffffff; border: 1px solid #cbd5e1;
+  border-radius: 8px; font-size: 0.78rem; color: #334155;
+}
+.pre-audit-chk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pre-audit-chk-head span { font-size: 0.74rem; font-weight: 700; color: #059669; font-variant-numeric: tabular-nums; }
+.pre-audit-chk-bar { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.pre-audit-chk-bar > div { height: 100%; background: #059669; transition: width 0.2s ease; }
+
+.pre-audit-retention-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 860px) {
+  .pre-audit-dual-track { grid-template-columns: 1fr; }
+  .pre-audit-verdict-actions { width: 100%; flex-direction: row; flex-wrap: wrap; }
+}
+
 @media (max-width: 720px) {
   .pre-audit-controls, .pre-audit-cols { grid-template-columns: 1fr; }
   .pre-audit-summary { flex-direction: column; align-items: flex-start; }

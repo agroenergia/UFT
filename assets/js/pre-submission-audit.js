@@ -1,7 +1,8 @@
-// RigorAtlas — Módulo de Auditoria Pré-Submissão e Matchmaking Diamante (Workers AI + JSON + DOAJ/Crossref/OpenAlex)
+// RigorAtlas — Matchmaking Duplo (Diamante vs CAPES PADICT/Pagos) & Auditoria Pré-Submissão
 const WORKER_URL = 'https://ppg-ia-gateway.mdqmichael.workers.dev/';
 const DATA_URL = './assets/data/revistas.json';
 const SHORTLIST_KEY = 'rigoratlas_shortlist_v1';
+const CHECKLIST_STORAGE_KEY = 'rigoratlas_pre_checklist_v1';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -9,6 +10,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 
 let catalogCache = null;
+let lastRenderedResult = null;
 
 const DESIGN_LABELS = {
   experimental: 'Artigo Original (Experimental / Campo)',
@@ -70,6 +72,10 @@ const BILINGUAL_STEMS = {
   agua: ['water', 'hydro', 'wastewater', 'irrigat'],
   clima: ['climate', 'carbon', 'emission', 'sustainab'],
   biotecnologia: ['biotech', 'enzym', 'ferment', 'microb'],
+  macauba: ['acrocomia', 'oilseed', 'biofuel', 'biomass', 'agricult'],
+  grafeno: ['nanomater', 'carbon', 'biotech', 'plant'],
+  fotossintese: ['plant', 'physiol', 'crop', 'botan', 'agricult'],
+  mudas: ['forest', 'agricult', 'agronom', 'crop', 'plant'],
   tocantins: ['tocantins', 'cerrado', 'amazon', 'brazil'],
   brasil: ['brazil', 'brasil', 'tropical', 'portugues'],
 };
@@ -83,13 +89,30 @@ const STOPWORDS = new Set([
   'study', 'paper', 'research', 'results', 'methods', 'analysis', 'using', 'based',
 ]);
 
+const CAPES_PADICT_RE = /(springer|elsevier|wiley|ieee|acm\b|association for computing machinery|american chemical society|\bacs\b|royal society)/i;
+
+const DOMAIN_RULES = {
+  agrarias_bio: {
+    pos: /(agricult|agronom|agroenerg|bioenerg|biomas|biofuel|biocombust|macauba|acrocomia|muda|viveiro|fotossintes|estomat|rizosfer|grafeno|arbolina|nanomater|solo|planta|florest|silvicult|biotecnolog|biotec|biolog|ecolog|sustentab|ambiente|environ|energia|renovavel|renewable|quimica|chemistry|engenharia|engineering|crop|botan|horticult|zootecn|veterinar|alimento|food)/i,
+    blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|enferm|nursing|pediatr|cirurg|oncol|cardiol)/i,
+  },
+  gestao_econ: {
+    pos: /(administrac|gestao|management|business|econom|financa|contab|politica|direito|juridic|sociolog|inovacao|empreend|governanca|mercado)/i,
+    blockTitleArea: /(biolog|agronom|florest|viveiro|botan|odontolog|psiquiatr|enferm|veterinar|zootecn|quimica|fisica)/i,
+  },
+  saude_clinica: {
+    pos: /(medic|clinic|odontolog|oral\b|enferm|nursing|psiquiatr|psychiatr|saude publica|hospital|cirurg|pacient|terapia|epidemiol)/i,
+    blockTitleArea: /(management|administrac|econom|agronom|florest|viveiro|energia|biofuel)/i,
+  },
+};
+
 export function sanitizeManuscriptText(raw) {
   return String(raw || '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .slice(0, 1800);
+    .slice(0, 2200);
 }
 
 function normText(s) {
@@ -144,31 +167,9 @@ function hasCapesStatus(r) {
   );
 }
 
-async function loadCatalog() {
-  if (catalogCache) return catalogCache;
-  const resp = await fetch(DATA_URL, { cache: 'no-store' });
-  if (!resp.ok) throw new Error('Falha ao carregar o catálogo interno de periódicos.');
-  const json = await resp.json();
-  catalogCache = Array.isArray(json.revistas) ? json.revistas : [];
-  return catalogCache;
+function isCapesPadictEligible(r) {
+  return Boolean(hasCapesStatus(r) || CAPES_PADICT_RE.test(`${r.editora || ''} ${r.titulo || ''}`));
 }
-
-const CAPES_PADICT_RE = /(springer|elsevier|wiley|ieee|acm\b|association for computing machinery|american chemical society|\bacs\b|royal society)/i;
-
-const DOMAIN_RULES = {
-  agrarias_bio: {
-    pos: /(agricult|agronom|agroenerg|bioenerg|biomas|biofuel|biocombust|macauba|acrocomia|muda|viveiro|fotossintes|estomat|rizosfer|grafeno|arbolina|nanomater|solo|planta|florest|silvicult|biotecnolog|biotec|biolog|ecolog|sustentab|ambiente|environ|energia|renovavel|renewable|quimica|chemistry|engenharia|engineering|crop|botan|horticult|zootecn|veterinar|alimento|food)/i,
-    blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|enferm|nursing|pediatr|cirurg|oncol|cardiol)/i,
-  },
-  gestao_econ: {
-    pos: /(administrac|gestao|management|business|econom|financa|contab|politica|direito|juridic|sociolog|inovacao|empreend|governanca|mercado)/i,
-    blockTitleArea: /(biolog|agronom|florest|viveiro|botan|odontolog|psiquiatr|enferm|veterinar|zootecn|quimica|fisica)/i,
-  },
-  saude_clinica: {
-    pos: /(medic|clinic|odontolog|oral\b|enferm|nursing|psiquiatr|psychiatr|saude publica|hospital|cirurg|pacient|terapia|epidemiol)/i,
-    blockTitleArea: /(management|administrac|econom|agronom|florest|viveiro|energia|biofuel)/i,
-  },
-};
 
 export function detectManuscriptDomain(text) {
   const n = normText(text);
@@ -182,27 +183,19 @@ export function detectManuscriptDomain(text) {
   return 'agrarias_bio';
 }
 
-function isCapesPadictEligible(r) {
-  return Boolean(
-    hasCapesStatus(r) ||
-    CAPES_PADICT_RE.test(`${r.editora || ''} ${r.titulo || ''}`)
-  );
-}
-
 function scoreJournalForDomain(r, domain, keywords, expectation) {
   const titleArea = normText(`${r.titulo || ''} ${r.area || ''}`);
   const fullHay = normText(`${r.titulo || ''} ${r.area || ''} ${r.escopo || ''} ${r.alinhamento || ''} ${r.editora || ''}`);
   const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.agrarias_bio;
 
-  // Trava estrita de domínio: bloqueia áreas incompatíveis mesmo com percentil alto
   if (rule.blockTitleArea.test(titleArea)) {
-    return { allowed: false, domainScore: 0, kwHits: 0, score: -1 };
+    return { allowed: false, domainScore: 0, kwHits: 0, score: -1, adherencePct: 0 };
   }
 
   const domainMatches = fullHay.match(new RegExp(rule.pos.source, 'gi')) || [];
   const domainScore = domainMatches.length;
   if (domainScore === 0) {
-    return { allowed: false, domainScore: 0, kwHits: 0, score: -1 };
+    return { allowed: false, domainScore: 0, kwHits: 0, score: -1, adherencePct: 0 };
   }
 
   let kwHits = 0;
@@ -216,142 +209,107 @@ function scoreJournalForDomain(r, domain, keywords, expectation) {
   if (expectation === 'rapida' && isFastFlow(r)) score += 18;
   if (expectation === 'nacional' && isPortugueseFriendly(r)) score += 35;
 
-  return { allowed: true, domainScore, kwHits, score };
+  const adherencePct = Math.min(98, Math.max(66, Math.round(62 + Math.min(6, kwHits) * 4 + pct * 0.14)));
+  return { allowed: true, domainScore, kwHits, score, adherencePct };
 }
 
-function toCompactJournal(r, routeType) {
+function toCompactJournal(r, routeType, adherencePct = 82) {
   const pct = getPercentil(r);
   const isDiam = routeType === 'diamante';
+  const isPadict = routeType === 'capes_padict';
+
+  let financialBadge = '💳 APC Pago';
+  if (isDiam) financialBadge = '💎 APC Zero';
+  else if (isPadict) financialBadge = '🏛️ Isento CAPES PADICT';
+
   return {
     id: String(r.id),
     titulo: r.titulo,
     issn: r.issn || 'ISSN em conferência',
     editora: r.editora || 'Editora acadêmica',
-    pct,
-    sjr: r.sjr || (pct >= 75 ? 'Q1' : 'Q2'),
+    pct: pct || '—',
+    pctNum: pct,
+    sjr: r.sjr || (pct >= 75 ? 'Q1' : pct >= 50 ? 'Q2' : 'Q3'),
     citescore: r.citescore ?? null,
     idioma: r.idioma || 'Inglês',
-    escopo: String(r.escopo || r.alinhamento || r.area || '').slice(0, 140),
+    escopo: String(r.escopo || r.alinhamento || r.area || '').slice(0, 150),
     url: r.url || r.doajUrl || '#',
+    apcOriginal: r.apcOriginal || '',
     routeType,
-    routeBadge: isDiam
-      ? '💎 Rota 100% Gratuita (Diamante · APC Zero)'
-      : '🏛️ Rota Isenta via Acordo CAPES PADICT (APC coberta para autores vinculados)',
-    apcLabel: isDiam ? '💎 APC = R$ 0,00 (Diamante)' : '🏛️ Isenção CAPES PADICT',
+    financialBadge,
+    adherencePct,
     capes: isDiam
       ? 'Acesso Aberto Diamante (DOAJ)'
-      : 'Elegível CAPES PADICT (Portaria 120/2024)',
+      : isPadict
+        ? 'CAPES PADICT (Portaria 120/2024)'
+        : (r.apcOriginal ? `APC: ${r.apcOriginal}` : 'Gold OA (Com APC)'),
     isPt: isPortugueseFriendly(r),
   };
 }
 
-export function selectTop15Candidates(revistas, manuscriptText, expectation) {
+async function loadCatalog() {
+  if (catalogCache) return catalogCache;
+  const resp = await fetch(DATA_URL, { cache: 'no-store' });
+  if (!resp.ok) throw new Error('Falha ao carregar o catálogo interno de periódicos.');
+  const json = await resp.json();
+  catalogCache = Array.isArray(json.revistas) ? json.revistas : [];
+  return catalogCache;
+}
+
+export function buildDualTrackCandidates(revistas, manuscriptText, expectation) {
   const keywords = extractKeywords(manuscriptText);
   const domain = detectManuscriptDomain(manuscriptText);
 
-  // Camada 1: Diamante confirmado (apcBRL === 0 && apc_confirmado === true) + Percentil >= 50 + Trava de Domínio
-  const camada1 = [];
+  const diamondMatches = [];
+  const impactMatches = [];
+
   for (const r of revistas) {
-    if (!isDiamante(r) || getPercentil(r) < 50) continue;
     const evalRes = scoreJournalForDomain(r, domain, keywords, expectation);
     if (!evalRes.allowed) continue;
-    camada1.push({ raw: r, ...evalRes, compact: toCompactJournal(r, 'diamante') });
-  }
-  camada1.sort((a, b) => b.score - a.score);
 
-  // Camada 2: Fallback Oficial — Acordos CAPES PADICT (mesmo domínio + Percentil >= 50)
-  const usedIds = new Set(camada1.map(x => x.compact.id));
-  const camada2 = [];
-  if (camada1.length < 3) {
-    for (const r of revistas) {
-      if (usedIds.has(String(r.id))) continue;
-      if (isDiamante(r) || !isCapesPadictEligible(r) || getPercentil(r) < 50) continue;
-      const evalRes = scoreJournalForDomain(r, domain, keywords, expectation);
-      if (!evalRes.allowed) continue;
-      camada2.push({ raw: r, ...evalRes, compact: toCompactJournal(r, 'capes_padict') });
+    if (isDiamante(r)) {
+      // Prioriza >= 50% dentro da trilha Diamante
+      const pctBoost = getPercentil(r) >= 50 ? 40 : 0;
+      diamondMatches.push({
+        raw: r,
+        ...evalRes,
+        score: evalRes.score + pctBoost,
+        compact: toCompactJournal(r, 'diamante', evalRes.adherencePct),
+      });
+    } else if (getPercentil(r) >= 50) {
+      const routeType = isCapesPadictEligible(r) ? 'capes_padict' : 'paid_apc';
+      const padictBoost = routeType === 'capes_padict' ? 22 : 0;
+      impactMatches.push({
+        raw: r,
+        ...evalRes,
+        score: evalRes.score + padictBoost,
+        compact: toCompactJournal(r, routeType, evalRes.adherencePct),
+      });
     }
-    camada2.sort((a, b) => b.score - a.score);
   }
 
-  const combined = [...camada1, ...camada2];
+  diamondMatches.sort((a, b) => b.score - a.score);
+  impactMatches.sort((a, b) => b.score - a.score);
+
+  const diamondTop3 = diamondMatches.slice(0, 3);
+  const diamondRadar = diamondMatches.slice(3, 15);
+  const impactTop3 = impactMatches.slice(0, 3);
+
+  // Veredito Principal: prioriza Diamante >= 50% se houver match sólido, senão o maior score
+  let topVerdict = diamondTop3[0] || impactTop3[0];
+  if (diamondTop3[0] && diamondTop3[0].compact.pctNum < 50 && impactTop3[0] && impactTop3[0].compact.pctNum >= 75) {
+    topVerdict = impactTop3[0];
+  }
+
   return {
     domain,
     keywords,
-    diamondCount: camada1.length,
-    capesCount: camada2.length,
-    top15: combined.slice(0, 15),
-    strongMatches: combined.filter(x => x.kwHits > 0).length,
+    topVerdict,
+    diamondTop3,
+    diamondRadar,
+    impactTop3,
+    totalDiamondFound: diamondMatches.length,
   };
-}
-
-async function fetchComplementaryDiamondJournals(manuscriptText, existingIssns) {
-  const rawWords = (normText(manuscriptText).match(/[a-z]{5,}/g) || [])
-    .filter(w => !STOPWORDS.has(w))
-    .slice(0, 3);
-  const queryTerm = rawWords.length ? rawWords.join(' OR ') : 'bioenergy OR sustainability';
-  const results = [];
-
-  try {
-    const doajUrl = `https://doaj.org/api/search/journals/${encodeURIComponent(`bibjson.apc.has_apc:false AND (${queryTerm})`)}?pageSize=12`;
-    const resp = await fetch(doajUrl, { signal: AbortSignal.timeout(8000) });
-    if (!resp.ok) return results;
-    const data = await resp.json();
-
-    for (const item of (data.results || [])) {
-      if (results.length >= 3) break;
-      const bib = item.bibjson || {};
-      const apc = bib.apc || {};
-      const sub = bib.submission_charge;
-      if (apc.has_apc !== false) continue;
-      if (sub && sub.has_submission_charge === true) continue;
-
-      const issn = bib.eissn || bib.pissn;
-      if (!issn || existingIssns.has(issn)) continue;
-
-      // Verifica atividade recente na Crossref
-      let active = false;
-      try {
-        const cr = await fetch(`https://api.crossref.org/journals/${encodeURIComponent(issn)}`, {
-          signal: AbortSignal.timeout(4500),
-        });
-        if (cr.ok) {
-          const crJson = await cr.json();
-          const total = crJson?.message?.counts?.['total-dois'] || 0;
-          const years = crJson?.message?.breakdowns?.['dois-by-issued-year'] || [];
-          const maxYr = years.reduce((mx, pair) => (Array.isArray(pair) && pair[1] > 0 ? Math.max(mx, pair[0]) : mx), 0);
-          active = total > 80 && maxYr >= new Date().getFullYear() - 1;
-        }
-      } catch {
-        active = false;
-      }
-      if (!active) continue;
-
-      const langs = (bib.language || ['English']).slice(0, 2).join('/');
-      const subjects = (bib.subject || []).map(s => s.term).filter(Boolean).slice(0, 2).join(', ');
-      const url = bib.ref?.journal || (bib.links?.[0]?.url) || `https://doaj.org/toc/${issn}`;
-      results.push({
-        kwHits: 1,
-        score: 40,
-        compact: {
-          id: `doaj-live-${issn}`,
-          titulo: bib.title || 'Periódico DOAJ Diamante',
-          issn,
-          editora: bib.publisher?.name || 'Editora DOAJ',
-          pct: 60,
-          sjr: 'Q2 (DOAJ Ativo)',
-          citescore: null,
-          idioma: langs,
-          escopo: subjects || 'Acesso Aberto Diamante verificado em tempo real',
-          url,
-          capes: 'Verificado DOAJ + Crossref ativo',
-          isPt: /portug|pt/i.test(langs),
-        },
-      });
-    }
-  } catch {
-    return results;
-  }
-  return results;
 }
 
 async function fetchComplementaryCapesOpenAlex(manuscriptText, domain, existingIssns) {
@@ -383,21 +341,24 @@ async function fetchComplementaryCapesOpenAlex(manuscriptText, domain, existingI
       results.push({
         kwHits: 1,
         score: 50 + pct * 0.25,
+        adherencePct: 84,
         compact: {
           id: `openalex-capes-${issn}`,
           titulo: title,
           issn,
           editora: pub || 'Editora CAPES PADICT',
           pct,
+          pctNum: pct,
           sjr: pct >= 75 ? 'Q1' : 'Q2',
           citescore: Number(mean2yr.toFixed(1)),
           idioma: 'Inglês',
           escopo: (src.topics || []).slice(0, 2).map(t => t.display_name).join(', ') || 'Elegível CAPES PADICT (OpenAlex)',
           url: src.homepage_url || `https://portal.issn.org/resource/ISSN/${issn}`,
+          apcOriginal: '',
           routeType: 'capes_padict',
-          routeBadge: '🏛️ Rota Isenta via Acordo CAPES PADICT (APC coberta para autores vinculados)',
-          apcLabel: '🏛️ Isenção CAPES PADICT',
-          capes: 'Elegível CAPES PADICT (OpenAlex)',
+          financialBadge: '🏛️ Isento CAPES PADICT',
+          adherencePct: 84,
+          capes: 'CAPES PADICT (OpenAlex)',
           isPt: false,
         },
       });
@@ -414,15 +375,14 @@ function buildAuditPrompt(sanitizedText, designKey, expectationKey, top3Compact)
   const equator = EQUATOR_MAP[designKey] || EQUATOR_MAP.experimental;
 
   const top3Block = top3Compact.slice(0, 3).map((j, i) =>
-    `${i + 1}. ${String(j.titulo).slice(0, 42)} (${j.pct}%, ${j.routeType === 'diamante' ? 'Diamante' : 'CAPES PADICT'})`
+    `${i + 1}. ${String(j.titulo).slice(0, 42)} (${j.pct}%, ${j.financialBadge})`
   ).join('\n');
-  const excerpt = sanitizedText.slice(0, 520);
+  const excerpt = sanitizedText.slice(0, 500);
 
-  // Prompt enxuto em texto puro (sem JSON pesado) para evitar truncamento no Llama 3.2 3B (<1500 chars)
-  const prompt = `Editor-Chefe CAPES/SciELO. Responda em português em 4 tópicos curtos (sem JSON, sem repetir a lista):
+  const prompt = `Editor-Chefe CAPES/SciELO. Responda em português em 4 tópicos curtos (sem JSON):
 - Rigor Metodológico (${designLabel} / ${equator.guide.split('(')[0].trim()}):
 - Risco de Desk Rejection e Reescrita (${expectationLabel}):
-- Adequação às 3 Revistas Selecionadas:
+- Adequação às Revistas Selecionadas:
 - Ciência Aberta (ORCID, Dados, Ética):
 REVISTAS:
 ${top3Block}
@@ -431,10 +391,27 @@ RESUMO:"${excerpt}"`;
   return prompt.slice(0, 1460);
 }
 
-function heuristicStageA(text, designKey) {
+function buildCondensedVersion(text) {
+  const clean = text.replace(/^RESUMO\s*/i, '').trim();
+  const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (sentences.length <= 3) return clean;
+  const kept = [];
+  let count = 0;
+  for (const s of sentences) {
+    const w = s.split(/\s+/).length;
+    if (count + w <= 220 || kept.length < 3) {
+      kept.push(s);
+      count += w;
+    }
+  }
+  return kept.join(' ');
+}
+
+function heuristicStageA(text, designKey, topVerdictJournal) {
   const lower = normText(text);
   const words = text.split(/\s+/).filter(Boolean).length;
   const equator = EQUATOR_MAP[designKey] || EQUATOR_MAP.experimental;
+  const refJournalName = topVerdictJournal?.titulo || 'periódicos SciELO/Scopus';
 
   let score = 58;
   const strengths = [];
@@ -443,171 +420,64 @@ function heuristicStageA(text, designKey) {
 
   if (words >= 120 && words <= 250) {
     score += 10;
-    strengths.push(`Extensão informativa ideal (${words} palavras), dentro da faixa recomendada (120–250 palavras).`);
+    strengths.push(`Extensão ideal (${words} palavras) para o padrão de submissão de ${refJournalName} (150–250 palavras).`);
   } else if (words > 250) {
     score += 8;
-    strengths.push(`Extensão informativa detalhada (${words} palavras), cobrindo contexto, método e resultados.`);
-    flaws.push(`Resumo extenso (${words} palavras): periódicos SciELO e internacionais costumam limitar entre 150 e 250 palavras.`);
-    rewrites.push('Condense objetivos específicos em uma única frase-objetivo para enquadrar o resumo em até 250 palavras.');
+    strengths.push(`Extensão detalhada (${words} palavras), cobrindo contexto, método e resultados.`);
+    flaws.push(`Resumo extenso (${words} palavras) frente ao limite típico de ${refJournalName} (até 250 palavras).`);
+    rewrites.push('Condense objetivos específicos em uma única frase-objetivo para enquadrar o resumo em até 250 palavras sem perder métricas.');
   } else {
-    flaws.push(`Trecho curto (${words} palavras): resumos abaixo de 120 palavras costumam omitir delineamento amostral ou métricas de resultado.`);
-    rewrites.push('Expanda o texto incluindo explicitamente: (1) lacuna científica, (2) delineamento e tamanho amostral, (3) principal resultado numérico e (4) implicação.');
+    flaws.push(`Trecho curto (${words} palavras): resumos abaixo de 120 palavras costumam omitir delineamento ou métricas.`);
+    rewrites.push('Expanda o texto incluindo: (1) lacuna científica, (2) delineamento e n amostral, (3) principal resultado numérico e (4) conclusão.');
   }
 
   if (/objetivo|aim|purpose|investig|avaliar|analisar/.test(lower)) {
     score += 8;
     strengths.push('Presença de marcador explícito de objetivo de pesquisa.');
   } else {
-    flaws.push('Objetivo da pesquisa pouco explícito ou diluído na introdução.');
-    rewrites.push('Inicie a segunda frase do resumo com verbo no infinitivo preciso: "Objetivou-se avaliar/quantificar..."');
+    flaws.push('Objetivo da pesquisa pouco explícito ou diluído.');
+    rewrites.push('Inicie a declaração de objetivo com verbo preciso no infinitivo: "Objetivou-se avaliar/quantificar..."');
   }
 
   if (/metod|delineament|amostr|prisma|consort|strobe|anova|ancova|tukey|regress|modelo|experiment/.test(lower)) {
     score += 8;
-    strengths.push('Indicação de abordagem metodológica e estatística no trecho submetido.');
+    strengths.push('Indicação clara de delineamento experimental e análise estatística.');
   } else {
     flaws.push(`Ausência de referência ao protocolo metodológico exigido (${equator.guide}).`);
-    rewrites.push(`Declare o desenho e o guia aplicado logo após o objetivo (ex.: "Conduziu-se estudo seguindo as diretrizes ${equator.guide.split(' ')[0]}").`);
+    rewrites.push(`Declare o desenho e o guia aplicado (${equator.guide.split(' ')[0]}).`);
   }
 
   const hasPValue = /\bp\s*[<≤>≥=]\s*0[.,]\d+/i.test(text);
   const hasMagnitude = /\b\d+([.,]\d+)?\s*(%|cm|mm|m\b|mg|g\b|kg|ha|ml|l\b|dias|horas|meses|vezes|x\b|planta|folha)/i.test(text);
   if (hasPValue || hasMagnitude) {
     score += 10;
-    strengths.push('Presença de quantificação numérica e/ou estatística explícita nos resultados (magnitudes experimentais e/ou p-valor).');
+    strengths.push('Quantificação numérica e estatística explícita nos resultados (magnitudes experimentais e/ou p-valor).');
   } else {
-    flaws.push('Resultados principais sem quantificação numérica (efeito, percentual ou p-valor), fator comum de desk rejection.');
-    rewrites.push('Substitua conclusões genéricas por magnitudes observadas (variação percentual, intervalo de confiança ou significância).');
+    flaws.push('Resultados principais sem quantificação numérica, fator comum de desk rejection.');
+    rewrites.push('Substitua conclusões genéricas por magnitudes observadas (variação percentual, intervalo de confiança ou p-valor).');
   }
 
   const hasCitations = /\(\s*[A-Z][a-z]+.*\d{4}\s*\)|\[\d+\]/.test(text);
   const citationSignals = hasCitations
-    ? 'Foram detectadas citações no trecho. Alinhe as referências finais com artigos recentes (últimos 5 anos) dos periódicos recomendados abaixo para demonstrar diálogo com o escopo editorial.'
-    : 'Nenhuma referência bibliográfica explícita foi colada no trecho. Ao submeter, priorize citar 3 a 5 estudos recentes publicados nos periódicos-alvo selecionados.';
+    ? `Foram detectadas citações no trecho. Alinhe as referências finais com estudos recentes de ${refJournalName}.`
+    : `Ao preparar o manuscrito completo para ${refJournalName}, cite 3 a 5 artigos recentes do próprio periódico para demonstrar diálogo com o escopo.`;
 
   const checklist = [
-    `Protocolo metodológico: verificar aderência integral ao guia ${equator.guide}.`,
+    `Protocolo metodológico (${equator.guide.split('(')[0].trim()}): verificar aderência integral aos itens obrigatórios.`,
     `Registro prévio: ${equator.registry}.`,
-    'Conformidade ética e autoria: incluir número de protocolo CEP/CEUA (se aplicável) e ORCID de todos os coautores.',
+    'Conformidade ética e autoria: protocolo CEP/CEUA (se aplicável) e ORCID de todos os coautores.',
     'Ciência Aberta: redigir Data Availability Statement indicando repositório público (Zenodo, Figshare ou SciELO Data).',
-    'Auditoria de ISSN: confirmar ISSN ativo no DOAJ/Scopus/WoS e ausência de cobrança de APC na página oficial.',
+    'Auditoria de ISSN: confirmar ISSN ativo no DOAJ/Scopus/WoS e regras de APC na página oficial.',
   ];
 
   return {
-    readinessScore: Math.min(94, Math.max(42, score)),
-    strengths: strengths.length ? strengths : ['Tema com potencial de enquadramento em periódicos indexados de acesso aberto.'],
-    criticalFlaws: flaws.length ? flaws : ['Refinar concisão da lacuna científica e explicitar disponibilidade de dados brutos.'],
-    rewriteSuggestions: rewrites.length ? rewrites : ['Verifique se a conclusão responde diretamente ao objetivo sem extrapolar os dados apresentados.'],
-    citationSignals,
-    checklist,
-  };
-}
-
-function extractJsonObject(raw) {
-  if (!raw) return null;
-  if (typeof raw === 'object') return raw;
-  if (typeof raw !== 'string') return null;
-  const cleaned = raw.replace(/```json\s*/gi, '').replace(/```/g, '').trim();
-  const start = cleaned.indexOf('{');
-  const end = cleaned.lastIndexOf('}');
-  if (start === -1 || end <= start) return null;
-  try {
-    return JSON.parse(cleaned.slice(start, end + 1));
-  } catch {
-    return null;
-  }
-}
-
-function extractProseBullets(raw) {
-  if (!raw || typeof raw !== 'string') return [];
-  return raw
-    .split(/\r?\n/)
-    .map(l => l.trim())
-    .filter(l => /^(\*|-|\d+\.)\s+/.test(l))
-    .map(l => l.replace(/^(\*|-|\d+\.)\s+/, '').replace(/\*\*/g, '').trim())
-    .filter(l => l.length > 15 && l.length < 240);
-}
-
-function buildFinalResult(aiRawAnswer, manuscriptText, designKey, expectationKey, top15Entries) {
-  const rawStr = typeof aiRawAnswer === 'string'
-    ? aiRawAnswer.trim()
-    : (aiRawAnswer && typeof aiRawAnswer === 'object' ? JSON.stringify(aiRawAnswer) : '');
-  const fallback = heuristicStageA(manuscriptText, designKey);
-  const parsed = extractJsonObject(aiRawAnswer) || {};
-  const proseBullets = !parsed.rewriteSuggestions ? extractProseBullets(rawStr) : [];
-  const byId = new Map(top15Entries.map(x => [x.compact.id, x.compact]));
-  const byTitle = new Map(top15Entries.map(x => [normText(x.compact.titulo), x.compact]));
-
-  const scoreNum = Number(parsed.readinessScore);
-  const readinessScore = Number.isFinite(scoreNum) && scoreNum >= 10 && scoreNum <= 100
-    ? Math.round(scoreNum)
-    : fallback.readinessScore;
-
-  const strengths = Array.isArray(parsed.strengths) && parsed.strengths.length ? parsed.strengths.slice(0, 4) : fallback.strengths;
-  const criticalFlaws = Array.isArray(parsed.criticalFlaws) && parsed.criticalFlaws.length ? parsed.criticalFlaws.slice(0, 4) : fallback.criticalFlaws;
-  const rewriteSuggestions = Array.isArray(parsed.rewriteSuggestions) && parsed.rewriteSuggestions.length
-    ? parsed.rewriteSuggestions.slice(0, 4)
-    : (proseBullets.length ? proseBullets.slice(0, 4) : fallback.rewriteSuggestions);
-  const checklist = Array.isArray(parsed.checklist) && parsed.checklist.length >= 3 ? parsed.checklist.slice(0, 6) : fallback.checklist;
-  const citationSignals = (typeof parsed.citationSignals === 'string' && parsed.citationSignals.trim().length > 12)
-    ? parsed.citationSignals.trim()
-    : fallback.citationSignals;
-
-  const rankDefaults = [
-    '1ª Escolha Ideal',
-    '2ª Alternativa de Alto Impacto',
-    '3ª Rota Estratégica',
-  ];
-
-  const picked = [];
-  const usedIds = new Set();
-  if (Array.isArray(parsed.recommendations)) {
-    for (const rec of parsed.recommendations) {
-      if (picked.length >= 3) break;
-      const cand = byId.get(String(rec?.id || '')) || byTitle.get(normText(rec?.titulo || ''));
-      if (cand && !usedIds.has(cand.id)) {
-        usedIds.add(cand.id);
-        picked.push({
-          journal: cand,
-          rankLabel: rec.rankLabel || rankDefaults[picked.length],
-          justification: (typeof rec.justification === 'string' && rec.justification.trim().length > 10)
-            ? rec.justification.trim()
-            : `Alinhamento direto com ${cand.escopo}, isenção total de APC (Diamante) e percentil ${cand.pct}% compatível com ${EXPECTATION_LABELS[expectationKey]}.`,
-        });
-      }
-    }
-  }
-
-  for (const entry of top15Entries) {
-    if (picked.length >= 3) break;
-    if (usedIds.has(entry.compact.id)) continue;
-    usedIds.add(entry.compact.id);
-    const isDiam = entry.compact.routeType === 'diamante';
-    picked.push({
-      journal: entry.compact,
-      rankLabel: rankDefaults[picked.length],
-      justification: isDiam
-        ? `Selecionada na Camada 1 (Diamante): APC R$ 0,00 confirmada no DOAJ, percentil ${entry.compact.pct}% (${entry.compact.sjr}), idiomas ${entry.compact.idioma} e aderência a "${entry.compact.escopo}".`
-        : `Selecionada na Camada 2 (Acordo CAPES PADICT — Portaria nº 120/2024): mesmo domínio científico, percentil ${entry.compact.pct}% (${entry.compact.sjr}) e isenção de APC para autores vinculados a instituições participantes.`,
-    });
-  }
-
-  const finalRecs = picked.slice(0, 3);
-  const diamInTop3 = finalRecs.filter(x => x.journal.routeType === 'diamante').length;
-  const capesInTop3 = finalRecs.filter(x => x.journal.routeType === 'capes_padict').length;
-
-  return {
-    readinessScore,
+    readinessScore: Math.min(94, Math.max(45, score)),
     strengths,
-    criticalFlaws,
-    rewriteSuggestions,
+    criticalFlaws: flaws.length ? flaws : ['Refinar concisão da lacuna científica e explicitar disponibilidade de dados brutos.'],
+    rewriteSuggestions: rewrites.length ? rewrites : ['Verifique se a conclusão responde diretamente ao objetivo sem extrapolar os dados.'],
+    condensedText: words > 250 ? buildCondensedVersion(text) : '',
     citationSignals,
     checklist,
-    recommendations: finalRecs,
-    diamInTop3,
-    capesInTop3,
-    aiUsed: Boolean(rawStr.length > 20 || parsed.readinessScore || parsed.recommendations),
-    aiRawProse: (!parsed.readinessScore && rawStr.length > 20) ? rawStr : '',
   };
 }
 
@@ -631,106 +501,260 @@ function toggleShortlistId(id) {
   return set.has(key);
 }
 
+function getChecklistState() {
+  try {
+    return JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}') || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveChecklistState(state) {
+  localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+}
+
+function renderTrackCard(entry, rankLabel) {
+  const j = entry.compact;
+  const shortlist = getShortlistSet();
+  const isSaved = shortlist.has(String(j.id));
+  const badgeClass = j.routeType === 'diamante'
+    ? 'pre-audit-apc-badge'
+    : j.routeType === 'capes_padict'
+      ? 'pre-audit-capes-badge'
+      : 'pre-audit-paid-badge';
+
+  return `
+    <article class="pre-audit-rec-card">
+      <div class="pre-audit-rec-top">
+        <span class="pre-audit-rank-badge">${esc(rankLabel)} · ${j.adherencePct}% aderência</span>
+        <span class="${badgeClass}">${esc(j.financialBadge)}</span>
+      </div>
+      <h4>${esc(j.titulo)}</h4>
+      <p class="pre-audit-rec-meta">ISSN: <code>${esc(j.issn)}</code> · ${esc(j.editora)}</p>
+      <div class="pre-audit-metrics">
+        <span>Percentil ${esc(j.pct)}${typeof j.pct === 'number' ? '%' : ''}</span>
+        <span>${esc(j.sjr)}</span>
+        <span>${esc(j.capes)}</span>
+        <span>${esc(j.idioma)}</span>
+      </div>
+      <p class="pre-audit-just">${esc(j.escopo || 'Escopo compatível com o domínio científico do manuscrito.')}</p>
+      <div class="pre-audit-rec-actions">
+        <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="pre-audit-link-btn">Site Oficial ↗</a>
+        <button type="button" class="pre-audit-catalog-btn" data-find-title="${esc(j.titulo)}">Ver no Catálogo</button>
+        <button type="button" class="pre-audit-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(j.id)}">
+          ${isSaved ? '★ Salva' : '☆ Shortlist'}
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function exportMarkdownReport(result) {
+  const lines = [
+    '# Parecer Editorial & Matchmaking — RigorAtlas',
+    '',
+    `- **Score de Prontidão:** ${result.stageA.readinessScore}/100`,
+    `- **1ª Escolha Ideal:** ${result.topVerdict?.compact.titulo || '—'} (ISSN: ${result.topVerdict?.compact.issn || '—'}) · ${result.topVerdict?.compact.financialBadge || ''}`,
+    '',
+    '## Rota Diamante (APC Zero)',
+    ...result.diamondTop3.map((e, i) => `${i + 1}. **${e.compact.titulo}** (${e.compact.issn}) — ${e.compact.pct}% · ${e.compact.idioma}`),
+    '',
+    '## Rota Alto Impacto (Pagos & CAPES PADICT)',
+    ...result.impactTop3.map((e, i) => `${i + 1}. **${e.compact.titulo}** (${e.compact.issn}) — ${e.compact.pct}% · ${e.compact.financialBadge}`),
+    '',
+    '## Pontos Fortes',
+    ...result.stageA.strengths.map(s => `- ${s}`),
+    '',
+    '## Riscos Críticos de Desk Rejection',
+    ...result.stageA.criticalFlaws.map(s => `- ${s}`),
+    '',
+    '## Plano de Reescrita',
+    ...result.stageA.rewriteSuggestions.map(s => `- ${s}`),
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'parecer-rigoratlas.md';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 function renderAuditResult(result) {
   const wrap = $('pre-audit-results');
   if (!wrap) return;
+  lastRenderedResult = result;
 
-  const scoreTone = result.readinessScore >= 78 ? 'high' : result.readinessScore >= 60 ? 'mid' : 'low';
+  const v = result.topVerdict?.compact;
   const shortlist = getShortlistSet();
+  const isVerdictSaved = v ? shortlist.has(String(v.id)) : false;
+  const chkState = getChecklistState();
+  const scoreTone = result.stageA.readinessScore >= 78 ? 'high' : result.stageA.readinessScore >= 60 ? 'mid' : 'low';
 
-  const recCardsHtml = result.recommendations.map((rec, idx) => {
-    const j = rec.journal;
-    const isSaved = shortlist.has(String(j.id));
-    const isDiam = j.routeType === 'diamante';
-    const routeClass = isDiam ? 'pre-audit-apc-badge' : 'pre-audit-capes-badge';
+  const diamCountLabel = result.diamondTop3.length === 3
+    ? '3 de 3 encontrados'
+    : `${result.diamondTop3.length} encontrado(s) no escopo exato`;
+
+  const impactCountLabel = result.impactTop3.length
+    ? `${result.impactTop3.length} de 3 encontrados`
+    : 'Nenhuma opção adicional';
+
+  const radarRows = result.diamondRadar.map(e => {
+    const j = e.compact;
     return `
-      <article class="pre-audit-rec-card" data-rec-idx="${idx}">
-        <div class="pre-audit-rec-top">
-          <span class="pre-audit-rank-badge">${esc(rec.rankLabel)}</span>
-          <span class="${routeClass}">${esc(j.routeBadge || j.apcLabel)}</span>
-        </div>
-        <h4>${esc(j.titulo)}</h4>
-        <p class="pre-audit-rec-meta">ISSN: <code>${esc(j.issn)}</code> · ${esc(j.editora)}</p>
-        <div class="pre-audit-metrics">
-          <span>Percentil ${esc(j.pct)}%</span>
-          <span>${esc(j.sjr)}</span>
-          <span>${esc(j.capes)}</span>
-          <span>Idiomas: ${esc(j.idioma)}</span>
-        </div>
-        <p class="pre-audit-just"><strong>Justificativa Editorial:</strong> ${esc(rec.justification)}</p>
-        <div class="pre-audit-rec-actions">
-          <a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer" class="pre-audit-link-btn">Site oficial ↗</a>
-          <button type="button" class="pre-audit-catalog-btn" data-find-title="${esc(j.titulo)}">Ver no catálogo</button>
-          <button type="button" class="pre-audit-save-btn ${isSaved ? 'saved' : ''}" data-save-id="${esc(j.id)}">
-            ${isSaved ? '★ Salva na Shortlist' : '☆ Salvar Shortlist'}
-          </button>
-        </div>
-      </article>
+      <tr>
+        <td><strong>${esc(j.titulo)}</strong></td>
+        <td><code>${esc(j.issn)}</code></td>
+        <td>${esc(j.pct)}${typeof j.pct === 'number' ? '%' : ''}</td>
+        <td>${esc(j.idioma)}</td>
+        <td><a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Acessar ↗</a></td>
+      </tr>
     `;
   }).join('');
 
+  const checkedCount = result.stageA.checklist.filter((_, i) => chkState[`chk_${i}`]).length;
+  const chkPct = Math.round((checkedCount / result.stageA.checklist.length) * 100);
+
   wrap.hidden = false;
   wrap.innerHTML = `
-    <div class="pre-audit-diag">
+    ${v ? `
+      <section class="pre-audit-verdict-hero" aria-label="Veredito Principal">
+        <div class="pre-audit-verdict-head">
+          <span class="pre-audit-verdict-kicker">🏆 VEREDITO PRINCIPAL · 1ª ESCOLHA IDEAL PARA PUBLICAÇÃO</span>
+          <span class="pre-audit-adherence-pill">${v.adherencePct}% de Aderência</span>
+        </div>
+        <div class="pre-audit-verdict-main">
+          <div>
+            <h3>${esc(v.titulo)}</h3>
+            <p class="pre-audit-rec-meta">ISSN: <code>${esc(v.issn)}</code> · ${esc(v.editora)}</p>
+            <div class="pre-audit-metrics">
+              <span>${esc(v.financialBadge)}</span>
+              <span>${esc(v.sjr)} · Percentil ${esc(v.pct)}${typeof v.pct === 'number' ? '%' : ''}</span>
+              <span>${esc(v.capes)}</span>
+              <span>${esc(v.idioma)}</span>
+            </div>
+            <p class="pre-audit-just"><strong>Justificativa Editorial:</strong> Melhor equilíbrio entre aderência temática ao manuscrito, rigor bibliométrico (${esc(v.sjr)}) e viabilidade financeira (${esc(v.financialBadge)}).</p>
+          </div>
+          <div class="pre-audit-verdict-actions">
+            <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="pre-audit-submit-btn" style="text-decoration:none;text-align:center">Site Oficial ↗</a>
+            <button type="button" class="pre-audit-catalog-btn" data-find-title="${esc(v.titulo)}">Ver no Catálogo</button>
+            <button type="button" class="pre-audit-save-btn ${isVerdictSaved ? 'saved' : ''}" data-save-id="${esc(v.id)}">
+              ${isVerdictSaved ? '★ Salva na Shortlist' : '☆ Salvar na Shortlist'}
+            </button>
+          </div>
+        </div>
+      </section>
+    ` : ''}
+
+    <section class="pre-audit-dual-track" aria-label="Trilha Dupla de Recomendação">
+      <div class="pre-audit-track-col">
+        <div class="pre-audit-track-head diam">
+          <h4>💎 Rota Diamante (100% Gratuita · APC Zero)</h4>
+          <span>${esc(diamCountLabel)}</span>
+        </div>
+        <div class="pre-audit-rec-grid">
+          ${result.diamondTop3.length
+            ? result.diamondTop3.map((e, i) => renderTrackCard(e, `${i + 1}ª Diamante`)).join('')
+            : '<p class="pre-audit-empty-track">Nenhum periódico Diamante exato encontrado nesta área; veja a rota CAPES PADICT ao lado.</p>'}
+        </div>
+      </div>
+
+      <div class="pre-audit-track-col">
+        <div class="pre-audit-track-head impact">
+          <h4>🚀 Rota Alto Impacto (Pagos &amp; CAPES PADICT)</h4>
+          <span>${esc(impactCountLabel)}</span>
+        </div>
+        <div class="pre-audit-rec-grid">
+          ${result.impactTop3.length
+            ? result.impactTop3.map((e, i) => renderTrackCard(e, `${i + 1}ª Alto Impacto`)).join('')
+            : '<p class="pre-audit-empty-track">Nenhum periódico adicional encontrado neste recorte.</p>'}
+        </div>
+      </div>
+    </section>
+
+    ${result.diamondRadar.length ? `
+      <details class="pre-audit-radar">
+        <summary>+ Ver outros periódicos Diamante relacionados (Lista Rápida · ${result.diamondRadar.length})</summary>
+        <div class="pre-audit-radar-table-wrap">
+          <table class="pre-audit-radar-table">
+            <thead><tr><th>Revista</th><th>ISSN</th><th>Percentil</th><th>Idioma</th><th>Link</th></tr></thead>
+            <tbody>${radarRows}</tbody>
+          </table>
+        </div>
+      </details>
+    ` : ''}
+
+    <section class="pre-audit-diag" aria-label="Auditoria Crítica de Rigor">
       <div class="pre-audit-score-row">
         <div class="pre-audit-score-pill tone-${scoreTone}">
-          <strong>${result.readinessScore}</strong><span>/100</span>
+          <strong>${result.stageA.readinessScore}</strong><span>/100</span>
         </div>
         <div>
-          <h3>Diagnóstico de Rigor da Escrita (Prevenção de Desk Rejection)</h3>
-          <p class="pre-audit-sub">Auditoria baseada em critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Análise Editorial' : '· Regras Editoriais'}.</p>
+          <h3>Auditoria Crítica de Rigor &amp; Prevenção de Desk Rejection</h3>
+          <p class="pre-audit-sub">Critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Análise Editorial' : '· Regras Editoriais'}.</p>
         </div>
       </div>
 
       <div class="pre-audit-cols">
         <div class="pre-audit-box ok">
-          <h4>Pontos Fortes</h4>
-          <ul>${result.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          <h4>Pontos Fortes Comprovados</h4>
+          <ul>${result.stageA.strengths.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         </div>
         <div class="pre-audit-box warn">
-          <h4>Falhas Críticas &amp; Riscos</h4>
-          <ul>${result.criticalFlaws.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          <h4>Riscos Críticos de Desk Rejection</h4>
+          <ul>${result.stageA.criticalFlaws.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         </div>
       </div>
 
       <div class="pre-audit-box rewrite">
-        <h4>Sugestões Práticas de Reescrita</h4>
-        <ul>${result.rewriteSuggestions.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-        <p class="pre-audit-citations"><strong>Sinais de Referências Citadas:</strong> ${esc(result.citationSignals)}</p>
+        <div class="pre-audit-rewrite-head">
+          <h4>Plano de Ação &amp; Reescrita Pronta</h4>
+          <div class="pre-audit-rewrite-btns">
+            <button type="button" id="pre-audit-copy-rewrite" class="pre-audit-mini-btn">Copiar Sugestão</button>
+            ${result.stageA.condensedText ? '<button type="button" id="pre-audit-toggle-condensed" class="pre-audit-mini-btn">Comparar Versão Enxuta</button>' : ''}
+          </div>
+        </div>
+        <ul>${result.stageA.rewriteSuggestions.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+        ${result.stageA.condensedText ? `
+          <div id="pre-audit-condensed-box" class="pre-audit-condensed-box" hidden>
+            <strong>Sugestão Enxuta (&le; 220 palavras):</strong>
+            <p>${esc(result.stageA.condensedText)}</p>
+          </div>
+        ` : ''}
+        <p class="pre-audit-citations"><strong>Sinais de Referências:</strong> ${esc(result.stageA.citationSignals)}</p>
         ${result.aiRawProse ? `<details class="pre-audit-prose-details"><summary>Ver parecer editorial completo</summary><p class="pre-audit-prose">${esc(result.aiRawProse)}</p></details>` : ''}
       </div>
 
       <div class="pre-audit-checklist">
-        <h4>Checklist Obrigatório Pré-Envio</h4>
+        <div class="pre-audit-chk-head">
+          <h4>Checklist Interativo Pré-Envio</h4>
+          <span id="pre-audit-chk-progress-txt">${checkedCount}/${result.stageA.checklist.length} concluídos (${chkPct}%)</span>
+        </div>
+        <div class="pre-audit-chk-bar"><div id="pre-audit-chk-fill" style="width:${chkPct}%"></div></div>
         <ul>
-          ${result.checklist.map((item, i) => `
-            <li><label><input type="checkbox" id="pre-chk-${i}"> <span>${esc(item)}</span></label></li>
+          ${result.stageA.checklist.map((item, i) => `
+            <li>
+              <label>
+                <input type="checkbox" class="pre-audit-chk-input" data-chk-idx="${i}" ${chkState[`chk_${i}`] ? 'checked' : ''}>
+                <span>${esc(item)}</span>
+              </label>
+            </li>
           `).join('')}
         </ul>
       </div>
-    </div>
 
-    <div class="pre-audit-recs">
-      <div class="pre-audit-recs-head">
-        <h3>Top 03 Periódicos Recomendados no Seu Domínio</h3>
-        <span>Diamante + Acordos CAPES PADICT · Percentil ≥ 50%</span>
+      <div class="pre-audit-retention-bar">
+        <button type="button" id="pre-audit-export-md" class="pre-audit-link-btn">⬇ Exportar Parecer + Shortlist (.MD)</button>
+        <button type="button" id="pre-audit-compare-go" class="pre-audit-link-btn">⚖ Comparar Revistas Selecionadas</button>
+        <button type="button" id="pre-audit-reset-btn" class="pre-audit-link-btn">↻ Testar Novo Resumo</button>
       </div>
-      ${result.capesInTop3 > 0 ? `
-        <p class="pre-audit-cascade-note">
-          Encontramos <strong>${result.diamInTop3}</strong> periódico(s) Diamante (≥ 50%) aderente(s) ao escopo do seu estudo. Para completar suas 3 opções estratégicas sem falsos positivos de área, selecionamos periódicos de alto impacto elegíveis à isenção de taxa via Acordos CAPES PADICT.
-        </p>
-      ` : ''}
-      <div class="pre-audit-rec-grid">
-        ${recCardsHtml}
-      </div>
-    </div>
+    </section>
   `;
 
   wrap.querySelectorAll('.pre-audit-save-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const saved = toggleShortlistId(btn.dataset.saveId);
       btn.classList.toggle('saved', saved);
-      btn.textContent = saved ? '★ Salva na Shortlist' : '☆ Salvar Shortlist';
+      btn.textContent = saved ? '★ Salva' : '☆ Shortlist';
     });
   });
 
@@ -742,9 +766,57 @@ function renderAuditResult(result) {
         qInput.value = title;
         qInput.dispatchEvent(new Event('input', { bubbles: true }));
       }
-      const sec = $('revistas');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('revistas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  });
+
+  $('pre-audit-copy-rewrite')?.addEventListener('click', async e => {
+    const txt = result.stageA.condensedText || result.stageA.rewriteSuggestions.join('\n');
+    try {
+      await navigator.clipboard.writeText(txt);
+      e.target.textContent = '✓ Copiado!';
+      setTimeout(() => { e.target.textContent = 'Copiar Sugestão'; }, 1800);
+    } catch {
+      e.target.textContent = 'Selecione manualmente';
+    }
+  });
+
+  $('pre-audit-toggle-condensed')?.addEventListener('click', () => {
+    const box = $('pre-audit-condensed-box');
+    if (box) box.hidden = !box.hidden;
+  });
+
+  wrap.querySelectorAll('.pre-audit-chk-input').forEach(inp => {
+    inp.addEventListener('change', () => {
+      const st = getChecklistState();
+      st[`chk_${inp.dataset.chkIdx}`] = inp.checked;
+      saveChecklistState(st);
+      const total = result.stageA.checklist.length;
+      const done = Array.from(wrap.querySelectorAll('.pre-audit-chk-input')).filter(x => x.checked).length;
+      const pct = Math.round((done / total) * 100);
+      if ($('pre-audit-chk-progress-txt')) $('pre-audit-chk-progress-txt').textContent = `${done}/${total} concluídos (${pct}%)`;
+      if ($('pre-audit-chk-fill')) $('pre-audit-chk-fill').style.width = `${pct}%`;
+    });
+  });
+
+  $('pre-audit-export-md')?.addEventListener('click', () => {
+    if (lastRenderedResult) exportMarkdownReport(lastRenderedResult);
+  });
+
+  $('pre-audit-compare-go')?.addEventListener('click', () => {
+    $('comparar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('pre-audit-reset-btn')?.addEventListener('click', () => {
+    const textEl = $('pre-audit-text');
+    if (textEl) {
+      textEl.value = '';
+      textEl.dispatchEvent(new Event('input'));
+      textEl.focus();
+    }
+    wrap.hidden = true;
+    if ($('pre-audit-status')) $('pre-audit-status').textContent = '';
+    $('auditoria-pre-submissao')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
 
@@ -770,28 +842,31 @@ async function handleAuditSubmit() {
   const expectationKey = expEl?.value || 'impacto';
 
   btn.disabled = true;
-  btn.textContent = 'Auditando manuscrito e cruzando periódicos…';
+  btn.textContent = 'Analisando manuscrito e trilhas…';
   if (statusEl) {
-    statusEl.textContent = 'Etapa 1/2: Filtrando base Diamante (≥ 50%) e verificando aderência temática…';
+    statusEl.textContent = 'Etapa 1/2: Cruzando domínio científico (Diamante + CAPES PADICT)…';
     statusEl.className = 'pre-audit-status loading';
   }
 
   try {
     const revistas = await loadCatalog();
-    const { domain, top15 } = selectTop15Candidates(revistas, sanitized, expectationKey);
+    const dual = buildDualTrackCandidates(revistas, sanitized, expectationKey);
 
-    let finalPool = [...top15];
-    if (finalPool.length < 3) {
-      if (statusEl) statusEl.textContent = 'Complementando opções no domínio via OpenAlex (CAPES PADICT)…';
-      const existingIssns = new Set(finalPool.map(x => x.compact.issn));
-      const extra = await fetchComplementaryCapesOpenAlex(sanitized, domain, existingIssns);
+    if (dual.impactTop3.length < 3) {
+      const existingIssns = new Set([...dual.diamondTop3, ...dual.impactTop3].map(x => x.compact.issn));
+      const extra = await fetchComplementaryCapesOpenAlex(sanitized, dual.domain, existingIssns);
       if (extra.length) {
-        finalPool = [...finalPool, ...extra].slice(0, 15);
+        dual.impactTop3 = [...dual.impactTop3, ...extra].slice(0, 3);
       }
     }
 
-    if (statusEl) statusEl.textContent = 'Etapa 2/2: Executando auditoria pré-submissão e cruzamento editorial…';
-    const prompt = buildAuditPrompt(sanitized, designKey, expectationKey, finalPool.map(x => x.compact));
+    if (statusEl) statusEl.textContent = 'Etapa 2/2: Gerando auditoria editorial e prevenção de desk rejection…';
+    const top3ForPrompt = [
+      dual.topVerdict?.compact,
+      dual.diamondTop3[0]?.compact,
+      dual.impactTop3[0]?.compact,
+    ].filter(Boolean);
+    const prompt = buildAuditPrompt(sanitized, designKey, expectationKey, top3ForPrompt);
 
     let aiAnswer = '';
     try {
@@ -811,11 +886,18 @@ async function handleAuditSubmit() {
       aiAnswer = '';
     }
 
-    const result = buildFinalResult(aiAnswer, sanitized, designKey, expectationKey, finalPool);
+    const stageA = heuristicStageA(sanitized, designKey, dual.topVerdict?.compact);
+    const result = {
+      ...dual,
+      stageA,
+      aiUsed: Boolean(aiAnswer.trim().length > 20),
+      aiRawProse: aiAnswer.trim().length > 20 ? aiAnswer.trim() : '',
+    };
+
     renderAuditResult(result);
 
     if (statusEl) {
-      statusEl.textContent = 'Auditoria concluída: diagnóstico de rigor e 3 revistas Diamante prontos abaixo.';
+      statusEl.textContent = 'Auditoria concluída: Veredito Principal, Trilha Dupla e Checklist prontos abaixo.';
       statusEl.className = 'pre-audit-status ok';
     }
   } catch (err) {
@@ -825,14 +907,59 @@ async function handleAuditSubmit() {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Descobrir 3 revistas agora ✦';
+    btn.textContent = 'Encontrar Revistas & Auditar Artigo ✦';
   }
+}
+
+function updateWordMeter() {
+  const textEl = $('pre-audit-text');
+  const countEl = $('pre-audit-word-count');
+  const fillEl = $('pre-audit-quality-fill');
+  const labelEl = $('pre-audit-quality-label');
+  if (!textEl || !countEl || !fillEl || !labelEl) return;
+
+  const words = textEl.value.trim() ? textEl.value.trim().split(/\s+/).length : 0;
+  countEl.textContent = `${words} palavra${words === 1 ? '' : 's'}`;
+
+  let pct = 0;
+  let cls = 'empty';
+  let msg = 'Cole seu resumo para iniciar';
+  if (words > 0 && words < 80) {
+    pct = 30; cls = 'short'; msg = 'Contexto curto — adicione método e resultados';
+  } else if (words >= 80 && words < 150) {
+    pct = 65; cls = 'good'; msg = 'Bom contexto — pronto para busca';
+  } else if (words >= 150 && words <= 250) {
+    pct = 100; cls = 'ideal'; msg = 'Extensão ideal (150–250 palavras)';
+  } else if (words > 250) {
+    pct = 88; cls = 'long'; msg = 'Extenso (> 250 palavras — geraremos versão enxuta)';
+  }
+
+  fillEl.style.width = `${pct}%`;
+  fillEl.className = `pre-audit-quality-fill state-${cls}`;
+  labelEl.textContent = msg;
+}
+
+function initSegmentedControls() {
+  document.querySelectorAll('.pre-audit-seg-group').forEach(group => {
+    const targetId = group.dataset.targetSelect;
+    const select = $(targetId);
+    group.querySelectorAll('.pre-audit-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.pre-audit-seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (select) select.value = btn.dataset.value;
+      });
+    });
+  });
 }
 
 function initPreSubmissionAudit() {
   const btn = $('pre-audit-submit');
   if (!btn) return;
   btn.addEventListener('click', handleAuditSubmit);
+  $('pre-audit-text')?.addEventListener('input', updateWordMeter);
+  updateWordMeter();
+  initSegmentedControls();
 
   document.querySelectorAll('a[href="#auditoria-pre-submissao"]').forEach(link => {
     link.addEventListener('click', () => {
