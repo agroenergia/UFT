@@ -388,6 +388,7 @@ const LINE_QUERIES = {
   sustentabilidade: '(sustainability OR bioeconomy OR climate OR biodiversity) AND ("life cycle" OR carbon OR environment)',
   bioprocessos: '(energy OR materials OR bioprocess OR fermentation) AND (optimization OR efficiency OR renewable)',
   digital: '("machine learning" OR "artificial intelligence" OR "data science") AND (governance OR healthcare OR agriculture OR education)',
+  tocantins: 'Tocantins AND (sustainability OR bioenergy OR agriculture OR health OR education)',
 };
 
 function renderHorizontalBars(containerId, entries, palette) {
@@ -648,6 +649,32 @@ async function handleLattesXmlUpload(evt) {
   });
 }
 
+async function renderTocantinsHighlight() {
+  const jWrap = $('bi-to-journals-chart');
+  const yWrap = $('bi-to-yearly-chart');
+  if (!jWrap || !yWrap) return;
+
+  try {
+    const snapResp = await fetch('./assets/data/openalex-snapshot.json');
+    const snap = await snapResp.json();
+    const toHighlight = snap?.tocantinsHighlight;
+    const toOverview = snap?.overviewByLine?.tocantins;
+
+    if (toHighlight?.topJournals) {
+      renderHorizontalBars('bi-to-journals-chart', toHighlight.topJournals, ['#059669', '#0e7490', '#15803d', '#0284c7', '#b45309']);
+    }
+    if (toOverview?.yearly) {
+      const yearEntries = toOverview.yearly.map(y => [`Ano ${y.year}`, y.oaTotal]);
+      renderHorizontalBars('bi-to-yearly-chart', yearEntries, ['#059669', '#059669', '#0e7490', '#0e7490', '#15803d']);
+    }
+    if ($('bi-to-badge') && toHighlight?.totalDois) {
+      $('bi-to-badge').textContent = `${toHighlight.totalDois.toLocaleString('pt-BR')} DOIs · Crossref + OpenAlex`;
+    }
+  } catch (e) {
+    console.error('Erro ao renderizar destaque Tocantins:', e);
+  }
+}
+
 async function initBiModule() {
   try {
     const [revResp, capesResp] = await Promise.all([
@@ -669,6 +696,7 @@ async function initBiModule() {
   renderPercentileAndIndexation();
   applyBiTableFilters(true);
   renderLattesDashboard(DEFAULT_LATTES_DATA);
+  renderTocantinsHighlight();
   setTimeout(loadNationalRankings, 2800);
 
   $('filter-line')?.addEventListener('change', loadNationalRankings);
