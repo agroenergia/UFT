@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207f">
 </head>
 <body class="nature-glass-site">
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
@@ -31,8 +31,10 @@
       <a href="#inicio" class="on">Início</a>
       <a href="#vitrine-diamante">Vitrine (&gt; 50%)</a>
       <a href="#revistas">Catálogo</a>
+      <a href="#comparar">Comparar</a>
       <a href="apresentacao.html" class="nav-live-pill"><span class="live-dot-mini" aria-hidden="true"></span> Painel BI</a>
-      <a href="sobre.html">Sobre &amp; Regras</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sugerir">Contato</a>
     </nav>
   </div>
 </header>
@@ -99,6 +101,78 @@
 </section>
 <section class="catalog-section site-stage stage-catalog" id="revistas" aria-labelledby="titulo-revistas"><div class="section-heading catalog-heading"><div><span class="eyebrow">Catálogo</span><h2 id="titulo-revistas">Revistas acadêmicas</h2></div><p id="catalog-summary" class="catalog-summary" aria-live="polite">Carregando catálogo…</p></div>
 <div class="catalog-filter-panel" aria-labelledby="catalog-filter-title"><div class="catalog-filter-heading"><div><h3 id="catalog-filter-title">Encontre revistas para o seu artigo</h3><p>Busque por tema, título ou ISSN, ou ative um filtro rápido abaixo. Todos os resultados atualizam na hora.</p></div><button id="limpar" type="button">Limpar escolhas</button></div><label class="catalog-filter-field catalog-query" for="q"><span>O que você procura?</span><input id="q" data-filter-label="Busca" type="search" placeholder="Ex.: inteligência artificial, sustentabilidade, nome da revista ou ISSN" aria-label="Pesquisar revistas"></label><div class="catalog-quick-pills" role="group" aria-label="Filtros rápidos do catálogo"><button type="button" class="cat-pill" data-cat-quick="sem">💎 Sem APC / Rota Gratuita</button><button type="button" class="cat-pill" data-cat-quick="capes">🏛️ Acordo CAPES PADICT</button><button type="button" class="cat-pill" data-cat-quick="q1">📊 Percentil ≥ 50 (A1/A2)</button><button type="button" class="cat-pill" data-cat-quick="pt">🇧🇷 Aceita Português</button></div><div class="program-filter"><label><input id="program-only" type="checkbox"> Mostrar somente revistas com percentil CiteScore/JIF ≥ 50 na Scopus/WoS</label><small>Filtra automaticamente as revistas de maior impacto para pós-graduação.</small></div><details class="catalog-advanced-filters"><summary>Filtros avançados (Área, Estrato/Percentil, CAPES, Indexação, SJR, Idioma) ▾</summary><div class="catalog-filter-list"><label class="catalog-filter-field" for="area"><span>Área de pesquisa</span><select id="area" data-filter-label="Área de pesquisa"><option value="">Todas as áreas</option></select></label><label class="catalog-filter-field" for="percentil"><span>Posição ou faixa de percentil</span><select id="percentil" data-filter-label="Faixa de percentil" aria-describedby="percentil-help"><option value="">Qualquer percentil</option><option value="90">Top 10% (Percentil ≥ 90)</option><option value="80">Top 20% (Percentil ≥ 80)</option><option value="50">Percentil a partir de 50 (Critério CAPES)</option><option value="90-100">Faixa 90% a 100% (Altíssimo impacto)</option><option value="75-89">Faixa 75% a 89% (Alto impacto / Q1)</option><option value="50-74">Faixa 50% a 74% (Mediana a alto / Q2)</option><option value="0-49">Abaixo de 50% (Demais revistas)</option></select><small id="percentil-help">Usa o maior percentil informado entre CiteScore e JIF.</small></label><label class="catalog-filter-field" for="acordoCapes"><span>Apoio CAPES (Acordo de publicação)</span><select id="acordoCapes" data-filter-label="Apoio CAPES" aria-describedby="acordoCapes-help"><option value="">Todos os periódicos</option><option value="sim">Com acordo CAPES confirmado</option><option value="nao">Sem acordo CAPES confirmado</option></select><small id="acordoCapes-help">Isenção de taxa APC condicionada às regras vigentes da CAPES.</small></label><label class="catalog-filter-field" for="custo"><span>Forma de publicação / Custo</span><select id="custo" data-filter-label="Forma de publicação" aria-describedby="custo-help"><option value="">Qualquer opção</option><option value="sem">Sem APC ou pela rota de assinatura (gratuito)</option><option value="oa">Com taxa de publicação informada (Acesso Aberto)</option><option value="confirmar">Custos a confirmar</option></select><small id="custo-help">Rota de assinatura permite publicar sem pagar taxa de APC.</small></label><label class="catalog-filter-field" for="indexacao"><span>Indexação internacional</span><select id="indexacao" data-filter-label="Indexação" aria-describedby="indexacao-help"><option value="">Qualquer base</option><option value="scopus">Indexada na Scopus</option><option value="wos">Indexada na Web of Science</option><option value="either">Scopus ou Web of Science</option></select><small id="indexacao-help">Presença comprovada em bases bibliográficas oficiais.</small></label><label class="catalog-filter-field" for="sjr"><span>Quartil da revista (SJR)</span><select id="sjr" data-filter-label="Quartil (SJR)" aria-describedby="sjr-help"><option value="">Qualquer quartil</option><option value="Q1">Q1 (Primeiro quartil)</option><option value="Q2">Q2 (Segundo quartil)</option><option value="Q1/Q2">Q1 ou Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select><small id="sjr-help">Quartil de impacto SCImago Journal Rank.</small></label><label class="catalog-filter-field" for="score"><span>Pontuação CiteScore</span><select id="score" data-filter-label="CiteScore" aria-describedby="score-help"><option value="">Qualquer pontuação</option><option value="5">CiteScore a partir de 5</option><option value="10">CiteScore a partir de 10</option><option value="15">CiteScore a partir de 15</option><option value="20">CiteScore a partir de 20</option></select><small id="score-help">Pontuação absoluta da métrica oficial Scopus.</small></label><label class="catalog-filter-field" for="idioma"><span>Idioma de submissão</span><select id="idioma" data-filter-label="Idioma"><option value="">Todos os idiomas</option><option value="Português">Aceita Português</option><option value="Inglês">Aceita Inglês</option></select><small id="idioma-help">Idiomas aceitos pelo conselho editorial da revista.</small></label><label class="catalog-filter-field" for="criterio"><span>Recorte do catálogo</span><select id="criterio" data-filter-label="Recorte do catálogo" aria-describedby="criterio-help"><option value="">Todo o catálogo</option><option value="selecao" id="selecao-option">Seleção da equipe</option><option value="abaixo">Demais registros</option><option value="confirmar">Em conferência</option></select><small id="criterio-help">Classificação da curadoria do projeto.</small></label></div></details><details class="catalog-data-details"><summary>Sobre os dados e cobertura das métricas</summary><p id="metric-coverage" role="status"></p><p>Confirme escopo, taxas e indicadores com as fontes oficiais e seu orientador. <a href="sobre.html">Entenda os indicadores</a> · <a href="#sinais-alerta">Veja sinais de alerta editorial</a>.</p></details></div><div class="catalog-results-bar"><span id="count" role="status" aria-live="polite"></span><label for="ord">Mostrar primeiro<select id="ord"><option value="nome">Nome A–Z</option><option value="percentil">Maior percentil informado</option><option value="citescore">Maior CiteScore</option><option value="tier">Prioridade da equipe</option></select></label></div><div id="active-filters" class="active-filters" aria-label="Suas escolhas"></div><div id="lista" class="journal-grid"></div><nav class="catalog-pagination" id="catalog-pagination" aria-label="Navegação de páginas do catálogo"><div class="pagination-info"><span class="pagination-summary" id="pagination-summary" role="status" aria-live="polite"></span></div><div class="pagination-controls"><button type="button" class="pagination-btn pagination-nav" id="pagination-prev" aria-label="Página anterior">← Anterior</button><div class="pagination-numbers" id="pagination-numbers"></div><button type="button" class="pagination-btn pagination-nav" id="pagination-next" aria-label="Próxima página">Próxima →</button></div><div class="pagination-size"><label for="per-page-select"><span>Por página:</span><select id="per-page-select" aria-label="Revistas por página"><option value="12">12</option><option value="24" selected>24</option><option value="48">48</option><option value="all">Todas</option></select></label></div></nav></section>
+<section class="compare-section site-stage stage-compare" id="comparar" aria-labelledby="titulo-comparar">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">ANÁLISE LADO A LADO</span>
+      <h2 id="titulo-comparar">Comparar revistas</h2>
+    </div>
+  </div>
+  <div class="scroll" id="cmp-tabela" aria-live="polite"></div>
+</section>
+<section id="faq" class="site-stage stage-faq faq-section" aria-labelledby="faq-title">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">DÚVIDAS &amp; ORIENTAÇÕES</span>
+      <h2 id="faq-title">Perguntas Frequentes (FAQ)</h2>
+    </div>
+    <p class="faq-lead-text">Guia direto sobre Acesso Aberto Diamante (APC Zero), Acordos CAPES (Portaria nº 120/2024) e critérios Scopus® / Web of Science™.</p>
+  </div>
+  <div class="faq-accordion">
+    <details class="faq-item" open>
+      <summary class="faq-question"><span class="faq-q-text">1. O que são Periódicos Diamante (APC Zero) e Acordos CAPES (Read &amp; Publish)?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer">
+        <p><strong>Acesso Aberto Diamante</strong> reúne revistas 100% gratuitas para autores e leitores (sem taxa de submissão ou publicação). Já os <strong>Acordos Read &amp; Publish (PADICT · Portaria CAPES nº 120/2024)</strong> cobrem o APC em grandes editoras (Springer Nature, Elsevier, Wiley, IEEE, ACM, ACS, Royal Society) para autores vinculados a instituições participantes.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="faq-sem-taxa">
+      <summary class="faq-question"><span class="faq-q-text">2. Quais são os requisitos para obter isenção de APC via CAPES?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer">
+        <p>O autor correspondente deve possuir vínculo institucional ativo com universidade/instituição participante, <strong>ORCID validado em meusdados.capes.gov.br</strong>, submeter usando o <strong>e-mail institucional</strong> oficial e ter o artigo aprovado por revisão por pares.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="faq-portugues">
+      <summary class="faq-question"><span class="faq-q-text">3. Há revistas nacionais e em português com boa avaliação?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer">
+        <p>Sim. Use a aba <strong>🇧🇷 Nacionais &amp; APC (R$)</strong> na Vitrine ou o filtro rápido <strong>🇧🇷 Aceita Português</strong> no Catálogo para localizar periódicos brasileiros com percentil &gt; 50% e taxas transparentes em reais ou isenção total.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="faq-combina">
+      <summary class="faq-question"><span class="faq-q-text">4. Como saber se meu artigo combina com a revista escolhida?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
+      <div class="faq-answer">
+        <p>Compare o percentil CiteScore™/JIF™, o escopo editorial na <strong>Ficha completa</strong> e os prazos estimados lado a lado na seção <strong>Comparar</strong>, validando sempre a escolha final no site oficial da revista e com seu orientador.</p>
+      </div>
+    </details>
+  </div>
+</section>
+<section id="sugerir" class="suggest-section site-stage stage-suggest contact-panel" aria-labelledby="sugerir-titulo">
+  <div class="suggest-header">
+    <div>
+      <span class="eyebrow">CONTATO DIRETO</span>
+      <h2 id="sugerir-titulo">Fale com o administrador</h2>
+      <p>Envie sugestão de revista, correção de métrica ou dúvida sobre Acordos CAPES.</p>
+    </div>
+    <a class="contact-email" href="mailto:mdqmichael@gmail.com">mdqmichael@gmail.com ↗</a>
+  </div>
+  <form id="suggest-form" class="suggest-form">
+    <div class="suggest-grid">
+      <div class="field"><label for="nome">Nome (opcional)</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" maxlength="160"></div>
+      <div class="field"><label for="email">E-mail (opcional, para resposta)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" maxlength="254"></div>
+      <div class="field field-full"><label for="assunto">Assunto</label><select id="assunto" name="assunto"><option value="Sugestão de revista">Sugestão de nova revista</option><option value="Correção de dados / métrica">Correção de métrica ou link</option><option value="Dúvida sobre Acordos CAPES / Critérios">Dúvida sobre Acordos CAPES / Critérios</option><option value="Outro assunto">Outro assunto</option></select></div>
+      <div class="field field-full"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="3" required maxlength="5000" placeholder="Escreva sua sugestão ou dúvida."></textarea></div>
+    </div>
+    <fieldset class="contact-channels"><legend>Como prefere enviar?</legend><label><input type="radio" name="contact-channel" value="gmail" checked> Gmail na web</label><label><input type="radio" name="contact-channel" value="mailto"> App de e-mail</label><label><input type="radio" name="contact-channel" value="copy"> Copiar mensagem</label></fieldset>
+    <div class="suggest-actions"><button type="submit" id="suggest-submit-btn" class="primary suggest-submit">Enviar mensagem</button></div>
+    <div id="contact-feedback" class="contact-feedback" role="status" aria-live="polite" hidden>
+      <p id="contact-status-text"></p>
+      <div class="contact-feedback-actions">
+        <a id="contact-gmail-link" class="primary" href="#" target="_blank" rel="noopener noreferrer">Abrir no Gmail ↗</a>
+        <a id="contact-mailto-link" class="btn" href="#">Abrir app de e-mail ↗</a>
+        <button id="contact-copy-btn" type="button" class="btn">Copiar mensagem</button>
+      </div>
+    </div>
+  </form>
+</section>
 </main>
 <footer class="site-footer compact-footer">
   <div class="footer-inner" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px">
@@ -114,17 +188,8 @@
 <div id="floating-compare-bar" class="floating-compare-bar" hidden>
   <span><strong id="floating-compare-count">0</strong> revista(s) para comparar</span>
   <div style="display:flex;gap:8px">
-    <button type="button" id="floating-compare-open" class="banner-primary" style="padding:6px 14px;font-size:.82rem">Comparar agora</button>
+    <a href="#comparar" id="floating-compare-open" class="banner-primary" style="padding:6px 14px;font-size:.82rem;text-decoration:none">Ver comparação ↓</a>
     <button type="button" id="floating-compare-clear" class="shortlist-close">Limpar</button>
-  </div>
-</div>
-<div id="compare-modal" class="compare-modal" hidden aria-modal="true" role="dialog" aria-labelledby="titulo-comparar">
-  <div class="compare-modal-card">
-    <div class="shortlist-head" style="margin-bottom:12px">
-      <h2 id="titulo-comparar" style="margin:0">Comparação Lado a Lado</h2>
-      <button type="button" id="compare-modal-close" class="shortlist-close" aria-label="Fechar comparação">✕</button>
-    </div>
-    <div class="scroll" id="cmp-tabela" aria-live="polite"></div>
   </div>
 </div>
 <aside id="home-shortlist-drawer" class="home-shortlist-drawer" aria-label="Gaveta de curadoria pessoal" aria-hidden="true">
@@ -141,10 +206,10 @@
     <a href="apresentacao.html" class="banner-accent-live" style="width:100%;justify-content:center;margin-top:8px">Abrir no Painel BI ↗</a>
   </div>
 </aside>
-<script type="module" src="assets/js/app.js?v=20261207e"></script>
-<script type="module" src="assets/js/accessibility.js?v=20261207e"></script>
+<script type="module" src="assets/js/app.js?v=20261207f"></script>
+<script type="module" src="assets/js/accessibility.js?v=20261207f"></script>
 <script type="module" src="assets/js/contact.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/visitor-tracker.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
-<script type="module" src="assets/js/home-growth.js?v=20261207e"></script></body></html>
+<script type="module" src="assets/js/home-growth.js?v=20261207f"></script></body></html>
