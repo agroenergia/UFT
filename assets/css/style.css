@@ -3318,6 +3318,21 @@ body.nature-glass-site { background: var(--bg-canvas); }
   font-size: 0.72rem; font-weight: 700; color: #059669; background: #ecfdf5;
   border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 999px;
 }
+.pre-audit-capes-badge {
+  font-size: 0.72rem; font-weight: 700; color: #1e3a8a; background: #eff6ff;
+  border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px;
+}
+.pre-audit-cascade-note {
+  margin: 0 0 10px; padding: 8px 11px; border-radius: 8px;
+  background: #eff6ff; border: 1px solid #bfdbfe; border-left: 3px solid #1e3a8a;
+  font-size: 0.79rem; color: #1e3a8a; line-height: 1.4;
+}
+.pre-audit-prose-details { margin-top: 8px; font-size: 0.78rem; color: #1e293b; }
+.pre-audit-prose-details summary { cursor: pointer; font-weight: 600; color: #1e3a8a; }
+.pre-audit-prose {
+  margin: 6px 0 0; padding: 8px 10px; background: #fff; border: 1px solid #e2e8f0;
+  border-radius: 8px; white-space: pre-wrap; line-height: 1.45; color: #334155;
+}
 .pre-audit-rec-card h4 { margin: 0 0 2px; font-size: 0.95rem; color: #0f172a; font-family: Georgia, serif; }
 .pre-audit-rec-meta { margin: 0 0 8px; font-size: 0.76rem; color: #64748b; }
 .pre-audit-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }

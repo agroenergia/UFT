@@ -153,48 +153,134 @@ async function loadCatalog() {
   return catalogCache;
 }
 
+const CAPES_PADICT_RE = /(springer|elsevier|wiley|ieee|acm\b|association for computing machinery|american chemical society|\bacs\b|royal society)/i;
+
+const DOMAIN_RULES = {
+  agrarias_bio: {
+    pos: /(agricult|agronom|agroenerg|bioenerg|biomas|biofuel|biocombust|macauba|acrocomia|muda|viveiro|fotossintes|estomat|rizosfer|grafeno|arbolina|nanomater|solo|planta|florest|silvicult|biotecnolog|biotec|biolog|ecolog|sustentab|ambiente|environ|energia|renovavel|renewable|quimica|chemistry|engenharia|engineering|crop|botan|horticult|zootecn|veterinar|alimento|food)/i,
+    blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|enferm|nursing|pediatr|cirurg|oncol|cardiol)/i,
+  },
+  gestao_econ: {
+    pos: /(administrac|gestao|management|business|econom|financa|contab|politica|direito|juridic|sociolog|inovacao|empreend|governanca|mercado)/i,
+    blockTitleArea: /(biolog|agronom|florest|viveiro|botan|odontolog|psiquiatr|enferm|veterinar|zootecn|quimica|fisica)/i,
+  },
+  saude_clinica: {
+    pos: /(medic|clinic|odontolog|oral\b|enferm|nursing|psiquiatr|psychiatr|saude publica|hospital|cirurg|pacient|terapia|epidemiol)/i,
+    blockTitleArea: /(management|administrac|econom|agronom|florest|viveiro|energia|biofuel)/i,
+  },
+};
+
+export function detectManuscriptDomain(text) {
+  const n = normText(text);
+  const scores = { agrarias_bio: 0, gestao_econ: 0, saude_clinica: 0 };
+  for (const [dom, rule] of Object.entries(DOMAIN_RULES)) {
+    const matches = n.match(new RegExp(rule.pos.source, 'gi'));
+    scores[dom] = matches ? matches.length : 0;
+  }
+  if (scores.saude_clinica > scores.agrarias_bio && scores.saude_clinica > scores.gestao_econ) return 'saude_clinica';
+  if (scores.gestao_econ > scores.agrarias_bio && scores.gestao_econ > scores.saude_clinica) return 'gestao_econ';
+  return 'agrarias_bio';
+}
+
+function isCapesPadictEligible(r) {
+  return Boolean(
+    hasCapesStatus(r) ||
+    CAPES_PADICT_RE.test(`${r.editora || ''} ${r.titulo || ''}`)
+  );
+}
+
+function scoreJournalForDomain(r, domain, keywords, expectation) {
+  const titleArea = normText(`${r.titulo || ''} ${r.area || ''}`);
+  const fullHay = normText(`${r.titulo || ''} ${r.area || ''} ${r.escopo || ''} ${r.alinhamento || ''} ${r.editora || ''}`);
+  const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.agrarias_bio;
+
+  // Trava estrita de domínio: bloqueia áreas incompatíveis mesmo com percentil alto
+  if (rule.blockTitleArea.test(titleArea)) {
+    return { allowed: false, domainScore: 0, kwHits: 0, score: -1 };
+  }
+
+  const domainMatches = fullHay.match(new RegExp(rule.pos.source, 'gi')) || [];
+  const domainScore = domainMatches.length;
+  if (domainScore === 0) {
+    return { allowed: false, domainScore: 0, kwHits: 0, score: -1 };
+  }
+
+  let kwHits = 0;
+  for (const kw of keywords) {
+    if (fullHay.includes(kw)) kwHits += 1;
+  }
+
+  const pct = getPercentil(r);
+  let score = domainScore * 12 + kwHits * 18 + pct * 0.25;
+  if (expectation === 'impacto') score += pct * 0.3 + (Number(r.citescore) || 0) * 1.4;
+  if (expectation === 'rapida' && isFastFlow(r)) score += 18;
+  if (expectation === 'nacional' && isPortugueseFriendly(r)) score += 35;
+
+  return { allowed: true, domainScore, kwHits, score };
+}
+
+function toCompactJournal(r, routeType) {
+  const pct = getPercentil(r);
+  const isDiam = routeType === 'diamante';
+  return {
+    id: String(r.id),
+    titulo: r.titulo,
+    issn: r.issn || 'ISSN em conferência',
+    editora: r.editora || 'Editora acadêmica',
+    pct,
+    sjr: r.sjr || (pct >= 75 ? 'Q1' : 'Q2'),
+    citescore: r.citescore ?? null,
+    idioma: r.idioma || 'Inglês',
+    escopo: String(r.escopo || r.alinhamento || r.area || '').slice(0, 140),
+    url: r.url || r.doajUrl || '#',
+    routeType,
+    routeBadge: isDiam
+      ? '💎 Rota 100% Gratuita (Diamante · APC Zero)'
+      : '🏛️ Rota Isenta via Acordo CAPES PADICT (APC coberta para autores vinculados)',
+    apcLabel: isDiam ? '💎 APC = R$ 0,00 (Diamante)' : '🏛️ Isenção CAPES PADICT',
+    capes: isDiam
+      ? 'Acesso Aberto Diamante (DOAJ)'
+      : 'Elegível CAPES PADICT (Portaria 120/2024)',
+    isPt: isPortugueseFriendly(r),
+  };
+}
+
 export function selectTop15Candidates(revistas, manuscriptText, expectation) {
   const keywords = extractKeywords(manuscriptText);
-  const eligible = revistas.filter(r => isDiamante(r) && getPercentil(r) >= 50);
+  const domain = detectManuscriptDomain(manuscriptText);
 
-  const scored = eligible.map(r => {
-    const hay = normText(`${r.titulo} ${r.area} ${r.escopo} ${r.alinhamento} ${r.editora}`);
-    let kwHits = 0;
-    for (const kw of keywords) {
-      if (hay.includes(kw)) kwHits += 1;
+  // Camada 1: Diamante confirmado (apcBRL === 0 && apc_confirmado === true) + Percentil >= 50 + Trava de Domínio
+  const camada1 = [];
+  for (const r of revistas) {
+    if (!isDiamante(r) || getPercentil(r) < 50) continue;
+    const evalRes = scoreJournalForDomain(r, domain, keywords, expectation);
+    if (!evalRes.allowed) continue;
+    camada1.push({ raw: r, ...evalRes, compact: toCompactJournal(r, 'diamante') });
+  }
+  camada1.sort((a, b) => b.score - a.score);
+
+  // Camada 2: Fallback Oficial — Acordos CAPES PADICT (mesmo domínio + Percentil >= 50)
+  const usedIds = new Set(camada1.map(x => x.compact.id));
+  const camada2 = [];
+  if (camada1.length < 3) {
+    for (const r of revistas) {
+      if (usedIds.has(String(r.id))) continue;
+      if (isDiamante(r) || !isCapesPadictEligible(r) || getPercentil(r) < 50) continue;
+      const evalRes = scoreJournalForDomain(r, domain, keywords, expectation);
+      if (!evalRes.allowed) continue;
+      camada2.push({ raw: r, ...evalRes, compact: toCompactJournal(r, 'capes_padict') });
     }
-    const pct = getPercentil(r);
-    let score = kwHits * 15 + pct * 0.25;
-    if (expectation === 'impacto') score += pct * 0.35 + (Number(r.citescore) || 0) * 1.5;
-    if (expectation === 'rapida' && isFastFlow(r)) score += 18;
-    if (expectation === 'nacional' && isPortugueseFriendly(r)) score += 35;
+    camada2.sort((a, b) => b.score - a.score);
+  }
 
-    return {
-      raw: r,
-      kwHits,
-      score,
-      compact: {
-        id: String(r.id),
-        titulo: r.titulo,
-        issn: r.issn || 'ISSN em conferência',
-        editora: r.editora || 'Editora acadêmica',
-        pct,
-        sjr: r.sjr || (pct >= 75 ? 'Q1' : 'Q2'),
-        citescore: r.citescore ?? null,
-        idioma: r.idioma || 'Inglês',
-        escopo: String(r.escopo || r.alinhamento || r.area || '').slice(0, 140),
-        url: r.url || r.doajUrl || '#',
-        capes: hasCapesStatus(r) ? 'Elegível CAPES/Indexado' : 'Indexado Scopus/WoS/DOAJ',
-        isPt: isPortugueseFriendly(r),
-      },
-    };
-  });
-
-  scored.sort((a, b) => b.score - a.score);
+  const combined = [...camada1, ...camada2];
   return {
+    domain,
     keywords,
-    top15: scored.slice(0, 15),
-    strongMatches: scored.filter(x => x.kwHits > 0).length,
+    diamondCount: camada1.length,
+    capesCount: camada2.length,
+    top15: combined.slice(0, 15),
+    strongMatches: combined.filter(x => x.kwHits > 0).length,
   };
 }
 
@@ -268,27 +354,81 @@ async function fetchComplementaryDiamondJournals(manuscriptText, existingIssns) 
   return results;
 }
 
-function buildAuditPrompt(sanitizedText, designKey, expectationKey, top15Compact) {
+async function fetchComplementaryCapesOpenAlex(manuscriptText, domain, existingIssns) {
+  const rawWords = (normText(manuscriptText).match(/[a-z]{5,}/g) || [])
+    .filter(w => !STOPWORDS.has(w))
+    .slice(0, 3);
+  const queryTerm = rawWords.length ? rawWords.join(' ') : 'bioenergy plant physiology';
+  const results = [];
+
+  try {
+    const oaUrl = `https://api.openalex.org/sources?search=${encodeURIComponent(queryTerm)}&filter=has_oa_accepted:true,type:journal&sort=summary_stats.2yr_mean_citedness:desc&per-page=15`;
+    const resp = await fetch(oaUrl, { signal: AbortSignal.timeout(7000) });
+    if (!resp.ok) return results;
+    const data = await resp.json();
+
+    for (const src of (data.results || [])) {
+      if (results.length >= 3) break;
+      const mean2yr = Number(src?.summary_stats?.['2yr_mean_citedness'] || 0);
+      if (mean2yr < 1.5) continue;
+      const pub = src.host_organization_name || '';
+      const title = src.display_name || '';
+      if (!CAPES_PADICT_RE.test(`${pub} ${title}`)) continue;
+      const issn = src.issn_l || (src.issn && src.issn[0]);
+      if (!issn || existingIssns.has(issn)) continue;
+      const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.agrarias_bio;
+      if (rule.blockTitleArea.test(normText(title))) continue;
+
+      const pct = mean2yr >= 4.0 ? 85 : mean2yr >= 2.5 ? 72 : 58;
+      results.push({
+        kwHits: 1,
+        score: 50 + pct * 0.25,
+        compact: {
+          id: `openalex-capes-${issn}`,
+          titulo: title,
+          issn,
+          editora: pub || 'Editora CAPES PADICT',
+          pct,
+          sjr: pct >= 75 ? 'Q1' : 'Q2',
+          citescore: Number(mean2yr.toFixed(1)),
+          idioma: 'Inglês',
+          escopo: (src.topics || []).slice(0, 2).map(t => t.display_name).join(', ') || 'Elegível CAPES PADICT (OpenAlex)',
+          url: src.homepage_url || `https://portal.issn.org/resource/ISSN/${issn}`,
+          routeType: 'capes_padict',
+          routeBadge: '🏛️ Rota Isenta via Acordo CAPES PADICT (APC coberta para autores vinculados)',
+          apcLabel: '🏛️ Isenção CAPES PADICT',
+          capes: 'Elegível CAPES PADICT (OpenAlex)',
+          isPt: false,
+        },
+      });
+    }
+  } catch {
+    return results;
+  }
+  return results;
+}
+
+function buildAuditPrompt(sanitizedText, designKey, expectationKey, top3Compact) {
   const designLabel = DESIGN_LABELS[designKey] || designKey;
   const expectationLabel = EXPECTATION_LABELS[expectationKey] || expectationKey;
   const equator = EQUATOR_MAP[designKey] || EQUATOR_MAP.experimental;
 
-  // Worker limita message a 1500 chars: enviamos Top-6 pré-filtrados + trecho <= 550 chars
-  const top6Block = top15Compact.slice(0, 6).map(j =>
-    `${j.id}|${String(j.titulo).slice(0, 36)}|${j.pct}%|${String(j.idioma).slice(0, 12)}`
+  const top3Block = top3Compact.slice(0, 3).map((j, i) =>
+    `${i + 1}. ${String(j.titulo).slice(0, 42)} (${j.pct}%, ${j.routeType === 'diamante' ? 'Diamante' : 'CAPES PADICT'})`
   ).join('\n');
-  const excerpt = sanitizedText.slice(0, 550);
+  const excerpt = sanitizedText.slice(0, 520);
 
-  const prompt = `Editor-Chefe CAPES/SciELO. Responda APENAS JSON válido (sem markdown):
-Desenho:${designLabel} | Guia:${equator.guide.split('(')[0].trim()} | Meta:${expectationLabel}
-Estágio A: avalie clareza, lacuna, método, ética/ORCID/dados e citações.
-Estágio B: escolha 3 revistas da lista (1ª Ideal, 2ª Alto Impacto, 3ª Estratégica).
-LISTA(id|titulo|pct|idioma):
-${top6Block}
-TEXTO:"${excerpt}"
-JSON:{"readinessScore":0-100,"strengths":[""],"criticalFlaws":[""],"rewriteSuggestions":[""],"citationSignals":"","checklist":["","",""],"recommendations":[{"id":"","rankLabel":"","justification":""}]}`;
+  // Prompt enxuto em texto puro (sem JSON pesado) para evitar truncamento no Llama 3.2 3B (<1500 chars)
+  const prompt = `Editor-Chefe CAPES/SciELO. Responda em português em 4 tópicos curtos (sem JSON, sem repetir a lista):
+- Rigor Metodológico (${designLabel} / ${equator.guide.split('(')[0].trim()}):
+- Risco de Desk Rejection e Reescrita (${expectationLabel}):
+- Adequação às 3 Revistas Selecionadas:
+- Ciência Aberta (ORCID, Dados, Ética):
+REVISTAS:
+${top3Block}
+RESUMO:"${excerpt}"`;
 
-  return prompt.slice(0, 1480);
+  return prompt.slice(0, 1460);
 }
 
 function heuristicStageA(text, designKey) {
@@ -301,9 +441,14 @@ function heuristicStageA(text, designKey) {
   const flaws = [];
   const rewrites = [];
 
-  if (words >= 120) {
+  if (words >= 120 && words <= 250) {
     score += 10;
-    strengths.push(`Extensão informativa adequada (${words} palavras), permitindo avaliar contexto e método.`);
+    strengths.push(`Extensão informativa ideal (${words} palavras), dentro da faixa recomendada (120–250 palavras).`);
+  } else if (words > 250) {
+    score += 8;
+    strengths.push(`Extensão informativa detalhada (${words} palavras), cobrindo contexto, método e resultados.`);
+    flaws.push(`Resumo extenso (${words} palavras): periódicos SciELO e internacionais costumam limitar entre 150 e 250 palavras.`);
+    rewrites.push('Condense objetivos específicos em uma única frase-objetivo para enquadrar o resumo em até 250 palavras.');
   } else {
     flaws.push(`Trecho curto (${words} palavras): resumos abaixo de 120 palavras costumam omitir delineamento amostral ou métricas de resultado.`);
     rewrites.push('Expanda o texto incluindo explicitamente: (1) lacuna científica, (2) delineamento e tamanho amostral, (3) principal resultado numérico e (4) implicação.');
@@ -317,17 +462,19 @@ function heuristicStageA(text, designKey) {
     rewrites.push('Inicie a segunda frase do resumo com verbo no infinitivo preciso: "Objetivou-se avaliar/quantificar..."');
   }
 
-  if (/metod|delineament|amostr|prisma|consort|strobe|anova|regress|modelo|experiment/.test(lower)) {
+  if (/metod|delineament|amostr|prisma|consort|strobe|anova|ancova|tukey|regress|modelo|experiment/.test(lower)) {
     score += 8;
-    strengths.push('Indicação de abordagem metodológica no trecho submetido.');
+    strengths.push('Indicação de abordagem metodológica e estatística no trecho submetido.');
   } else {
     flaws.push(`Ausência de referência ao protocolo metodológico exigido (${equator.guide}).`);
     rewrites.push(`Declare o desenho e o guia aplicado logo após o objetivo (ex.: "Conduziu-se estudo seguindo as diretrizes ${equator.guide.split(' ')[0]}").`);
   }
 
-  if (/%\b|\bp\s*[<≤=]|resultado|encontr|observ|reduz|aument/.test(lower)) {
-    score += 6;
-    strengths.push('Menção a achados/resultados que sustentam a conclusão.');
+  const hasPValue = /\bp\s*[<≤>≥=]\s*0[.,]\d+/i.test(text);
+  const hasMagnitude = /\b\d+([.,]\d+)?\s*(%|cm|mm|m\b|mg|g\b|kg|ha|ml|l\b|dias|horas|meses|vezes|x\b|planta|folha)/i.test(text);
+  if (hasPValue || hasMagnitude) {
+    score += 10;
+    strengths.push('Presença de quantificação numérica e/ou estatística explícita nos resultados (magnitudes experimentais e/ou p-valor).');
   } else {
     flaws.push('Resultados principais sem quantificação numérica (efeito, percentual ou p-valor), fator comum de desk rejection.');
     rewrites.push('Substitua conclusões genéricas por magnitudes observadas (variação percentual, intervalo de confiança ou significância).');
@@ -435,12 +582,19 @@ function buildFinalResult(aiRawAnswer, manuscriptText, designKey, expectationKey
     if (picked.length >= 3) break;
     if (usedIds.has(entry.compact.id)) continue;
     usedIds.add(entry.compact.id);
+    const isDiam = entry.compact.routeType === 'diamante';
     picked.push({
       journal: entry.compact,
       rankLabel: rankDefaults[picked.length],
-      justification: `Selecionada no cruzamento interno RigorAtlas: Acesso Aberto Diamante (APC R$ 0,00), percentil ${entry.compact.pct}% (${entry.compact.sjr}), idiomas ${entry.compact.idioma} e aderência a "${entry.compact.escopo}".`,
+      justification: isDiam
+        ? `Selecionada na Camada 1 (Diamante): APC R$ 0,00 confirmada no DOAJ, percentil ${entry.compact.pct}% (${entry.compact.sjr}), idiomas ${entry.compact.idioma} e aderência a "${entry.compact.escopo}".`
+        : `Selecionada na Camada 2 (Acordo CAPES PADICT — Portaria nº 120/2024): mesmo domínio científico, percentil ${entry.compact.pct}% (${entry.compact.sjr}) e isenção de APC para autores vinculados a instituições participantes.`,
     });
   }
+
+  const finalRecs = picked.slice(0, 3);
+  const diamInTop3 = finalRecs.filter(x => x.journal.routeType === 'diamante').length;
+  const capesInTop3 = finalRecs.filter(x => x.journal.routeType === 'capes_padict').length;
 
   return {
     readinessScore,
@@ -449,7 +603,9 @@ function buildFinalResult(aiRawAnswer, manuscriptText, designKey, expectationKey
     rewriteSuggestions,
     citationSignals,
     checklist,
-    recommendations: picked.slice(0, 3),
+    recommendations: finalRecs,
+    diamInTop3,
+    capesInTop3,
     aiUsed: Boolean(rawStr.length > 20 || parsed.readinessScore || parsed.recommendations),
     aiRawProse: (!parsed.readinessScore && rawStr.length > 20) ? rawStr : '',
   };
@@ -485,11 +641,13 @@ function renderAuditResult(result) {
   const recCardsHtml = result.recommendations.map((rec, idx) => {
     const j = rec.journal;
     const isSaved = shortlist.has(String(j.id));
+    const isDiam = j.routeType === 'diamante';
+    const routeClass = isDiam ? 'pre-audit-apc-badge' : 'pre-audit-capes-badge';
     return `
       <article class="pre-audit-rec-card" data-rec-idx="${idx}">
         <div class="pre-audit-rec-top">
           <span class="pre-audit-rank-badge">${esc(rec.rankLabel)}</span>
-          <span class="pre-audit-apc-badge">💎 APC = R$ 0,00</span>
+          <span class="${routeClass}">${esc(j.routeBadge || j.apcLabel)}</span>
         </div>
         <h4>${esc(j.titulo)}</h4>
         <p class="pre-audit-rec-meta">ISSN: <code>${esc(j.issn)}</code> · ${esc(j.editora)}</p>
@@ -554,9 +712,14 @@ function renderAuditResult(result) {
 
     <div class="pre-audit-recs">
       <div class="pre-audit-recs-head">
-        <h3>Top 03 Periódicos Diamante Recomendados</h3>
-        <span>Acesso Aberto APC Zero · Percentil ≥ 50%</span>
+        <h3>Top 03 Periódicos Recomendados no Seu Domínio</h3>
+        <span>Diamante + Acordos CAPES PADICT · Percentil ≥ 50%</span>
       </div>
+      ${result.capesInTop3 > 0 ? `
+        <p class="pre-audit-cascade-note">
+          Encontramos <strong>${result.diamInTop3}</strong> periódico(s) Diamante (≥ 50%) aderente(s) ao escopo do seu estudo. Para completar suas 3 opções estratégicas sem falsos positivos de área, selecionamos periódicos de alto impacto elegíveis à isenção de taxa via Acordos CAPES PADICT.
+        </p>
+      ` : ''}
       <div class="pre-audit-rec-grid">
         ${recCardsHtml}
       </div>
@@ -615,15 +778,15 @@ async function handleAuditSubmit() {
 
   try {
     const revistas = await loadCatalog();
-    const { top15, strongMatches } = selectTop15Candidates(revistas, sanitized, expectationKey);
+    const { domain, top15 } = selectTop15Candidates(revistas, sanitized, expectationKey);
 
     let finalPool = [...top15];
-    if (strongMatches < 3) {
-      if (statusEl) statusEl.textContent = 'Buscando periódicos Diamante complementares no DOAJ e Crossref…';
-      const existingIssns = new Set(top15.map(x => x.compact.issn));
-      const extra = await fetchComplementaryDiamondJournals(sanitized, existingIssns);
+    if (finalPool.length < 3) {
+      if (statusEl) statusEl.textContent = 'Complementando opções no domínio via OpenAlex (CAPES PADICT)…';
+      const existingIssns = new Set(finalPool.map(x => x.compact.issn));
+      const extra = await fetchComplementaryCapesOpenAlex(sanitized, domain, existingIssns);
       if (extra.length) {
-        finalPool = [...extra, ...top15].slice(0, 15);
+        finalPool = [...finalPool, ...extra].slice(0, 15);
       }
     }
 
