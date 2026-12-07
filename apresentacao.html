@@ -20,31 +20,19 @@
     <nav class="pres-rail-nav">
       <button type="button" class="pres-rail-btn active" data-slide="0">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-        <span>Visão Geral</span>
+        <span>1. Panorama</span>
       </button>
       <button type="button" class="pres-rail-btn" data-slide="1">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg>
-        <span>Semestres</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>2. Estados &amp; Venues</span>
       </button>
       <button type="button" class="pres-rail-btn" data-slide="2">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        <span>Linhas</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15l4-4 4 3 6-7"/><circle cx="18" cy="7" r="2"/></svg>
+        <span>3. Curadoria CAPES</span>
       </button>
       <button type="button" class="pres-rail-btn" data-slide="3">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-        <span>Estados &amp; Rankings</span>
-      </button>
-      <button type="button" class="pres-rail-btn" data-slide="4">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15l4-4 4 3 6-7"/><circle cx="18" cy="7" r="2"/></svg>
-        <span>Gestão CAPES</span>
-      </button>
-      <button type="button" class="pres-rail-btn" data-slide="5">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span>DOAJ &amp; Consultor</span>
-      </button>
-      <button type="button" class="pres-rail-btn" data-slide="6">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        <span>Lattes &amp; Produção</span>
+        <span>4. Lattes &amp; Produção</span>
       </button>
       <a class="pres-rail-btn" href="index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -74,7 +62,8 @@
           <span class="pres-live-dot" aria-hidden="true"></span>
           <span id="live-status-text">Conectando às APIs abertas…</span>
         </span>
-        <button type="button" id="btn-refresh-live" class="pres-action-btn">↻ Atualizar ao vivo</button>
+        <button type="button" id="btn-open-consultant" class="pres-action-btn">💬 Consultor PPG</button>
+        <button type="button" id="btn-refresh-live" class="pres-action-btn ghost">↻ Atualizar</button>
         <button type="button" id="btn-slide-mode" class="pres-action-btn ghost">▣ Modo Slides</button>
         <button type="button" id="btn-fullscreen" class="pres-action-btn ghost">⛶ Tela cheia</button>
       </div>
@@ -95,7 +84,7 @@
       </div>
       <div class="pres-slide-pager" aria-label="Navegação por seções">
         <button type="button" id="btn-prev-slide" aria-label="Seção anterior">‹</button>
-        <span id="slide-counter">Seção 1 / 7</span>
+        <span id="slide-counter">Seção 1 / 4</span>
         <button type="button" id="btn-next-slide" aria-label="Próxima seção">›</button>
       </div>
     </section>
@@ -151,15 +140,22 @@
         <div class="chart-legend">
           <span class="legend-item"><span class="legend-swatch" style="background:#0e7490"></span> 1º Semestre (S1 · Jan–Jun)</span>
           <span class="legend-item"><span class="legend-swatch" style="background:#15803d"></span> 2º Semestre (S2 · Jul–Dez) / Total Anual</span>
-          <span class="legend-item"><span class="legend-swatch" style="background:#b45309"></span> Linha de tendência</span>
         </div>
         <div id="main-evolution-chart" class="pres-chart-wrap"><p class="glass-card-sub">Carregando gráfico em tempo real…</p></div>
       </article>
-    </section>
 
-    <!-- SEÇÃO 2: SEMESTRES, CASCATA DE VARIAÇÃO E MATRIZ -->
-    <section id="sec-semestres" class="pres-section" aria-label="Análise semestral e anual">
-      <div class="pres-two-col">
+      <div class="pres-two-col" style="margin-top:18px">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Grandes Áreas Temáticas — Produção Comparada</h2>
+              <p class="glass-card-sub">Selecione um eixo temático para filtrar todos os gráficos e rankings do painel em tempo real.</p>
+            </div>
+            <span class="api-source-tag">3 Eixos Nacionais</span>
+          </div>
+          <div id="research-lines-bars" class="line-bars"><p class="glass-card-sub">Carregando comparativo das linhas…</p></div>
+        </article>
+
         <article class="glass-card">
           <div class="glass-card-head">
             <div>
@@ -170,7 +166,9 @@
           </div>
           <div id="waterfall-chart" class="pres-chart-wrap"><p class="glass-card-sub">Calculando variações semestrais…</p></div>
         </article>
+      </div>
 
+      <div class="pres-two-col" style="margin-top:18px">
         <article class="glass-card">
           <div class="glass-card-head">
             <div>
@@ -195,22 +193,6 @@
               </tbody>
             </table>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- SEÇÃO 3: LINHAS DE PESQUISA & ARTIGOS RECENTES AO VIVO -->
-    <section id="sec-linhas" class="pres-section" aria-label="Linhas de pesquisa e produções recentes">
-      <div class="pres-two-col">
-        <article class="glass-card">
-          <div class="glass-card-head">
-            <div>
-              <h2>Grandes Áreas Temáticas — Produção Comparada</h2>
-              <p class="glass-card-sub">Selecione um eixo temático para filtrar todos os gráficos e rankings do painel em tempo real.</p>
-            </div>
-            <span class="api-source-tag">3 Eixos Nacionais</span>
-          </div>
-          <div id="research-lines-bars" class="line-bars"><p class="glass-card-sub">Carregando comparativo das linhas…</p></div>
         </article>
 
         <article class="glass-card">
@@ -353,23 +335,14 @@
         <div class="glass-card-head">
           <div>
             <h2>Painel Gerencial de Periódicos — Coordenação &amp; Planejamento</h2>
-            <p class="glass-card-sub">Filtre por editora CAPES, estrato ou isenção de taxa (Diamante) e exporte para Power BI / Excel.</p>
+            <p id="bi-table-count" class="glass-card-sub">Carregando catálogo de periódicos…</p>
           </div>
           <div class="bi-toolbar">
-            <select id="bi-filter-estrato" class="pres-select" aria-label="Filtrar por estrato">
-              <option value="all">Todos os Estratos</option>
-              <option value="A1">Estrato A1</option>
-              <option value="A2">Estrato A2</option>
-              <option value="A3">Estrato A3</option>
-              <option value="A4">Estrato A4</option>
-            </select>
-            <select id="bi-filter-custo" class="pres-select" aria-label="Filtrar por modelo de custo">
-              <option value="all">Todos os Custos</option>
-              <option value="capes">Coberto Acordo CAPES</option>
-              <option value="diamante">Diamante (APC = R$ 0,00)</option>
-            </select>
+            <select id="bi-filter-estrato" class="pres-select" aria-label="Filtrar por estrato"></select>
+            <select id="bi-filter-custo" class="pres-select" aria-label="Filtrar por modelo de custo"></select>
             <input type="search" id="bi-filter-search" class="faculty-search" placeholder="Buscar periódico, ISSN ou editora…" aria-label="Buscar periódico, ISSN ou editora">
-            <button type="button" id="bi-export-csv" class="pres-action-btn">⬇ Exportar CSV (Power BI)</button>
+            <button type="button" id="bi-filter-shortlist" class="pres-action-btn" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d">★ Shortlist (<span id="shortlist-count">0</span>)</button>
+            <button type="button" id="bi-export-csv" class="pres-action-btn">⬇ Exportar CSV</button>
           </div>
         </div>
         <div class="pres-table-wrap">
@@ -379,77 +352,49 @@
                 <th scope="col">Periódico</th>
                 <th scope="col">ISSN</th>
                 <th scope="col">Editora</th>
-                <th scope="col">Estrato</th>
-                <th scope="col">CiteScore / JIF</th>
+                <th scope="col" class="bi-sortable" data-sort="estrato" style="cursor:pointer">Estrato ⇅</th>
+                <th scope="col" class="bi-sortable" data-sort="citescore" style="cursor:pointer">CiteScore / JIF ⇅</th>
                 <th scope="col">Enquadramento Financeiro</th>
+                <th scope="col">Ação</th>
               </tr>
             </thead>
             <tbody id="bi-journals-body">
-              <tr><td colspan="6">Carregando painel gerencial…</td></tr>
+              <tr><td colspan="7">Carregando painel gerencial…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="bi-pagination" class="bi-pagination"></div>
+      </article>
+
+      <article class="glass-card" style="margin-top:18px">
+        <div class="glass-card-head">
+          <div>
+            <h2>Verificação de Isenção de Taxas (DOAJ)</h2>
+            <p class="glass-card-sub">Conferência ao vivo no Directory of Open Access Journals (com cache na borda) para confirmar periódicos gratuitos aos autores.</p>
+          </div>
+          <button type="button" id="btn-run-doaj-audit" class="pres-action-btn">▶ Verificar no DOAJ</button>
+        </div>
+        <div id="doaj-audit-summary" class="bi-audit-summary">
+          <div id="doaj-metrics-box" class="doaj-metrics-box" style="width:100%">
+            <p class="glass-card-sub">Clique em <strong>Verificar no DOAJ</strong> para validar os periódicos classificados como gratuitos no catálogo.</p>
+          </div>
+        </div>
+        <div class="pres-table-wrap" style="margin-top:12px">
+          <table class="pres-table">
+            <thead>
+              <tr>
+                <th scope="col">Periódico</th>
+                <th scope="col">ISSN</th>
+                <th scope="col">Situação no DOAJ</th>
+                <th scope="col">Enquadramento</th>
+              </tr>
+            </thead>
+            <tbody id="doaj-audit-body">
+              <tr><td colspan="4">Clique em "Verificar no DOAJ" para consultar a base oficial.</td></tr>
             </tbody>
           </table>
         </div>
       </article>
-    </section>
-
-    <!-- SEÇÃO 6: VERIFICAÇÃO DOAJ & CONSULTOR EXECUTIVO -->
-    <section id="sec-auditoria-ia" class="pres-section" aria-label="Verificação de isenção de taxas e consultor de gestão">
-      <div class="pres-two-col">
-        <article class="glass-card">
-          <div class="glass-card-head">
-            <div>
-              <h2>Verificação de Isenção de Taxas (DOAJ)</h2>
-              <p class="glass-card-sub">Conferência ao vivo no Directory of Open Access Journals para confirmar periódicos gratuitos aos autores.</p>
-            </div>
-            <button type="button" id="btn-run-doaj-audit" class="pres-action-btn">▶ Verificar no DOAJ</button>
-          </div>
-          <div id="doaj-audit-summary" class="bi-audit-summary">
-            <div id="doaj-donut-wrap" class="doaj-donut-wrap"></div>
-            <div id="doaj-metrics-box" class="doaj-metrics-box">
-              <p class="glass-card-sub">Clique em <strong>Verificar no DOAJ</strong> para validar em tempo real os periódicos gratuitos do catálogo.</p>
-            </div>
-          </div>
-          <div class="pres-table-wrap" style="margin-top:12px">
-            <table class="pres-table">
-              <thead>
-                <tr>
-                  <th scope="col">Periódico</th>
-                  <th scope="col">ISSN</th>
-                  <th scope="col">Situação no DOAJ</th>
-                  <th scope="col">Enquadramento</th>
-                </tr>
-              </thead>
-              <tbody id="doaj-audit-body">
-                <tr><td colspan="4">Clique em "Verificar no DOAJ" para consultar a base oficial.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-
-        <article class="glass-card">
-          <div class="glass-card-head">
-            <div>
-              <h2>Consultor de Gestão PPG &amp; Periódicos</h2>
-              <p class="glass-card-sub">Assistente inteligente para apoio a coordenadores, docentes e discentes sobre periódicos e regras CAPES.</p>
-            </div>
-            <span class="api-source-tag">Atendimento Inteligente</span>
-          </div>
-
-          <div class="worker-chat-controls">
-            <select id="wk-role" class="pres-select" aria-label="Perfil de consulta">
-              <option value="coordenacao">Visão: Coordenação de PPG</option>
-              <option value="docente">Visão: Docente / Pesquisador</option>
-              <option value="discente">Visão: Discente</option>
-            </select>
-            <input type="text" id="wk-prompt" class="faculty-search" style="flex:1" placeholder="Faça uma pergunta sobre periódicos sem taxa, acordos CAPES ou indicadores…" value="O que significa acesso aberto diamante e qual o custo para o pesquisador?">
-            <button type="button" id="btn-wk-send" class="pres-action-btn">Consultar</button>
-          </div>
-
-          <div id="wk-response-box" class="wk-response-box">
-            <p class="glass-card-sub">Selecione seu perfil de consulta e clique em <strong>Consultar</strong> para receber orientações gerenciais em tempo real.</p>
-          </div>
-        </article>
-      </div>
     </section>
 
     <!-- SEÇÃO 7: BASE LATTES & PRODUÇÃO INTELECTUAL/TÉCNICA (FICHA CAPES) -->
@@ -516,6 +461,35 @@
     </section>
   </main>
 </div>
+
+<!-- GAVETA PERSISTENTE: CONSULTOR DE GESTÃO PPG -->
+<aside id="consultant-drawer" class="consultant-drawer" aria-label="Consultor de Gestão PPG" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2>💬 Consultor de Gestão PPG</h2>
+      <p class="glass-card-sub">Orientações rápidas sobre periódicos sem APC, Acordos CAPES e indicadores.</p>
+    </div>
+    <button type="button" id="btn-close-consultant" class="pres-action-btn ghost" style="color:#0f172a;border-color:#cbd5e1;background:#fff" aria-label="Fechar consultor">✕</button>
+  </div>
+  <div class="drawer-chips" aria-label="Sugestões rápidas">
+    <button type="button" class="drawer-chip" data-chip="O que significa acesso aberto diamante e qual o custo para o pesquisador?">Periódicos Diamante (APC=0)</button>
+    <button type="button" class="drawer-chip" data-chip="Quais tipos de produção técnica são considerados na Avaliação CAPES?">Produção Técnica CAPES</button>
+    <button type="button" class="drawer-chip" data-chip="Quais periódicos diamante foram verificados no DOAJ para o PPG-Alfa?">Exemplos Verificados DOAJ</button>
+    <button type="button" class="drawer-chip" data-chip="Por que periódicos sem APC são estratégicos para as IFES?">Estratégia sem APC nas IFES</button>
+  </div>
+  <div class="worker-chat-controls">
+    <select id="wk-role" class="pres-select" aria-label="Perfil de consulta">
+      <option value="coordenacao">Visão: Coordenação de PPG</option>
+      <option value="docente">Visão: Docente / Pesquisador</option>
+      <option value="discente">Visão: Discente</option>
+    </select>
+    <input type="text" id="wk-prompt" class="faculty-search" style="flex:1" placeholder="Pergunte sobre periódicos, CAPES ou indicadores…" value="O que significa acesso aberto diamante e qual o custo para o pesquisador?">
+    <button type="button" id="btn-wk-send" class="pres-action-btn">Consultar</button>
+  </div>
+  <div id="wk-response-box" class="wk-response-box">
+    <p class="glass-card-sub">Clique em uma sugestão acima ou digite sua dúvida gerencial.</p>
+  </div>
+</aside>
 
 <footer class="pres-legal-footer" aria-labelledby="pres-legal-title">
   <div class="pres-legal-inner">
