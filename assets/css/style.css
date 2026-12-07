@@ -3215,16 +3215,49 @@ body.nature-glass-site { background: var(--bg-canvas); }
   .floating-compare-bar { bottom: 62px !important; font-size: .8rem !important; padding: 8px 14px !important; }
 }
 
-/* === Módulo Auditoria Pré-Submissão & Matchmaking Diamante (Protagonismo Hero) === */
-.pre-audit-shell { margin: 14px 0 12px; }
-.pre-audit-details {
+/* === Módulo Auditoria Pré-Submissão & Matchmaking Diamante (Linha Principal Full-Width) === */
+.pre-audit-shell { margin: 18px 0 22px; width: 100%; }
+.pre-audit-spotlight .pre-audit-details {
   background: #ffffff;
-  border: 1px solid #d1fae5;
-  border-top: 3px solid #059669;
-  border-left: 4px solid #059669;
-  border-radius: 16px;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(5, 150, 105, 0.08);
+  border: 1px solid #a7f3d0;
+  border-top: 4px solid #059669;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(5, 150, 105, 0.1);
   overflow: hidden;
+}
+.pre-audit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+}
+.pre-audit-toolbar .pre-audit-controls {
+  flex: 1 1 360px;
+  margin-top: 0;
+}
+.pre-audit-toolbar .pre-audit-submit-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.pre-audit-status { display: block; margin-top: 8px; min-height: 18px; }
+.nav-audit-pill {
+  background: #ecfdf5 !important; color: #047857 !important; font-weight: 700 !important;
+  border: 1px solid #a7f3d0 !important; border-radius: 999px !important; padding: 5px 11px !important;
+}
+.desktop-side-nav a.side-nav-audit {
+  background: #059669; color: #ffffff; border-color: #059669; font-weight: 700;
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+}
+.desktop-side-nav a.side-nav-audit:hover { background: #047857; color: #ffffff; }
+.mobile-floating-nav a.mobile-nav-audit,
+.mobile-floating-nav a.mobile-nav-audit.on {
+  background: #059669 !important; color: #ffffff !important; border-radius: 10px; font-weight: 700;
+}
+.mobile-floating-nav a.mobile-nav-audit svg { fill: currentColor; }
+@media (max-width: 720px) {
+  .pre-audit-toolbar .pre-audit-submit-btn { width: 100%; }
 }
 .pre-audit-summary {
   list-style: none;

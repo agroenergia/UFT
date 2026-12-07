@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207l">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207n">
 </head>
 <body class="nature-glass-site">
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
@@ -29,6 +29,7 @@
   <div class="header-subnav">
     <nav id="primary-navigation" class="header-term-nav" aria-label="Navegação principal">
       <a href="#inicio" class="on">Início</a>
+      <a href="#auditoria-pre-submissao" class="nav-audit-pill">✦ Auditoria IA</a>
       <a href="#vitrine-diamante">Vitrine (&gt; 50%)</a>
       <a href="#revistas">Catálogo</a>
       <a href="#comparar">Comparar</a>
@@ -44,6 +45,46 @@
   <div id="ai-answer" class="ai-answer" aria-live="polite"></div>
 </div>
 <main id="inicio">
+<section id="auditoria-pre-submissao" class="pre-audit-shell pre-audit-spotlight" aria-labelledby="pre-audit-toggle-title">
+  <details id="pre-audit-details" class="pre-audit-details" open>
+    <summary class="pre-audit-summary">
+      <div class="pre-audit-summary-text">
+        <span class="pre-audit-kicker">IA PRÉ-SUBMISSÃO · SCOPUS / WOS / DOAJ</span>
+        <strong id="pre-audit-toggle-title">Encontre a revista ideal e audite seu artigo</strong>
+        <small>Obtenha indicação precisa das melhores revistas gratuitas (APC Zero) e previna desk rejection.</small>
+      </div>
+      <span class="pre-audit-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="pre-audit-body">
+      <label class="pre-audit-label sr-only" for="pre-audit-text">Título, resumo ou metodologia do projeto</label>
+      <textarea id="pre-audit-text" class="pre-audit-textarea" rows="3" maxlength="2200" placeholder="Cole aqui o título, resumo ou metodologia do seu projeto para descobrir 3 revistas compatíveis (≥ 50%)..."></textarea>
+      <div class="pre-audit-toolbar">
+        <div class="pre-audit-controls">
+          <div class="pre-audit-field">
+            <label for="pre-audit-design">Desenho do Estudo</label>
+            <select id="pre-audit-design">
+              <option value="experimental">Artigo Original (Experimental / Campo)</option>
+              <option value="revisao">Revisão Sistemática / Meta-análise</option>
+              <option value="observacional">Estudo Observacional</option>
+              <option value="relato">Relato de Caso / Experiência</option>
+            </select>
+          </div>
+          <div class="pre-audit-field">
+            <label for="pre-audit-expectation">Expectativa Principal</label>
+            <select id="pre-audit-expectation">
+              <option value="impacto">Maior Impacto (Percentil &ge; 50%)</option>
+              <option value="rapida">Publicação Rápida / Fluxo Contínuo</option>
+              <option value="nacional">Aceita Português / Nacional</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" id="pre-audit-submit" class="pre-audit-submit-btn">Descobrir 3 revistas agora ✦</button>
+      </div>
+      <span id="pre-audit-status" class="pre-audit-status" role="status" aria-live="polite"></span>
+      <div id="pre-audit-results" class="pre-audit-results" aria-live="polite" hidden></div>
+    </div>
+  </details>
+</section>
 <section class="intro discovery-banner" aria-labelledby="banner-title">
   <div class="banner-copy">
     <p class="banner-kicker"><span aria-hidden="true"></span> ACESSO ABERTO DIAMANTE · APC ZERO &amp; RIGOR EDITORIAL</p>
@@ -55,46 +96,6 @@
       <button type="button" class="smart-chip" data-smart-query="a1">📊 Estrato A1 / A2</button>
       <button type="button" class="smart-chip" data-smart-query="rapida">⚡ Decisão Rápida</button>
     </div>
-    <section id="auditoria-pre-submissao" class="pre-audit-shell" aria-labelledby="pre-audit-toggle-title">
-      <details id="pre-audit-details" class="pre-audit-details" open>
-        <summary class="pre-audit-summary">
-          <div class="pre-audit-summary-text">
-            <span class="pre-audit-kicker">IA PRÉ-SUBMISSÃO · SCOPUS / WOS / DOAJ</span>
-            <strong id="pre-audit-toggle-title">Encontre a revista ideal e audite seu artigo</strong>
-            <small>Obtenha indicação precisa das melhores revistas gratuitas (APC Zero) e previna desk rejection.</small>
-          </div>
-          <span class="pre-audit-chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="pre-audit-body">
-          <label class="pre-audit-label sr-only" for="pre-audit-text">Título, resumo ou metodologia do projeto</label>
-          <textarea id="pre-audit-text" class="pre-audit-textarea" rows="4" maxlength="2200" placeholder="Cole aqui o título, resumo ou metodologia do seu projeto para descobrir 3 revistas compatíveis (≥ 50%)..."></textarea>
-          <div class="pre-audit-controls">
-            <div class="pre-audit-field">
-              <label for="pre-audit-design">Desenho do Estudo</label>
-              <select id="pre-audit-design">
-                <option value="experimental">Artigo Original (Experimental / Campo)</option>
-                <option value="revisao">Revisão Sistemática / Meta-análise</option>
-                <option value="observacional">Estudo Observacional</option>
-                <option value="relato">Relato de Caso / Experiência</option>
-              </select>
-            </div>
-            <div class="pre-audit-field">
-              <label for="pre-audit-expectation">Expectativa Principal</label>
-              <select id="pre-audit-expectation">
-                <option value="impacto">Maior Impacto (Percentil &ge; 50%)</option>
-                <option value="rapida">Publicação Rápida / Fluxo Contínuo</option>
-                <option value="nacional">Aceita Português / Nacional</option>
-              </select>
-            </div>
-          </div>
-          <div class="pre-audit-action-bar">
-            <button type="button" id="pre-audit-submit" class="pre-audit-submit-btn">Descobrir 3 revistas agora ✦</button>
-            <span id="pre-audit-status" class="pre-audit-status" role="status" aria-live="polite"></span>
-          </div>
-          <div id="pre-audit-results" class="pre-audit-results" aria-live="polite" hidden></div>
-        </div>
-      </details>
-    </section>
     <div class="banner-actions banner-actions--secondary">
       <a class="banner-primary" href="#vitrine-diamante">Ver revistas gratuitas <span aria-hidden="true">↓</span></a>
       <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Abrir Painel BI ↗</a>
@@ -233,7 +234,8 @@
   </div>
 </div>
 <nav class="desktop-side-nav" aria-label="Menu lateral flutuante para desktop">
-  <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
+  <a href="#auditoria-pre-submissao" class="side-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm7 13l1.2 2.8L23 19l-2.8 1.2L19 23l-1.2-2.8L15 19l2.8-1.2L19 15z"/></svg><span>Auditoria IA</span></a>
+  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
   <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
   <a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg><span>Comparar</span></a>
@@ -242,7 +244,7 @@
   <a href="#sugerir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 2l8 6 8-6"/></svg><span>Contato</span></a>
 </nav>
 <nav class="mobile-floating-nav" aria-label="Menu fixo inferior para dispositivos móveis">
-  <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
+  <a href="#auditoria-pre-submissao" class="mobile-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg><span>Auditoria</span></a>
   <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
   <a href="apresentacao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg><span>Painel BI</span></a>
@@ -269,4 +271,4 @@
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
 <script type="module" src="assets/js/home-growth.js?v=20261207i"></script>
-<script type="module" src="assets/js/pre-submission-audit.js?v=20261207l"></script></body></html>
+<script type="module" src="assets/js/pre-submission-audit.js?v=20261207m"></script></body></html>

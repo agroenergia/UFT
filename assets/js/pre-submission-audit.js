@@ -833,6 +833,14 @@ function initPreSubmissionAudit() {
   const btn = $('pre-audit-submit');
   if (!btn) return;
   btn.addEventListener('click', handleAuditSubmit);
+
+  document.querySelectorAll('a[href="#auditoria-pre-submissao"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const details = $('pre-audit-details');
+      if (details) details.open = true;
+      setTimeout(() => $('pre-audit-text')?.focus({ preventScroll: true }), 220);
+    });
+  });
 }
 
 if (typeof document !== 'undefined') {
