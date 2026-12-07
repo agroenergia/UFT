@@ -825,7 +825,7 @@ async function handleAuditSubmit() {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Auditar Manuscrito e Recomendar 3 Revistas';
+    btn.textContent = 'Descobrir 3 revistas agora ✦';
   }
 }
 
