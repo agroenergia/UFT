@@ -42,6 +42,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
         <span>DOAJ &amp; Consultor</span>
       </button>
+      <button type="button" class="pres-rail-btn" data-slide="6">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Lattes &amp; Produção</span>
+      </button>
       <a class="pres-rail-btn" href="index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
         <span>Portal</span>
@@ -91,7 +95,7 @@
       </div>
       <div class="pres-slide-pager" aria-label="Navegação por seções">
         <button type="button" id="btn-prev-slide" aria-label="Seção anterior">‹</button>
-        <span id="slide-counter">Seção 1 / 6</span>
+        <span id="slide-counter">Seção 1 / 7</span>
         <button type="button" id="btn-next-slide" aria-label="Próxima seção">›</button>
       </div>
     </section>
@@ -321,6 +325,30 @@
         </article>
       </div>
 
+      <div class="pres-two-col" style="margin-top:18px">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Faixas de Qualidade Bibliométrica (Percentis CiteScore / JIF)</h2>
+              <p class="glass-card-sub">Distribuição dos periódicos por quartis de impacto e potencial de economia de APC via PADICT/Diamante.</p>
+            </div>
+            <span class="api-source-tag">Quartis &amp; Economia</span>
+          </div>
+          <div id="bi-percentile-chart" class="pres-chart-wrap"><p class="glass-card-sub">Calculando quartis…</p></div>
+        </article>
+
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Cobertura de Indexação Internacional &amp; Idiomas</h2>
+              <p class="glass-card-sub">Proporção de periódicos indexados na Scopus®, Web of Science™ e dupla indexação.</p>
+            </div>
+            <span class="api-source-tag">Bases Internacionais</span>
+          </div>
+          <div id="bi-indexation-donut" class="bi-audit-summary"><p class="glass-card-sub">Calculando cobertura…</p></div>
+        </article>
+      </div>
+
       <article class="glass-card" style="margin-top:18px">
         <div class="glass-card-head">
           <div>
@@ -420,6 +448,69 @@
           <div id="wk-response-box" class="wk-response-box">
             <p class="glass-card-sub">Selecione seu perfil de consulta e clique em <strong>Consultar</strong> para receber orientações gerenciais em tempo real.</p>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7: BASE LATTES & PRODUÇÃO INTELECTUAL/TÉCNICA (FICHA CAPES) -->
+    <section id="sec-lattes-bi" class="pres-section" aria-label="Indicadores Lattes e produção científica e técnica">
+      <div class="glass-card" style="margin-bottom:18px">
+        <div class="glass-card-head">
+          <div>
+            <h2>Painel Lattes &amp; Produção — Ficha de Avaliação CAPES</h2>
+            <p class="glass-card-sub">Consolidado anonimizado de produção intelectual e técnica. Importe arquivos XML do Currículo Lattes para processamento local no navegador (sem envio de CPF ou dados pessoais).</p>
+          </div>
+          <div class="bi-toolbar">
+            <label class="pres-action-btn" style="cursor:pointer">
+              📂 Importar XML Lattes
+              <input type="file" id="lattes-xml-input" accept=".xml" multiple style="display:none">
+            </label>
+            <button type="button" id="btn-lattes-reset" class="pres-action-btn ghost">↻ Consolidado Base</button>
+          </div>
+        </div>
+        <div id="lattes-status-bar" class="glass-card-sub">Exibindo consolidado anonimizado de referência (148 artigos, 27 obras bibliográficas, 14 produções técnicas e 38 orientações).</div>
+      </div>
+
+      <div class="pres-kpi-grid pres-kpi-grid-4">
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Artigos em Periódicos</span><span class="kpi-badge">Produção Bibliográfica</span></div>
+          <div class="kpi-value-row"><strong id="lt-kpi-artigos" class="kpi-value">148</strong><span class="kpi-meta">Indexados com DOI/ISSN</span></div>
+        </article>
+        <article class="kpi-card teal">
+          <div class="kpi-top"><span class="kpi-label">Livros &amp; Capítulos</span><span class="kpi-badge neutral">ISBN Validado</span></div>
+          <div class="kpi-value-row"><strong id="lt-kpi-livros" class="kpi-value">27</strong><span class="kpi-meta">Obras integrais e capítulos</span></div>
+        </article>
+        <article class="kpi-card amber">
+          <div class="kpi-top"><span class="kpi-label">Patentes &amp; Softwares</span><span class="kpi-badge amber">Produção Técnica</span></div>
+          <div class="kpi-value-row"><strong id="lt-kpi-tecnica" class="kpi-value">14</strong><span class="kpi-meta">Registros INPI e programas</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Orientações</span><span class="kpi-badge">Formação</span></div>
+          <div class="kpi-value-row"><strong id="lt-kpi-orientacoes" class="kpi-value">38</strong><span class="kpi-meta">Mestrado, Doutorado e IC</span></div>
+        </article>
+      </div>
+
+      <div class="pres-two-col" style="margin-top:18px">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Composição da Produção (Ficha CAPES)</h2>
+              <p class="glass-card-sub">Proporção entre artigos científicos, livros/capítulos, produção técnica e orientações.</p>
+            </div>
+            <span class="api-source-tag">Portfólio Agregado</span>
+          </div>
+          <div id="lattes-composition-donut" class="bi-audit-summary"></div>
+        </article>
+
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Evolução Anual por Tipo de Produção</h2>
+              <p class="glass-card-sub">Série histórica comparando produção bibliográfica e técnica ao longo do quadriênio.</p>
+            </div>
+            <span class="api-source-tag">Série Histórica Lattes</span>
+          </div>
+          <div id="lattes-yearly-chart" class="pres-chart-wrap"></div>
         </article>
       </div>
     </section>
