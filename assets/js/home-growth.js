@@ -16,9 +16,7 @@ function isCapes(r) {
 }
 
 function isDiamante(r) {
-  const m = String(r.modeloCusto || '').toLowerCase();
-  const c = String(r.custo || '').toLowerCase();
-  return r.apcBRL === 0 || m.includes('diamante') || m.includes('gratuit') || c.includes('sem apc') || c.includes('sem taxas');
+  return r.apcBRL === 0 && r.apc_confirmado === true;
 }
 
 function isNacional(r) {
@@ -59,11 +57,13 @@ function saveShortlist() {
 }
 
 function formatApcLine(r) {
-  if (isDiamante(r)) return 'APC: R$ 0,00 (Gratuita)';
+  if (isDiamante(r)) return 'APC: R$ 0,00 (Diamante · DOAJ)';
+  if (r.apcOriginal) return `APC: ${r.apcOriginal} (Acesso Aberto)`;
   if (r.apcBRL != null && Number(r.apcBRL) > 0) return `APC: R$ ${Number(r.apcBRL).toLocaleString('pt-BR')}`;
+  if (r.modeloCusto === 'a_confirmar' || r.modeloCusto === 'confirmar') return 'Custos a confirmar';
   const c = String(r.custo || '').trim();
   if (c) return c.length > 68 ? c.slice(0, 65) + '…' : c;
-  return 'Consultar portal';
+  return 'Custos a confirmar';
 }
 
 function renderBentoGrid() {

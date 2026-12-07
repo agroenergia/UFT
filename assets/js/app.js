@@ -10,12 +10,18 @@ const selectionCatalog=()=>ALL.filter(isSelection);
 function matchesCost(r,filter){
   if(!filter)return true;
   const model=r.modeloCusto;
-  if(filter==="sem")return model==="sem_apc"||model==="rota_assinatura";
-  if(filter==="oa")return model==="apc";
-  if(filter==="confirmar")return !model||model==="confirmar";
+  if(filter==="sem")return r.apcBRL===0&&r.apc_confirmado===true;
+  if(filter==="oa")return model==="apc"||model==="com_apc";
+  if(filter==="confirmar")return !model||model==="confirmar"||model==="a_confirmar";
   return true;
 }
-function compactCost(r){return r.acordoCapes===true?"Acordo CAPES: cobertura condicionada":({sem_apc:"Sem APC",rota_assinatura:"Rota de assinatura",apc:"Com taxa",confirmar:"Valor a confirmar"}[r.modeloCusto]||"Valor a confirmar")}
+function compactCost(r){
+  if(r.apcBRL===0&&r.apc_confirmado===true)return "Diamante · APC R$ 0,00 (DOAJ)";
+  if(r.acordoCapes===true&&r.apcOriginal)return "Com APC: "+r.apcOriginal+" (Acordo CAPES: cobertura condicionada)";
+  if(r.acordoCapes===true)return "Acordo CAPES: cobertura condicionada";
+  if(r.apcOriginal)return "Acesso Aberto (Com APC): "+r.apcOriginal;
+  return ({diamante:"Custos a confirmar",sem_apc:"Custos a confirmar",rota_assinatura:"Rota de assinatura",apc:"Com taxa",com_apc:"Acesso Aberto (Com APC)",confirmar:"Custos a confirmar",a_confirmar:"Custos a confirmar"}[r.modeloCusto]||"Custos a confirmar");
+}
 function compactStatus(r){return r.statusConferencia==='Em conferência'?'Em conferência':({selecao:"Na seleção",abaixo:"Fora do recorte",confirmar:"A confirmar"}[r.criterioPlanilha?.status]||"A confirmar")}
 function renderPagination(total,perPage,totalPages){
   const pagination=$("catalog-pagination");
@@ -87,7 +93,7 @@ function render(){
     const jifVal=r.fatorImpacto!==null&&r.fatorImpacto!==undefined&&r.fatorImpacto!==""?String(r.fatorImpacto):"—";
     const csVal=r.citescore!==null&&r.citescore!==undefined&&r.citescore!==""?String(r.citescore):"—";
     const pctVal=r.maiorPercentil!==null&&r.maiorPercentil!==undefined?r.maiorPercentil+"%":"—";
-    const isDiam=r.apcBRL===0||/diamante|gratuit/i.test(String(r.modeloCusto||""))||/sem apc/i.test(String(r.custo||""));
+    const isDiam=r.apcBRL===0&&r.apc_confirmado===true;
     const isCapes=Boolean(r.acordoCapes||(r.painelCapesTrimestral&&(r.painelCapesTrimestral.contratoReferencia||r.painelCapesTrimestral.editoraConveniada)));
     const costBadge=isDiam?'<span class="cat-badge diam">💎 Diamante · APC R$ 0</span>':(isCapes?'<span class="cat-badge capes">🏛️ Acordo CAPES</span>':'<span class="tier criterion-badge status-'+esc(r.criterioPlanilha?.status||"confirmar")+'">'+esc(compactStatus(r))+'</span>');
     const savedList=new Set(JSON.parse(localStorage.getItem("rigoratlas_shortlist_v1")||"[]"));

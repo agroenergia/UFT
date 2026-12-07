@@ -51,9 +51,7 @@ function getEstrato(r) {
 }
 
 function isDiamante(r) {
-  const m = String(r.modeloCusto || '').toLowerCase();
-  const c = String(r.custo || '').toLowerCase();
-  return r.apcBRL === 0 || m.includes('diamante') || m.includes('gratuit') || c.includes('sem apc');
+  return r.apcBRL === 0 && r.apc_confirmado === true;
 }
 
 function renderCapesKpis() {
