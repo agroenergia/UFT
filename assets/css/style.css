@@ -3169,3 +3169,39 @@ body.nature-glass-site .legal-compliance-footer{
 .card-more-details { border-top: 1px dashed #cbd5e1; padding-top: 6px; font-size: .82rem; }
 .card-more-details summary { cursor: pointer; font-weight: 600; color: #0e7490; }
 .card-more-body { margin-top: 6px; color: #334155; }
+
+
+/* === Design System 60-30-10 & Barra Flutuante de Comparação === */
+:root {
+  --bg-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --accent-diamond: #059669;
+  --accent-diamond-bg: #ECFDF5;
+  --accent-capes: #1E3A8A;
+}
+
+body.nature-glass-site { background: var(--bg-canvas); }
+.bento-badge.diamante, .cat-badge.diam { background: var(--accent-diamond-bg); color: var(--accent-diamond); border: 1px solid #A7F3D0; }
+.bento-badge.capes, .cat-badge.capes { background: var(--surface-subtle); color: var(--accent-capes); border: 1px solid #CBD5E1; }
+.sig-pill { background: var(--surface-subtle); color: #334155; border-color: var(--border-subtle); }
+.compact-footer { border-top: 1px solid var(--border-subtle); background: var(--surface-card); margin-top: 32px; }
+
+.floating-compare-bar {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: #0F172A; color: #FFFFFF; padding: 10px 18px; border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25); z-index: 9990;
+  display: flex; align-items: center; gap: 16px; font-size: .88rem;
+}
+.floating-compare-bar[hidden] { display: none; }
+
+.compare-modal {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 9998;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.compare-modal[hidden] { display: none; }
+.compare-modal-card {
+  background: #FFFFFF; border-radius: 16px; max-width: 1060px; width: 100%;
+  max-height: 85vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 48px rgba(15, 23, 42, 0.28);
+}
