@@ -45,6 +45,15 @@ const RESEARCH_LINES = [
     crossrefQuery: 'machine learning artificial intelligence data science governance',
     color: '#b45309',
     desc: 'Inteligência artificial aplicada, ciência de dados, governança digital, IoT e sistemas de apoio à decisão.'
+  },
+  {
+    id: 'tocantins',
+    short: 'Tocantins (TO) — Produção Regional',
+    name: 'Destaque Regional — Produção Científica no Tocantins (2022–2026)',
+    query: 'Tocantins AND (sustainability OR bioenergy OR agriculture OR health OR education)',
+    crossrefQuery: 'Tocantins',
+    color: '#059669',
+    desc: 'Produção científica vinculada a instituições do Tocantins (registros DOI Crossref e OpenAlex nos últimos 5 anos).'
   }
 ];
 
