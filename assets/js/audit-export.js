@@ -170,7 +170,19 @@ export async function generateAuditPdfBlob(result, meta) {
   const nowStr = sanitizePdfText(new Date().toLocaleString('pt-BR'));
   const wordCount = sanitizePdfText(meta.submittedText).split(/\s+/).filter(Boolean).length;
   doc.text(`Emitido em ${nowStr} | ${sanitizePdfText(meta.designLabel)} | ${wordCount} palavras avaliadas`, marginX, 17.5);
-  y = 30;
+  y = 28;
+
+  // Aviso de Ferramenta Experimental no PDF
+  doc.setFillColor(255, 251, 235);
+  doc.setDrawColor(217, 119, 6);
+  doc.roundedRect(marginX, y, contentW, 10, 1.5, 1.5, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(7.8);
+  doc.setTextColor(120, 53, 15);
+  doc.text('AVISO - FERRAMENTA EXPERIMENTAL:', marginX + 3, y + 4.2);
+  doc.setFont('helvetica', 'normal');
+  doc.text('Este parecer e um apoio inicial a decisao editorial. Confirme escopo, taxas e acordos CAPES no site oficial.', marginX + 3, y + 8.2);
+  y += 14;
 
   // === BLOCO 1: DOIS CARDS LADO A LADO (VEREDITO IMEDIATO) ===
   const bestDiamond = result.diamondTop3?.[0]?.compact || null;
@@ -340,10 +352,19 @@ export async function generateAuditPdfBlob(result, meta) {
 
   y = drawTextLines('1. Por que indicamos essas revistas para voce', marginX, y, contentW, { bold: true, size: 9.5, color: [15, 23, 42] });
   y = drawTextLines(
-    'Cruzamos o tema central do seu manuscrito com revistas de qualidade internacional reconhecida (situadas na metade superior de suas areas, com percentil >= 50%) e filtramos alternativas financeiramente viaveis. Priorizamos revistas 100% gratuitas (onde voce nao paga taxa de submissao nem de publicacao) e incluimos revistas de alto impacto elegiveis a isencao via acordos institucionais CAPES PADICT.',
+    `Detectamos o perfil principal do estudo em ${result.domainLabel || 'sua area cientifica'} e filtramos revistas com qualidade internacional reconhecida (percentil >= 50%), bloqueando areas incompativeis. Priorizamos revistas 100% gratuitas (Diamante) e opcoes de alto impacto elegiveis a isencao via CAPES PADICT.`,
     marginX, y + 1, contentW, { size: 8.8, lineH: 4.2 }
   );
   y += 3;
+
+  if (result.rejectionRisks?.length) {
+    ensureSpace(22);
+    y = drawTextLines('Revistas com Alto Risco de Recusa (Por que evitar como 1a opcao):', marginX, y, contentW, { bold: true, size: 9.2, color: [153, 27, 27] });
+    for (const rk of result.rejectionRisks) {
+      y = drawTextLines(`[!] ${rk.titulo} (ISSN ${rk.issn} - ${rk.riskLevel}): ${rk.reason}`, marginX + 2, y + 0.8, contentW - 4, { size: 8.3, color: [127, 29, 29], lineH: 4 });
+    }
+    y += 3;
+  }
 
   ensureSpace(24);
   y = drawTextLines(
@@ -393,6 +414,62 @@ export async function generateAuditPdfBlob(result, meta) {
     y = drawTextLines(step, marginX + 6.5, y, contentW - 7.5, { size: 8.5, lineH: 4 });
     y += 1;
   });
+
+  // === BLOCO 4: 10 OUTRAS REVISTAS PRÓXIMAS AO TEMA ===
+  if (result.otherTenRelated?.length) {
+    y += 4;
+    drawSectionBanner('10 Outras Revistas Proximas ao Tema (Para Avaliar com Cautela)');
+    const col10 = [54, 24, 34, 62]; // 174 mm
+    const draw10Header = () => {
+      doc.setFillColor(30, 58, 138);
+      doc.rect(marginX, y, contentW, 7, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.6);
+      doc.setTextColor(255, 255, 255);
+      let x = marginX + 2;
+      ['Revista & ISSN', 'Impacto', 'Custo / Rota', 'Risco a Analisar & Link'].forEach((h, idx) => {
+        doc.text(h, x, y + 4.8);
+        x += col10[idx];
+      });
+      y += 7;
+    };
+    ensureSpace(22);
+    draw10Header();
+    result.otherTenRelated.forEach((o, rIdx) => {
+      const c1 = doc.splitTextToSize(sanitizePdfText(`${o.titulo} (${o.issn})`), col10[0] - 4);
+      const c2 = doc.splitTextToSize(sanitizePdfText(`${o.pct}${typeof o.pct === 'number' ? '%' : ''} - ${o.sjr}`), col10[1] - 4);
+      const c3 = doc.splitTextToSize(sanitizePdfText(o.costLabel), col10[2] - 4);
+      const c4 = doc.splitTextToSize(sanitizePdfText(o.riskNote), col10[3] - 4);
+      const maxL = Math.max(c1.length, c2.length, c3.length, c4.length + 1);
+      const rH = Math.max(10, maxL * 3.6 + 3.5);
+      if (y + rH > 272) {
+        doc.addPage();
+        y = 20;
+        draw10Header();
+      }
+      if (rIdx % 2 === 0) {
+        doc.setFillColor(248, 250, 252);
+        doc.rect(marginX, y, contentW, rH, 'F');
+      }
+      doc.setDrawColor(226, 232, 240);
+      doc.rect(marginX, y, contentW, rH, 'S');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.4);
+      doc.setTextColor(15, 23, 42);
+      doc.text(c1, marginX + 2, y + 3.8);
+      doc.setTextColor(51, 65, 85);
+      doc.text(c2, marginX + col10[0] + 2, y + 3.8);
+      doc.text(c3, marginX + col10[0] + col10[1] + 2, y + 3.8);
+      const x4 = marginX + col10[0] + col10[1] + col10[2] + 2;
+      doc.text(c4, x4, y + 3.8);
+      if (o.url && o.url.startsWith('http')) {
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(30, 58, 138);
+        doc.textWithLink(shortLinkLabel(o.url), x4, y + 3.8 + c4.length * 3.6, { url: o.url });
+      }
+      y += rH;
+    });
+  }
 
   // === RODAPÉ EM TODAS AS PÁGINAS ===
   const pageCount = doc.internal.getNumberOfPages();

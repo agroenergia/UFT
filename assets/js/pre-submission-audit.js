@@ -1,5 +1,5 @@
 // RigorAtlas — Matchmaking Duplo (Diamante vs CAPES PADICT/Pagos) & Auditoria Pré-Submissão
-import { handleDownloadAuditPdf, handleShareAuditWhatsApp } from './audit-export.js?v=20261207r';
+import { handleDownloadAuditPdf, handleShareAuditWhatsApp } from './audit-export.js?v=20261207s';
 
 const WORKER_URL = 'https://ppg-ia-gateway.mdqmichael.workers.dev/';
 const DATA_URL = './assets/data/revistas.json';
@@ -94,17 +94,35 @@ const STOPWORDS = new Set([
 const CAPES_PADICT_RE = /(springer|elsevier|wiley|ieee|acm\b|association for computing machinery|american chemical society|\bacs\b|royal society)/i;
 
 const DOMAIN_RULES = {
-  agrarias_bio: {
-    pos: /(agricult|agronom|agroenerg|bioenerg|biomas|biofuel|biocombust|macauba|acrocomia|muda|viveiro|fotossintes|estomat|rizosfer|grafeno|arbolina|nanomater|solo|planta|florest|silvicult|biotecnolog|biotec|biolog|ecolog|sustentab|ambiente|environ|energia|renovavel|renewable|quimica|chemistry|engenharia|engineering|crop|botan|horticult|zootecn|veterinar|alimento|food)/i,
+  fitotecnia_fisiologia: {
+    label: 'Ciências Agrárias, Fitotecnia & Fisiologia Vegetal',
+    pos: /(agricult|agronom|fitotecn|muda|viveiro|fotossintes|estomat|rizosfer|macauba|acrocomia|solo|soil|planta|plant|florest|silvicult|cultivar|germinac|semente|irrigac|adubac|horticult|botan|crop|nanomater|grafeno|arbolina|agroecolog|agropecuar|biolog|biotecnolog)/i,
+    blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|enferm|nursing|pediatr|cirurg|oncol|cardiol|mechatronic|vehicular|electrical power|power electronics|photovoltaic|solar cell|wind turbine|power grid|combustion|thermodynamic|applied energy|renewable energy|clean energy|ienergy|next energy|energy material|computer|software|telecom)/i,
+    riskTitleRe: /(mechatronic|vehicular|electrical power|applied energy|renewable energy|clean energy|ienergy|next energy|energy material|solar energy|agricultural engineering|industrial microbiology)/i,
+  },
+  energia_engenharia: {
+    label: 'Engenharia de Energia, Biocombustíveis & Biorrefinaria',
+    pos: /(biodiesel|transesterific|pirolise|gaseific|biogas|biometan|etanol|biofuel|biorefin|bioenerg|renewable|energia|energy|solar|photovoltaic|wind|power|turbine|reactor|combustion|thermodynamic|fuel|catalis|process|chemical engineering)/i,
     blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|enferm|nursing|pediatr|cirurg|oncol|cardiol)/i,
+    riskTitleRe: /(viveiro|horticult|entomol|fitopatol|zootecn|veterinar)/i,
+  },
+  biotecnologia_alimentos: {
+    label: 'Biotecnologia, Microbiologia & Ciência de Alimentos',
+    pos: /(biotecnolog|biotech|microbiolog|enzim|ferment|levedura|bacter|fung|alimento|food|nutric|agroindust|bioquim|bioprocess|lwt|dairy)/i,
+    blockTitleArea: /(management|administrac|gestao|negocio|business|econom|financa|contab|politica|direito|juridic|sociolog|pedagog|turismo|marketing|oral\b|dentist|odontolog|psychiatr|psiquiatr|mechatronic|vehicular|electrical power)/i,
+    riskTitleRe: /(solar|photovoltaic|wind|vehicular|mechatronic)/i,
   },
   gestao_econ: {
+    label: 'Administração, Economia & Políticas Públicas',
     pos: /(administrac|gestao|management|business|econom|financa|contab|politica|direito|juridic|sociolog|inovacao|empreend|governanca|mercado)/i,
-    blockTitleArea: /(biolog|agronom|florest|viveiro|botan|odontolog|psiquiatr|enferm|veterinar|zootecn|quimica|fisica)/i,
+    blockTitleArea: /(biolog|agronom|florest|viveiro|botan|odontolog|psiquiatr|enferm|veterinar|zootecn|quimica|fisica|mechatronic)/i,
+    riskTitleRe: /(engineering|energy|agricult|biotech)/i,
   },
   saude_clinica: {
+    label: 'Ciências da Saúde & Clínica',
     pos: /(medic|clinic|odontolog|oral\b|enferm|nursing|psiquiatr|psychiatr|saude publica|hospital|cirurg|pacient|terapia|epidemiol)/i,
-    blockTitleArea: /(management|administrac|econom|agronom|florest|viveiro|energia|biofuel)/i,
+    blockTitleArea: /(management|administrac|econom|agronom|florest|viveiro|energia|biofuel|mechatronic)/i,
+    riskTitleRe: /(agricult|forest|energy)/i,
   },
 };
 
@@ -175,20 +193,26 @@ function isCapesPadictEligible(r) {
 
 export function detectManuscriptDomain(text) {
   const n = normText(text);
-  const scores = { agrarias_bio: 0, gestao_econ: 0, saude_clinica: 0 };
-  for (const [dom, rule] of Object.entries(DOMAIN_RULES)) {
-    const matches = n.match(new RegExp(rule.pos.source, 'gi'));
-    scores[dom] = matches ? matches.length : 0;
-  }
-  if (scores.saude_clinica > scores.agrarias_bio && scores.saude_clinica > scores.gestao_econ) return 'saude_clinica';
-  if (scores.gestao_econ > scores.agrarias_bio && scores.gestao_econ > scores.saude_clinica) return 'gestao_econ';
-  return 'agrarias_bio';
+  const fitoHits = (n.match(/(muda|viveiro|fotossintes|estomat|rizosfer|macauba|acrocomia|fitotecn|agronom|cultivar|germinac|semente|adubac|silvicult|florest|folha|planta)/gi) || []).length;
+  const engHits = (n.match(/(transesterific|pirolise|gaseific|biodigestor|reator|turbina|photovoltaic|kilowatt|kwh|combustao|engine|vehicular|electrical power|process simulation)/gi) || []).length;
+  const bioHits = (n.match(/(fermentac|enzim|levedura|microbiolog|bacter|fung|in vitro|alimento|food|lacteo)/gi) || []).length;
+  const gestHits = (n.match(new RegExp(DOMAIN_RULES.gestao_econ.pos.source, 'gi')) || []).length;
+  const saudeHits = (n.match(new RegExp(DOMAIN_RULES.saude_clinica.pos.source, 'gi')) || []).length;
+
+  if (saudeHits >= 3 && saudeHits > fitoHits) return 'saude_clinica';
+  if (gestHits >= 3 && gestHits > fitoHits && fitoHits === 0) return 'gestao_econ';
+  if (fitoHits >= 2 && fitoHits >= engHits) return 'fitotecnia_fisiologia';
+  if (engHits > fitoHits && engHits >= 2) return 'energia_engenharia';
+  if (bioHits >= 2 && fitoHits === 0) return 'biotecnologia_alimentos';
+  if (fitoHits > 0) return 'fitotecnia_fisiologia';
+  if (engHits > 0) return 'energia_engenharia';
+  return 'fitotecnia_fisiologia';
 }
 
 function scoreJournalForDomain(r, domain, keywords, expectation) {
   const titleArea = normText(`${r.titulo || ''} ${r.area || ''}`);
   const fullHay = normText(`${r.titulo || ''} ${r.area || ''} ${r.escopo || ''} ${r.alinhamento || ''} ${r.editora || ''}`);
-  const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.agrarias_bio;
+  const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.fitotecnia_fisiologia;
 
   if (rule.blockTitleArea.test(titleArea)) {
     return { allowed: false, domainScore: 0, kwHits: 0, score: -1, adherencePct: 0 };
@@ -258,6 +282,99 @@ async function loadCatalog() {
   return catalogCache;
 }
 
+function buildRejectionRiskWarnings(revistas, domain, keywords) {
+  const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.fitotecnia_fisiologia;
+  const risks = [];
+  const seen = new Set();
+
+  for (const r of revistas) {
+    if (risks.length >= 4) break;
+    const title = String(r.titulo || '');
+    const tNorm = normText(title);
+    if (seen.has(tNorm)) continue;
+
+    // Identifica revistas que compartilham alguma palavra-chave mas apresentam alto risco de recusa por subdominio
+    const hay = normText(`${title} ${r.area || ''} ${r.escopo || ''}`);
+    const hasKwOverlap = keywords.some(k => hay.includes(k));
+    if (!hasKwOverlap && !rule.riskTitleRe?.test(tNorm)) continue;
+
+    if (/mechatronic|vehicular|electrical power/i.test(tNorm)) {
+      seen.add(tNorm);
+      risks.push({
+        titulo: title,
+        issn: r.issn || '-',
+        riskLevel: 'Risco Muito Alto (~95%)',
+        reason: 'Foco em mecatrônica, potência elétrica e engenharia veicular; coincide apenas pela palavra "energy/power", gerando rejeição imediata fora de escopo.',
+      });
+    } else if (domain === 'fitotecnia_fisiologia' && /(applied energy|renewable energy|clean energy|ienergy|next energy)/i.test(tNorm)) {
+      seen.add(tNorm);
+      risks.push({
+        titulo: title,
+        issn: r.issn || '-',
+        riskLevel: 'Risco Alto (85%-95%)',
+        reason: 'Periódico de engenharia de sistemas energéticos e conversão em escala; ensaios de viveiro/fisiologia vegetal sem conversão em combustível costumam sofrer desk rejection.',
+      });
+    } else if (domain === 'fitotecnia_fisiologia' && /research in agricultural engineering/i.test(tNorm)) {
+      seen.add(tNorm);
+      risks.push({
+        titulo: title,
+        issn: r.issn || '-',
+        riskLevel: 'Risco Moderado-Alto (50%-60%)',
+        reason: 'Foco em mecanização, hidráulica e engenharia rural; estudos puramente fisiológicos sem componente de engenharia ou instrumentação podem ser barrados.',
+      });
+    }
+  }
+  return risks;
+}
+
+function buildOtherTenRelated(revistas, domain, keywords, excludeIds) {
+  const rule = DOMAIN_RULES[domain] || DOMAIN_RULES.fitotecnia_fisiologia;
+  const broadAgroBio = /(agricult|agronom|agroenerg|bioenerg|biomas|biofuel|florest|forest|plant|solo|soil|biotecn|biotech|biolog|ecolog|sustentab|ambient|environ|crop|botan)/i;
+  const hardBlock = /(management|administrac|gestao|econom|direito|psiquiatr|psychiatr|odontolog|oral\b|enferm|nursing|mechatronic|vehicular|electrical power)/i;
+
+  const pool = [];
+  for (const r of revistas) {
+    const idStr = String(r.id);
+    if (excludeIds.has(idStr)) continue;
+    const titleArea = normText(`${r.titulo || ''} ${r.area || ''}`);
+    const fullHay = normText(`${titleArea} ${r.escopo || ''} ${r.alinhamento || ''}`);
+    if (hardBlock.test(titleArea) || rule.blockTitleArea.test(titleArea)) continue;
+    if (!broadAgroBio.test(fullHay)) continue;
+
+    let kwHits = 0;
+    for (const kw of keywords) {
+      if (fullHay.includes(kw)) kwHits += 1;
+    }
+    const pct = getPercentil(r);
+    const isDiam = isDiamante(r);
+    const isPadict = isCapesPadictEligible(r);
+
+    let riskNote = 'Risco Moderado: conferir escopo detalhado e limite de palavras nas diretrizes.';
+    if (isDiam && pct >= 50) riskNote = 'Risco Baixo-Moderado: gratuita (Diamante) com bom impacto internacional.';
+    else if (isDiam) riskNote = 'Risco Baixo de escopo: gratuita nacional/regional (percentil < 50%).';
+    else if (isPadict) riskNote = 'Risco Moderado: exige confirmar cota/vínculo institucional CAPES PADICT.';
+    else if (r.apcOriginal) riskNote = `Risco Financeiro/Escopo: cobra APC (${r.apcOriginal}); avaliar custo-benefício.`;
+
+    const costLabel = isDiam ? 'Gratuita (R$ 0,00)' : isPadict ? 'Isenta CAPES PADICT' : (r.apcOriginal ? `APC: ${r.apcOriginal}` : 'Consultar taxas');
+    const score = (isDiam ? 30 : 0) + (isPadict ? 15 : 0) + kwHits * 10 + pct * 0.2;
+
+    pool.push({
+      score,
+      titulo: r.titulo,
+      issn: r.issn || '-',
+      pct: pct || '-',
+      sjr: r.sjr || (pct >= 75 ? 'Q1' : pct >= 50 ? 'Q2' : 'Q3'),
+      idioma: r.idioma || 'Inglês',
+      costLabel,
+      riskNote,
+      url: r.url || r.doajUrl || '#',
+    });
+  }
+
+  pool.sort((a, b) => b.score - a.score);
+  return pool.slice(0, 10);
+}
+
 export function buildDualTrackCandidates(revistas, manuscriptText, expectation) {
   const keywords = extractKeywords(manuscriptText);
   const domain = detectManuscriptDomain(manuscriptText);
@@ -270,7 +387,6 @@ export function buildDualTrackCandidates(revistas, manuscriptText, expectation) 
     if (!evalRes.allowed) continue;
 
     if (isDiamante(r)) {
-      // Prioriza >= 50% dentro da trilha Diamante
       const pctBoost = getPercentil(r) >= 50 ? 40 : 0;
       diamondMatches.push({
         raw: r,
@@ -297,19 +413,25 @@ export function buildDualTrackCandidates(revistas, manuscriptText, expectation) 
   const diamondRadar = diamondMatches.slice(3, 15);
   const impactTop3 = impactMatches.slice(0, 3);
 
-  // Veredito Principal: prioriza Diamante >= 50% se houver match sólido, senão o maior score
   let topVerdict = diamondTop3[0] || impactTop3[0];
   if (diamondTop3[0] && diamondTop3[0].compact.pctNum < 50 && impactTop3[0] && impactTop3[0].compact.pctNum >= 75) {
     topVerdict = impactTop3[0];
   }
 
+  const excludeIds = new Set([...diamondTop3, ...impactTop3].map(x => String(x.compact.id)));
+  const rejectionRisks = buildRejectionRiskWarnings(revistas, domain, keywords);
+  const otherTenRelated = buildOtherTenRelated(revistas, domain, keywords, excludeIds);
+
   return {
     domain,
+    domainLabel: DOMAIN_RULES[domain]?.label || 'Ciências Agrárias & Bioenergia',
     keywords,
     topVerdict,
     diamondTop3,
     diamondRadar,
     impactTop3,
+    rejectionRisks,
+    otherTenRelated,
     totalDiamondFound: diamondMatches.length,
   };
 }
@@ -696,6 +818,40 @@ function shareActionBarHTML(pos) {
           <table class="pre-audit-radar-table">
             <thead><tr><th>Revista</th><th>ISSN</th><th>Percentil</th><th>Idioma</th><th>Link</th></tr></thead>
             <tbody>${radarRows}</tbody>
+          </table>
+        </div>
+      </details>
+    ` : ''}
+
+    ${result.rejectionRisks?.length ? `
+      <section class="pre-audit-risk-section" aria-label="Revistas com Alto Risco de Recusa">
+        <h4>⚠️ Revistas Que Podem Recusar Este Manuscrito (Riscos a Avaliar)</h4>
+        <ul>
+          ${result.rejectionRisks.map(rk => `
+            <li><strong>${esc(rk.titulo)}</strong> (ISSN <code>${esc(rk.issn)}</code> · <em>${esc(rk.riskLevel)}</em>): ${esc(rk.reason)}</li>
+          `).join('')}
+        </ul>
+      </section>
+    ` : ''}
+
+    ${result.otherTenRelated?.length ? `
+      <details class="pre-audit-top10-extra">
+        <summary>+ Ver 10 Outras Revistas Próximas ao Tema (Alternativas com Riscos a Analisar)</summary>
+        <p class="pre-audit-top10-note">Opções adicionais próximas à sua área para ampliar sua estratégia de submissão, com indicação de custo e risco editorial.</p>
+        <div class="pre-audit-radar-table-wrap">
+          <table class="pre-audit-radar-table">
+            <thead><tr><th>Revista &amp; ISSN</th><th>Percentil</th><th>Custo / Rota</th><th>Risco / Observação</th><th>Link</th></tr></thead>
+            <tbody>
+              ${result.otherTenRelated.map(o => `
+                <tr>
+                  <td><strong>${esc(o.titulo)}</strong><br><small><code>${esc(o.issn)}</code></small></td>
+                  <td>${esc(o.pct)}${typeof o.pct === 'number' ? '%' : ''} · ${esc(o.sjr)}</td>
+                  <td>${esc(o.costLabel)}</td>
+                  <td>${esc(o.riskNote)}</td>
+                  <td><a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">Abrir ↗</a></td>
+                </tr>
+              `).join('')}
+            </tbody>
           </table>
         </div>
       </details>
