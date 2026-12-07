@@ -232,6 +232,37 @@ async function initHomeGrowth() {
       $('ai-question')?.select();
     }
   });
+
+  // Catalog Quick Pills & Shortlist delegation in #lista
+  $('lista')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-home-save]');
+    if (!btn) return;
+    const id = Number(btn.getAttribute('data-home-save'));
+    if (shortlist.has(id)) shortlist.delete(id);
+    else shortlist.add(id);
+    saveShortlist();
+    btn.classList.toggle('saved', shortlist.has(id));
+    btn.textContent = shortlist.has(id) ? '★' : '☆';
+    renderBentoGrid();
+  });
+
+  document.querySelectorAll('[data-cat-quick]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      const k = pill.getAttribute('data-cat-quick');
+      const applyFilter = (id, val) => {
+        const el = $(id);
+        if (!el) return;
+        el.value = el.value === val ? '' : val;
+        pill.classList.toggle('active', el.value === val);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      if (k === 'sem') applyFilter('custo', 'sem');
+      else if (k === 'capes') applyFilter('acordoCapes', 'sim');
+      else if (k === 'q1') applyFilter('percentil', '50');
+      else if (k === 'pt') applyFilter('idioma', 'Português');
+    });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initHomeGrowth);
