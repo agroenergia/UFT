@@ -3071,3 +3071,75 @@ body.nature-glass-site .legal-compliance-footer{
 }
 
 
+
+
+/* === Home Growth Engineering: APC Zero Hero, Bento Showcase, Calculadora & Shortlist === */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.apc-zero-highlight { background: linear-gradient(120deg, #dcfce7 0%, #bbf7d0 100%); color: #166534; padding: 0 8px; border-radius: 8px; font-style: normal; }
+.home-shortlist-btn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; font-weight: 700; font-size: .84rem; cursor: pointer; white-space: nowrap; }
+.hero-smart-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; }
+.smart-chip { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 6px 13px; font-size: .82rem; font-weight: 600; color: #0f172a; cursor: pointer; transition: all .15s ease; }
+.smart-chip:hover { border-color: #0e7490; color: #0e7490; background: #f0f9ff; }
+.smart-chip.featured-chip { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+.hero-routing { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; }
+.routing-label { font-weight: 700; color: #475569; }
+.route-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 4px 10px; color: #0f172a; text-decoration: none; font-weight: 600; }
+.route-pill:hover { border-color: #15803d; color: #15803d; }
+
+.bento-showcase { max-width: 1220px; margin: 24px auto; padding: 26px; background: rgba(255,255,255,.88); border: 1px solid rgba(15,23,42,.08); border-radius: 20px; }
+.bento-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+.bento-sub { margin: 4px 0 0; color: #475569; font-size: .92rem; }
+.bento-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.bento-tab { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 7px 14px; font-size: .83rem; font-weight: 600; color: #334155; cursor: pointer; }
+.bento-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+.bento-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 980px) { .bento-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .bento-cards-grid { grid-template-columns: 1fr; } }
+
+.bento-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+.bento-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.08); }
+.bento-card.bento-featured { border-color: #10b981; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 35%); }
+.bento-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bento-badge { font-size: .74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.bento-badge.diamante { background: #dcfce7; color: #166534; }
+.bento-badge.capes { background: #e0f2fe; color: #075985; }
+.bento-issn { font-size: .76rem; color: #64748b; font-family: monospace; }
+.bento-title { margin: 0; font-size: 1rem; color: #0f172a; line-height: 1.3; }
+.bento-pub { margin: 0; font-size: .82rem; color: #475569; }
+.bento-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f8fafc; border-radius: 10px; padding: 8px 10px; }
+.bento-metrics span { display: block; font-size: .7rem; color: #64748b; text-transform: uppercase; }
+.bento-metrics strong { font-size: .92rem; color: #0f172a; }
+.bento-signals { display: flex; flex-wrap: wrap; gap: 6px; }
+.sig-pill { font-size: .72rem; font-weight: 600; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 2px 7px; border-radius: 6px; }
+.bento-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+.bento-cta { flex: 1; text-align: center; background: #0f172a; color: #ffffff; text-decoration: none; font-size: .8rem; font-weight: 600; padding: 7px 10px; border-radius: 8px; }
+.bento-save { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; font-size: .8rem; font-weight: 600; padding: 7px 10px; border-radius: 8px; cursor: pointer; }
+.bento-save.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+.bento-skeleton { height: 220px; border-radius: 14px; background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: skel 1.2s infinite; }
+@keyframes skel { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+.apc-calc-card { margin-top: 20px; background: #0f172a; color: #ffffff; border-radius: 16px; padding: 20px 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
+@media (max-width: 820px) { .apc-calc-card { grid-template-columns: 1fr; } }
+.apc-calc-info h3 { margin: 4px 0 6px; font-size: 1.2rem; color: #ffffff; }
+.apc-calc-info p { margin: 0; font-size: .88rem; color: #cbd5e1; }
+.apc-calc-controls { display: flex; flex-direction: column; gap: 8px; }
+.apc-calc-controls input[type="range"] { width: 100%; accent-color: #10b981; }
+.apc-calc-result { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; }
+.apc-calc-result strong { font-size: 1.5rem; color: #34d399; }
+.apc-calc-result small { color: #94a3b8; font-size: .78rem; }
+
+.home-shortlist-drawer {
+  position: fixed; top: 0; right: 0; width: 400px; max-width: 94vw; height: 100vh;
+  background: #ffffff; border-left: 1px solid #cbd5e1; box-shadow: -12px 0 32px rgba(15,23,42,.18);
+  z-index: 9999; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  transform: translateX(105%); transition: transform .25s ease;
+}
+.home-shortlist-drawer.open { transform: translateX(0); }
+.shortlist-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.shortlist-head h2 { margin: 0; font-size: 1.05rem; }
+.shortlist-head p { margin: 2px 0 0; font-size: .8rem; color: #64748b; }
+.shortlist-close { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 9px; cursor: pointer; }
+.shortlist-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.shortlist-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
+.shortlist-remove { background: transparent; border: none; color: #dc2626; font-weight: 700; cursor: pointer; }
