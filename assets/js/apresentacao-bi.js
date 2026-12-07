@@ -4,11 +4,25 @@ const WORKER_URL = 'https://ppg-ia-gateway.mdqmichael.workers.dev/';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const SHORTLIST_KEY = 'rigoratlas_shortlist_v1';
+const PAGE_SIZE = 20;
+const ESTRATO_RANK = { A1: 5, A2: 4, A3: 3, A4: 2, B1: 1, '—': 0 };
+
 const biState = {
   revistas: [],
   capesReport: null,
   filtered: [],
+  page: 1,
+  sortBy: 'citescore',
+  sortDir: 'desc',
+  shortlistOnly: false,
+  shortlist: new Set(JSON.parse(localStorage.getItem(SHORTLIST_KEY) || '[]')),
 };
+
+function saveShortlist() {
+  localStorage.setItem(SHORTLIST_KEY, JSON.stringify(Array.from(biState.shortlist)));
+  if ($('shortlist-count')) $('shortlist-count').textContent = biState.shortlist.size;
+}
 
 function isCapesCovered(r) {
   return Boolean(
@@ -129,12 +143,39 @@ function renderEstratoCostChart() {
     </div>`;
 }
 
-function applyBiTableFilters() {
+function populateFacetCounts() {
+  const estSel = $('bi-filter-estrato');
+  if (estSel) {
+    const counts = { A1: 0, A2: 0, A3: 0, A4: 0, B1: 0 };
+    for (const r of biState.revistas) {
+      const e = getEstrato(r);
+      if (counts[e] !== undefined) counts[e]++;
+    }
+    estSel.innerHTML = [
+      `<option value="all">Todos os Estratos (${biState.revistas.length})</option>`,
+      ...Object.entries(counts).map(([k, v]) => `<option value="${k}">Estrato ${k} (${v})</option>`)
+    ].join('');
+  }
+  const cusSel = $('bi-filter-custo');
+  if (cusSel) {
+    const capesN = biState.revistas.filter(isCapesCovered).length;
+    const diamN = biState.revistas.filter(isDiamante).length;
+    cusSel.innerHTML = `
+      <option value="all">Todos os Custos (${biState.revistas.length})</option>
+      <option value="capes">Acordo CAPES PADICT (${capesN})</option>
+      <option value="diamante">Diamante APC = R$ 0 (${diamN})</option>`;
+  }
+  saveShortlist();
+}
+
+function applyBiTableFilters(resetPage = true) {
+  if (resetPage) biState.page = 1;
   const est = $('bi-filter-estrato')?.value || 'all';
   const custo = $('bi-filter-custo')?.value || 'all';
   const q = ($('bi-filter-search')?.value || '').trim().toLowerCase();
 
-  biState.filtered = biState.revistas.filter(r => {
+  let list = biState.revistas.filter(r => {
+    if (biState.shortlistOnly && !biState.shortlist.has(r.id)) return false;
     if (est !== 'all' && getEstrato(r) !== est) return false;
     if (custo === 'capes' && !isCapesCovered(r)) return false;
     if (custo === 'diamante' && !isDiamante(r)) return false;
@@ -145,30 +186,68 @@ function applyBiTableFilters() {
     return true;
   });
 
-  const body = $('bi-journals-body');
-  if (!body) return;
-  const slice = biState.filtered.slice(0, 30);
-  if (!slice.length) {
-    body.innerHTML = '<tr><td colspan="6">Nenhum periódico encontrado com os filtros selecionados.</td></tr>';
-    return;
-  }
-  body.innerHTML = slice.map(r => {
-    const cs = r.citescore != null ? `CS ${r.citescore}` : '—';
-    const jif = r.fatorImpacto != null ? `JIF ${r.fatorImpacto}` : '—';
-    let badge = '<span class="bi-pill neutral">Taxa / Híbrida</span>';
-    if (isDiamante(r)) badge = '<span class="bi-pill green">Diamante (APC R$ 0)</span>';
-    else if (isCapesCovered(r)) badge = '<span class="bi-pill blue">Acordo CAPES PADICT</span>';
+  const dir = biState.sortDir === 'asc' ? 1 : -1;
+  list.sort((a, b) => {
+    if (biState.sortBy === 'estrato') {
+      return ((ESTRATO_RANK[getEstrato(a)] || 0) - (ESTRATO_RANK[getEstrato(b)] || 0)) * dir;
+    }
+    const va = Number(a.citescore ?? a.fatorImpacto ?? -1);
+    const vb = Number(b.citescore ?? b.fatorImpacto ?? -1);
+    return (va - vb) * dir;
+  });
 
-    return `
-      <tr>
-        <td><strong>${esc(r.titulo)}</strong></td>
-        <td><code>${esc(r.issn || '—')}</code></td>
-        <td>${esc(r.editora || '—')}</td>
-        <td><strong>${esc(getEstrato(r))}</strong></td>
-        <td>${esc(cs)} · ${esc(jif)}</td>
-        <td>${badge}</td>
-      </tr>`;
-  }).join('');
+  biState.filtered = list;
+  const total = list.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (biState.page > totalPages) biState.page = totalPages;
+  const startIdx = (biState.page - 1) * PAGE_SIZE;
+  const slice = list.slice(startIdx, startIdx + PAGE_SIZE);
+
+  if ($('bi-table-count')) {
+    $('bi-table-count').textContent = total
+      ? `Exibindo ${startIdx + 1}–${startIdx + slice.length} de ${total} periódicos filtrados`
+      : 'Nenhum periódico encontrado com os filtros atuais';
+  }
+
+  const body = $('bi-journals-body');
+  if (body) {
+    if (!slice.length) {
+      body.innerHTML = '<tr><td colspan="7">Nenhum periódico encontrado com os filtros selecionados.</td></tr>';
+    } else {
+      body.innerHTML = slice.map(r => {
+        const cs = r.citescore != null ? `CS ${r.citescore}` : '—';
+        const jif = r.fatorImpacto != null ? `JIF ${r.fatorImpacto}` : '—';
+        let badge = '<span class="bi-pill neutral">Taxa / Híbrida</span>';
+        if (isDiamante(r)) badge = '<span class="bi-pill green">Diamante (APC R$ 0)</span>';
+        else if (isCapesCovered(r)) badge = '<span class="bi-pill blue">Acordo CAPES PADICT</span>';
+        const saved = biState.shortlist.has(r.id);
+
+        return `
+          <tr>
+            <td><strong>${esc(r.titulo)}</strong></td>
+            <td><code>${esc(r.issn || '—')}</code></td>
+            <td>${esc(r.editora || '—')}</td>
+            <td><strong>${esc(getEstrato(r))}</strong></td>
+            <td>${esc(cs)} · ${esc(jif)}</td>
+            <td>${badge}</td>
+            <td style="white-space:nowrap">
+              <button type="button" class="bi-row-btn ${saved ? 'saved' : ''}" data-shortlist-id="${r.id}">${saved ? '★ Salvo' : '☆ Shortlist'}</button>
+              ${r.url ? `<a class="bi-row-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Site ↗</a>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+  }
+
+  const pag = $('bi-pagination');
+  if (pag) {
+    pag.innerHTML = `
+      <button type="button" class="pres-action-btn ghost" id="bi-pg-prev" ${biState.page <= 1 ? 'disabled' : ''} style="color:#0f172a;border-color:#cbd5e1;background:#fff">‹ Anterior</button>
+      <span class="glass-card-sub">Página <strong>${biState.page}</strong> de <strong>${totalPages}</strong></span>
+      <button type="button" class="pres-action-btn ghost" id="bi-pg-next" ${biState.page >= totalPages ? 'disabled' : ''} style="color:#0f172a;border-color:#cbd5e1;background:#fff">Próxima ›</button>`;
+    $('bi-pg-prev')?.addEventListener('click', () => { biState.page--; applyBiTableFilters(false); });
+    $('bi-pg-next')?.addEventListener('click', () => { biState.page++; applyBiTableFilters(false); });
+  }
 }
 
 function exportFilteredCsv() {
@@ -240,7 +319,10 @@ async function runLiveDoajAudit() {
 
   for (const item of candidates.slice(0, 12)) {
     try {
-      const resp = await fetch(`https://doaj.org/api/search/journals/issn:${encodeURIComponent(item.issn)}`);
+      let resp = await fetch(`${WORKER_URL}api/doaj?issn=${encodeURIComponent(item.issn)}`).catch(() => null);
+      if (!resp || !resp.ok) {
+        resp = await fetch(`https://doaj.org/api/search/journals/issn:${encodeURIComponent(item.issn)}`);
+      }
       const json = await resp.json();
       const res = json?.results || [];
       if (!res.length) {
@@ -436,32 +518,14 @@ function renderPercentileAndIndexation() {
       else other++;
     }
     const total = Math.max(both + scopusOnly + wosOnly + other, 1);
-    const radius = 44;
-    const circ = 2 * Math.PI * radius;
-    const lBoth = (both / total) * circ;
-    const lScop = (scopusOnly / total) * circ;
-    const lWos = (wosOnly / total) * circ;
-    const pctBoth = ((both / total) * 100).toFixed(0);
-
-    idxWrap.innerHTML = `
-      <div class="doaj-donut-wrap">
-        <svg viewBox="0 0 120 120" width="120" height="120" aria-label="Indexação Internacional">
-          <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="14"/>
-          <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#15803d" stroke-width="14"
-            stroke-dasharray="${lBoth.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#0e7490" stroke-width="14"
-            stroke-dasharray="${lScop.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="-${lBoth.toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#b45309" stroke-width="14"
-            stroke-dasharray="${lWos.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="-${(lBoth + lScop).toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <text x="60" y="57" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${pctBoth}%</text>
-          <text x="60" y="72" text-anchor="middle" font-size="8.5" fill="#475569">Dupla Index.</text>
-        </svg>
-      </div>
-      <div class="doaj-metrics-box">
-        <p><strong>Dupla Indexação (Scopus + WoS):</strong> ${both} periódicos</p>
-        <p><strong>Exclusivo Scopus:</strong> ${scopusOnly} &nbsp;|&nbsp; <strong>Exclusivo WoS:</strong> ${wosOnly}</p>
-        <p><strong>Outras Bases / Regionais:</strong> ${other}</p>
-      </div>`;
+    const items = [
+      [`Dupla Indexação (Scopus + WoS) — ${((both / total) * 100).toFixed(0)}%`, both],
+      [`Outras Bases / Regionais — ${((other / total) * 100).toFixed(0)}%`, other],
+      [`Exclusivo Scopus — ${((scopusOnly / total) * 100).toFixed(0)}%`, scopusOnly],
+      [`Exclusivo Web of Science — ${((wosOnly / total) * 100).toFixed(0)}%`, wosOnly],
+    ];
+    idxWrap.style.display = 'block';
+    renderHorizontalBars('bi-indexation-donut', items, ['#15803d', '#64748b', '#0e7490', '#b45309']);
   }
 }
 
@@ -489,29 +553,14 @@ function renderLattesDashboard(d) {
   const compWrap = $('lattes-composition-donut');
   if (compWrap) {
     const total = Math.max(d.artigos + d.livros + d.tecnica + d.orientacoes, 1);
-    const r = 44, c = 2 * Math.PI * r;
-    const lArt = (d.artigos / total) * c;
-    const lLiv = (d.livros / total) * c;
-    const lTec = (d.tecnica / total) * c;
-    compWrap.innerHTML = `
-      <div class="doaj-donut-wrap">
-        <svg viewBox="0 0 120 120" width="120" height="120" aria-label="Composição da Produção">
-          <circle cx="60" cy="60" r="${r}" fill="none" stroke="#64748b" stroke-width="14"/>
-          <circle cx="60" cy="60" r="${r}" fill="none" stroke="#15803d" stroke-width="14"
-            stroke-dasharray="${lArt.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="${r}" fill="none" stroke="#0e7490" stroke-width="14"
-            stroke-dasharray="${lLiv.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="-${lArt.toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <circle cx="60" cy="60" r="${r}" fill="none" stroke="#b45309" stroke-width="14"
-            stroke-dasharray="${lTec.toFixed(1)} ${c.toFixed(1)}" stroke-dashoffset="-${(lArt + lLiv).toFixed(1)}" transform="rotate(-90 60 60)"/>
-          <text x="60" y="57" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${total}</text>
-          <text x="60" y="72" text-anchor="middle" font-size="8.5" fill="#475569">Itens Totais</text>
-        </svg>
-      </div>
-      <div class="doaj-metrics-box">
-        <p><strong>Artigos em Periódicos:</strong> ${d.artigos} (${((d.artigos / total) * 100).toFixed(1)}%)</p>
-        <p><strong>Livros e Capítulos:</strong> ${d.livros} (${((d.livros / total) * 100).toFixed(1)}%)</p>
-        <p><strong>Patentes &amp; Softwares:</strong> ${d.tecnica} &nbsp;|&nbsp; <strong>Orientações:</strong> ${d.orientacoes}</p>
-      </div>`;
+    const items = [
+      [`Artigos em Periódicos (${((d.artigos / total) * 100).toFixed(1)}%)`, d.artigos],
+      [`Orientações (${((d.orientacoes / total) * 100).toFixed(1)}%)`, d.orientacoes],
+      [`Livros e Capítulos (${((d.livros / total) * 100).toFixed(1)}%)`, d.livros],
+      [`Patentes & Softwares (${((d.tecnica / total) * 100).toFixed(1)}%)`, d.tecnica],
+    ];
+    compWrap.style.display = 'block';
+    renderHorizontalBars('lattes-composition-donut', items, ['#15803d', '#4f46e5', '#0e7490', '#b45309']);
   }
 
   const yrWrap = $('lattes-yearly-chart');
@@ -613,23 +662,60 @@ async function initBiModule() {
     return;
   }
 
+  populateFacetCounts();
   renderCapesKpis();
   renderCapesPublishersChart();
   renderEstratoCostChart();
   renderPercentileAndIndexation();
-  applyBiTableFilters();
+  applyBiTableFilters(true);
   renderLattesDashboard(DEFAULT_LATTES_DATA);
   setTimeout(loadNationalRankings, 2800);
 
   $('filter-line')?.addEventListener('change', loadNationalRankings);
-  $('bi-filter-estrato')?.addEventListener('change', applyBiTableFilters);
-  $('bi-filter-custo')?.addEventListener('change', applyBiTableFilters);
-  $('bi-filter-search')?.addEventListener('input', applyBiTableFilters);
+  $('bi-filter-estrato')?.addEventListener('change', () => applyBiTableFilters(true));
+  $('bi-filter-custo')?.addEventListener('change', () => applyBiTableFilters(true));
+  $('bi-filter-search')?.addEventListener('input', () => applyBiTableFilters(true));
+  $('bi-filter-shortlist')?.addEventListener('click', () => {
+    biState.shortlistOnly = !biState.shortlistOnly;
+    $('bi-filter-shortlist')?.classList.toggle('active', biState.shortlistOnly);
+    applyBiTableFilters(true);
+  });
+  $('bi-journals-body')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-shortlist-id]');
+    if (!btn) return;
+    const id = Number(btn.getAttribute('data-shortlist-id'));
+    if (biState.shortlist.has(id)) biState.shortlist.delete(id);
+    else biState.shortlist.add(id);
+    saveShortlist();
+    applyBiTableFilters(false);
+  });
+  document.querySelectorAll('.bi-sortable').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.getAttribute('data-sort');
+      if (biState.sortBy === col) biState.sortDir = biState.sortDir === 'desc' ? 'asc' : 'desc';
+      else { biState.sortBy = col; biState.sortDir = 'desc'; }
+      applyBiTableFilters(true);
+    });
+  });
+
   $('bi-export-csv')?.addEventListener('click', exportFilteredCsv);
   $('btn-run-doaj-audit')?.addEventListener('click', runLiveDoajAudit);
   $('btn-wk-send')?.addEventListener('click', sendWorkerQuery);
   $('lattes-xml-input')?.addEventListener('change', handleLattesXmlUpload);
   $('btn-lattes-reset')?.addEventListener('click', () => renderLattesDashboard(DEFAULT_LATTES_DATA));
+
+  // Drawer do Consultor PPG
+  const openDrawer = () => { $('consultant-drawer')?.classList.add('open'); $('consultant-drawer')?.setAttribute('aria-hidden', 'false'); };
+  const closeDrawer = () => { $('consultant-drawer')?.classList.remove('open'); $('consultant-drawer')?.setAttribute('aria-hidden', 'true'); };
+  $('btn-open-consultant')?.addEventListener('click', openDrawer);
+  $('btn-close-consultant')?.addEventListener('click', closeDrawer);
+  document.querySelectorAll('.drawer-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const q = chip.getAttribute('data-chip');
+      if ($('wk-prompt') && q) $('wk-prompt').value = q;
+      sendWorkerQuery();
+    });
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initBiModule);
