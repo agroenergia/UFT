@@ -1,0 +1,766 @@
+﻿[
+    {
+        "titulo":  "Ciência Agrícola",
+        "issn":  "2447-3383",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade Federal de Alagoas",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Forestry",
+                                "Agriculture (General)",
+                                "Plant culture"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "plant protection",
+                                      "agriculture",
+                                      "family farming",
+                                      "forestry",
+                                      "fruit growing"
+                                  ],
+        "idiomas":  [
+                        "Inglês",
+                        "Português"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://www.seer.ufal.br/index.php/revistacienciaagricola/index",
+        "url_diretrizes_autores":  "http://www.seer.ufal.br/index.php/revistacienciaagricola/about/submissions#authorGuidelines"
+    },
+    {
+        "titulo":  "Pesquisa Agropecuária Gaúcha",
+        "issn":  "2595-7686",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Fundação Estadual de Pesquisa Agropecuária (Fepagro)",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Agriculture",
+                                "Agriculture (General)"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "livestock",
+                                      "forestry",
+                                      "agriculture",
+                                      "agrarian sciences"
+                                  ],
+        "idiomas":  [
+                        "Português"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://revistapag.agricultura.rs.gov.br/ojs",
+        "url_diretrizes_autores":  "http://revistapag.agricultura.rs.gov.br/ojs/index.php/revistapag/about/submissions"
+    },
+    {
+        "titulo":  "Agropecuária Catarinense",
+        "issn":  "2525-6076",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Empresa de Pesquisa Agropecuária e Extensão Rural de Santa Catarina",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Agriculture (General)"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "plant breeding",
+                                      "plant protection",
+                                      "aquiculture",
+                                      "zootechnics",
+                                      "climatology"
+                                  ],
+        "idiomas":  [
+                        "Inglês",
+                        "Português"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://publicacoes.epagri.sc.gov.br/RAC",
+        "url_diretrizes_autores":  "https://publicacoes.epagri.sc.gov.br/RAC/about/submissions"
+    },
+    {
+        "titulo":  "Revista Gestão \u0026 Sustentabilidade",
+        "issn":  "2596-142X",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade Federal da Fronteira Sul",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Environmental sciences",
+                                "Environmental pollution",
+                                "Environmental effects of industries and plants"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "environmental sustainability",
+                                      "solid waste management",
+                                      "environmental impact assessment",
+                                      "sustentabilidade organizacional",
+                                      "waste valuation"
+                                  ],
+        "idiomas":  [
+                        "Português",
+                        "Inglês",
+                        "Espanhol"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://periodicos.uffs.edu.br/index.php/RGES/index",
+        "url_diretrizes_autores":  "https://periodicos.uffs.edu.br/index.php/RGES/about/submissions"
+    },
+    {
+        "titulo":  "BIOFIX Scientific Journal",
+        "issn":  "2525-9725",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade Federal do Paraná",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Agriculture (General)",
+                                "Environmental pollution",
+                                "Environmental protection"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "agrarian sciences",
+                                      "forestry",
+                                      "biomass and carbon",
+                                      "sustainability"
+                                  ],
+        "idiomas":  [
+                        "Português"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://revistas.ufpr.br/biofix",
+        "url_diretrizes_autores":  "https://revistas.ufpr.br/biofix/about/submissions#authorGuidelines"
+    },
+    {
+        "titulo":  "Revista de Ciências Agroambientais",
+        "issn":  "1677-6062",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade do Estado de Mato Grosso",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Agriculture",
+                                "Biology (General)"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "agronomy",
+                                      "forestry sciences",
+                                      "agricultural engineering",
+                                      "food science and technology"
+                                  ],
+        "idiomas":  [
+                        "Português",
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://periodicos.unemat.br/index.php/rcaa/index",
+        "url_diretrizes_autores":  "https://periodicos.unemat.br/index.php/rcaa/about/submissions#authorGuidelines"
+    },
+    {
+        "titulo":  "Sustentabilidade em Debate",
+        "issn":  "2179-9067",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade de Brasília",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  55,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Environmental sciences"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "environmental sciences",
+                                      "sustainability",
+                                      "sustainable development"
+                                  ],
+        "idiomas":  [
+                        "Inglês",
+                        "Português",
+                        "Espanhol"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://periodicos.unb.br/index.php/sust/index",
+        "url_diretrizes_autores":  "https://periodicos.unb.br/index.php/sust/about"
+    },
+    {
+        "titulo":  "Journal on Innovation and Sustainability",
+        "issn":  "2179-3565",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Pontifícia Universidade Católica de São Paulo",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q3",
+        "percentil":  40,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "General Works"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "innovation",
+                                      "sustainability",
+                                      "management"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://revistas.pucsp.br/risus",
+        "url_diretrizes_autores":  "http://revistas.pucsp.br/risus/about/submissions#onlineSubmissions"
+    },
+    {
+        "titulo":  "Revista Brasileira de Engenharia de Biossistemas",
+        "issn":  "2359-6724",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade Estadual Paulista (UNESP)",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q3",
+        "percentil":  40,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Environmental engineering"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "biosystems engineering",
+                                      "sustainable agriculture",
+                                      "renewable energy",
+                                      "environmental engineering",
+                                      "biotechnology"
+                                  ],
+        "idiomas":  [
+                        "Inglês",
+                        "Português"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://seer.tupa.unesp.br/index.php/BIOENG/index",
+        "url_diretrizes_autores":  "https://seer.tupa.unesp.br/BIOENG/about/submissions"
+    },
+    {
+        "titulo":  "Revista do Instituto Florestal",
+        "issn":  "2178-5031",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Instituto Florestal",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Forestry"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "ecology",
+                                      "conservation",
+                                      "forests",
+                                      "tropical ecosystems",
+                                      "environmental sciences"
+                                  ],
+        "idiomas":  [
+                        "Espanhol",
+                        "Português",
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://iflorestal.sp.gov.br/publicacoes-if/revista-do-if/",
+        "url_diretrizes_autores":  "https://www.infraestruturameioambiente.sp.gov.br/institutoflorestal/publicacoes-if/revista-do-if/"
+    },
+    {
+        "titulo":  "Evidência",
+        "issn":  "2236-6059",
+        "pais":  "Brasil",
+        "editora_instituicao":  "Universidade do Oeste de Santa Catarina",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "BRL",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ"
+                            ],
+        "quartil":  "Q4",
+        "percentil":  24,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Biotechnology",
+                                "Food processing and manufacture"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "biotechnology",
+                                      "food science and health"
+                                  ],
+        "idiomas":  [
+                        "Português",
+                        "Inglês",
+                        "Espanhol"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://periodicos.unoesc.edu.br/evidencia",
+        "url_diretrizes_autores":  "https://periodicos.unoesc.edu.br/evidencia/about/submissions"
+    },
+    {
+        "titulo":  "Biofuel Research Journal",
+        "issn":  "2292-8782",
+        "pais":  "MY",
+        "editora_instituicao":  "Alpha Creation Enterprise",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Fuel",
+                                "Energy industries. Energy policy. Fuel trade"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "biodiesel",
+                                      "biogas",
+                                      "biomass",
+                                      "bioalcohols"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://www.biofueljournal.com",
+        "url_diretrizes_autores":  "https://www.biofueljournal.com/journal/authors.note"
+    },
+    {
+        "titulo":  "iEnergy",
+        "issn":  "2771-9197",
+        "pais":  "CN",
+        "editora_instituicao":  "Tsinghua University Press",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Production of electric energy or power. Powerplants. Central stations",
+                                "Renewable energy sources"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "electricity generation",
+                                      "energy conversion",
+                                      "energy utilization",
+                                      "power systems",
+                                      "energy systems"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=9732629",
+        "url_diretrizes_autores":  "https://ieeexplore.ieee.org/Xplorehelp/downloads/journal-assets/iEnergy/iEnergy_Instructions_for_Authors.pdf"
+    },
+    {
+        "titulo":  "Clean Energy",
+        "issn":  "2515-396X",
+        "pais":  "GB",
+        "editora_instituicao":  "Oxford University Press",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Production of electric energy or power. Powerplants. Central stations",
+                                "Renewable energy sources"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "clean energy",
+                                      "renewable energy",
+                                      "clean coal technology",
+                                      "energy efficiency"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://academic.oup.com/ce",
+        "url_diretrizes_autores":  "https://academic.oup.com/ce/pages/General_Instructions"
+    },
+    {
+        "titulo":  "Research in Agricultural Engineering",
+        "issn":  "1805-9376",
+        "pais":  "CZ",
+        "editora_instituicao":  "Czech Academy of Agricultural Sciences",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  66,
+        "tier_escopo":  "CORE",
+        "areas_tematicas":  [
+                                "Agriculture (General)"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "engineering",
+                                      "mechanization",
+                                      "agricultural technology",
+                                      "food processing technology",
+                                      "processing agricultural products"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://rae.agriculturejournals.cz/",
+        "url_diretrizes_autores":  "https://rae.agriculturejournals.cz/artkey/inf-990000-3400_Instructions-for-authors-RAE.php"
+    },
+    {
+        "titulo":  "Energy Material Advances",
+        "issn":  "2692-7640",
+        "pais":  "US",
+        "editora_instituicao":  "American Association for the Advancement of Science (AAAS)",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Materials of engineering and construction. Mechanics of materials",
+                                "Renewable energy sources"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "materials science",
+                                      "energy",
+                                      "environment",
+                                      "mechanical",
+                                      "bioenergy"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://spj.sciencemag.org/journals/energymatadv/",
+        "url_diretrizes_autores":  "https://spj.sciencemag.org/journals/energymatadv/guidelines/"
+    },
+    {
+        "titulo":  "Solar Energy and Sustainable Development",
+        "issn":  "2414-6013",
+        "pais":  "LY",
+        "editora_instituicao":  "Libyan Center for Solar Energy REsearch and Studies",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Renewable energy sources"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "solar energy",
+                                      "energy efficiency",
+                                      "resource assessment",
+                                      "water desalination"
+                                  ],
+        "idiomas":  [
+                        "AR",
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://jsesd-ojs.csers.ly/ojs/index.php/jsesd/about",
+        "url_diretrizes_autores":  "https://jsesd-ojs.csers.ly/ojs/index.php/jsesd/about#h_911829048381688634551111"
+    },
+    {
+        "titulo":  "Next Energy",
+        "issn":  "2949-821X",
+        "pais":  "GB",
+        "editora_instituicao":  "Elsevier",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q1",
+        "percentil":  82,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Energy industries. Energy policy. Fuel trade",
+                                "Renewable energy sources"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "renewable energy",
+                                      "energy storage",
+                                      "energy conversion",
+                                      "energy harvesting",
+                                      "energy policy"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://www.sciencedirect.com/journal/next-energy",
+        "url_diretrizes_autores":  "https://www.sciencedirect.com/journal/next-energy/publish/guide-for-authors"
+    },
+    {
+        "titulo":  "Croatian Journal of Forest Engineering",
+        "issn":  "1848-9672",
+        "pais":  "HR",
+        "editora_instituicao":  "University of Zagreb, Faculty of Forestry",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  66,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Forestry"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "forest engineering",
+                                      "harvesting systems",
+                                      "road network planning",
+                                      "forest biomass",
+                                      "ergonomics and work safety"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://www.crojfe.com/",
+        "url_diretrizes_autores":  "https://www.crojfe.com/authors-reviewers/instructions-for-authors/"
+    },
+    {
+        "titulo":  "Periodica Polytechnica: Mechanical Engineering",
+        "issn":  "1587-379X",
+        "pais":  "HU",
+        "editora_instituicao":  "Budapest University of Technology",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  66,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Mechanical engineering and machinery"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "mechanical engineering",
+                                      "nanotechnology",
+                                      "renewable energy",
+                                      "cyber-physical systems",
+                                      "mechatronics"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://pp.bme.hu/me",
+        "url_diretrizes_autores":  "https://pp.bme.hu/me/about/submissions"
+    },
+    {
+        "titulo":  "Journal of Mechatronics, Electrical Power, and Vehicular Technology",
+        "issn":  "2088-6985",
+        "pais":  "ID",
+        "editora_instituicao":  "Badan Riset dan Inovasi Nasional",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  66,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Electrical engineering. Electronics. Nuclear engineering",
+                                "Mechanical engineering and machinery"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "renewable energy",
+                                      "electric vehicle",
+                                      "transportation system",
+                                      "automotive engineering",
+                                      "mechanical engineering"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://mev.brin.go.id/mev/index",
+        "url_diretrizes_autores":  "https://mev.brin.go.id/index.php/mev/about/submissions#authorGuidelines"
+    },
+    {
+        "titulo":  "Iranica Journal of Energy and Environment",
+        "issn":  "2079-2123",
+        "pais":  "IR",
+        "editora_instituicao":  "Babol Noshirvani University of Technology",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  66,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Environmental sciences"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "renewable energy",
+                                      "energy",
+                                      "environment",
+                                      "environmental management",
+                                      "climate change mitigation"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "https://www.ijee.net/",
+        "url_diretrizes_autores":  "https://www.ijee.net/journal/authors.note"
+    },
+    {
+        "titulo":  "Sukkur IBA Journal of Emerging Technologies",
+        "issn":  "2617-3115",
+        "pais":  "PK",
+        "editora_instituicao":  "Sukkur IBA University",
+        "acesso":  "Diamante",
+        "apc_valor":  0,
+        "apc_moeda":  "USD",
+        "verificacao_apc":  "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
+        "bases_indexadas":  [
+                                "DOAJ",
+                                "Scopus/Crossref (≥50%)"
+                            ],
+        "quartil":  "Q2",
+        "percentil":  55,
+        "tier_escopo":  "COMPLEMENTAR",
+        "areas_tematicas":  [
+                                "Electrical engineering. Electronics. Nuclear engineering"
+                            ],
+        "palavras_chave_escopo":  [
+                                      "renewable energy",
+                                      "power systems",
+                                      "nanotechnology",
+                                      "artificial intelligence",
+                                      "robots"
+                                  ],
+        "idiomas":  [
+                        "Inglês"
+                    ],
+        "fluxo_continuo":  true,
+        "url_oficial":  "http://journal.iba-suk.edu.pk:8089/SIBAJournals/index.php/sjet",
+        "url_diretrizes_autores":  "http://journal.iba-suk.edu.pk:8089/SIBAJournals/index.php/sjet/about/submissions#authorGuidelines"
+    }
+]
