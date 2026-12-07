@@ -1,5 +1,4 @@
-// RigorAtlas — Exportação Client-Side de Parecer Técnico em PDF (jsPDF) & Compartilhamento Híbrido WhatsApp
-// Zero Data Leak: todo o processamento ocorre exclusivamente no navegador do pesquisador.
+// RigorAtlas — Gerador de PDF Editorial A4 (100% Client-Side via jsPDF) & Compartilhamento WhatsApp
 
 const JSPDF_CDNS = [
   'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
@@ -8,12 +7,40 @@ const JSPDF_CDNS = [
 
 let jspdfLoaderPromise = null;
 
-function sanitizeForPdf(raw) {
-  return String(raw ?? '')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+/**
+ * Converte Unicode/emojis/LaTeX para texto seguro em fontes padrao WinAnsi do jsPDF.
+ */
+export function sanitizePdfText(str) {
+  let s = String(str ?? '');
+  const replacements = [
+    [/\u207b\u00b9/g, '^-1'],
+    [/\u207b\u00b2/g, '^-2'],
+    [/\u00b9/g, '^1'],
+    [/\u00b2/g, '^2'],
+    [/\u00b3/g, '^3'],
+    [/\u2265/g, '>='],
+    [/\u2264/g, '<='],
+    [/\u2260/g, '!='],
+    [/\u00d7/g, 'x'],
+    [/[\u2014\u2013]/g, '-'],
+    [/[\u201c\u201d]/g, '"'],
+    [/[\u2018\u2019]/g, "'"],
+    [/[\u00b7\u2022]/g, '-'],
+    [/\u2026/g, '...'],
+    [/\u2192/g, '->'],
+    [/\u2197/g, ''],
+    [/R\\\$/g, 'R$'],
+    [/\\\$/g, '$'],
+    [/\$(\d+\/\d+)\$/g, '$1'],
+    [/<[^>]*>/g, ' '],
+  ];
+  for (const [pat, rep] of replacements) {
+    s = s.replace(pat, rep);
+  }
+  // Remove emojis e simbolos fora de ASCII/Latin-1 imprimivel
+  s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '');
+  s = s.replace(/[^\x20-\x7E\xA0-\xFF\n]/g, ' ');
+  return s.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 function loadJsPdf() {
@@ -25,7 +52,7 @@ function loadJsPdf() {
     const tryNext = () => {
       if (idx >= JSPDF_CDNS.length) {
         jspdfLoaderPromise = null;
-        reject(new Error('Não foi possível carregar o gerador de PDF client-side.'));
+        reject(new Error('Nao foi possivel carregar o gerador de PDF client-side.'));
         return;
       }
       const script = document.createElement('script');
@@ -70,189 +97,315 @@ export function buildPdfFileName(result) {
   return `Parecer-Auditoria-Rigor-${cleanIssn}.pdf`;
 }
 
+function humanizeCost(j) {
+  if (j.routeType === 'diamante') {
+    return 'R$ 0,00 (100% gratuita - sem taxa de submissao ou publicacao)';
+  }
+  if (j.routeType === 'capes_padict') {
+    return 'Isenta via Acordo CAPES PADICT (para autores vinculados a universidades participantes)';
+  }
+  return j.apcOriginal ? `Taxa APC: ${sanitizePdfText(j.apcOriginal)}` : 'Periodico pago (consultar taxas no site)';
+}
+
+function shortCostLabel(j) {
+  if (j.routeType === 'diamante') return 'Gratuita (R$ 0,00)';
+  if (j.routeType === 'capes_padict') return 'Isenta CAPES PADICT';
+  return j.apcOriginal ? `APC: ${sanitizePdfText(j.apcOriginal)}` : 'Com APC';
+}
+
+function shortLinkLabel(url) {
+  const clean = sanitizePdfText(url).replace(/^https?:\/\/(www\.)?/i, '');
+  return clean.length > 34 ? `${clean.slice(0, 31)}...` : clean;
+}
+
 export async function generateAuditPdfBlob(result, meta) {
   const JsPDF = await loadJsPdf();
   const doc = new JsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+
   const pageW = 210;
   const pageH = 297;
-  const margin = 15;
-  const contentW = pageW - margin * 2;
+  const marginX = 18;
+  const contentW = pageW - marginX * 2; // 174 mm
   let y = 16;
 
-  const checkPage = (needed = 14) => {
-    if (y + needed > pageH - 18) {
+  const ensureSpace = (needed = 14) => {
+    if (y + needed > 272) {
       doc.addPage();
-      y = 16;
+      y = 20;
     }
   };
 
-  const addSectionTitle = (num, title) => {
-    checkPage(16);
-    doc.setFillColor(236, 253, 245); // #ecfdf5
-    doc.setDrawColor(5, 150, 105);   // #059669
-    doc.roundedRect(margin, y, contentW, 8.5, 1.5, 1.5, 'F');
-    doc.setLineWidth(0.8);
-    doc.line(margin, y, margin, y + 8.5);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.5);
-    doc.setTextColor(6, 78, 59);
-    doc.text(`${num}. ${sanitizeForPdf(title)}`, margin + 3.5, y + 5.7);
-    y += 12;
-  };
-
-  const addParagraph = (text, opts = {}) => {
-    const fontSize = opts.size || 9.2;
-    const color = opts.color || [51, 65, 85];
-    const lineH = opts.lineH || 4.4;
+  const drawTextLines = (text, x, startY, maxW, opts = {}) => {
+    const lineH = opts.lineH || 4.3;
     doc.setFont('helvetica', opts.bold ? 'bold' : 'normal');
-    doc.setFontSize(fontSize);
-    doc.setTextColor(...color);
-    const lines = doc.splitTextToSize(sanitizeForPdf(text), contentW - (opts.indent || 0));
+    doc.setFontSize(opts.size || 9);
+    doc.setTextColor(...(opts.color || [51, 65, 85]));
+    const lines = doc.splitTextToSize(sanitizePdfText(text), maxW);
+    let curY = startY;
     for (const line of lines) {
-      checkPage(lineH + 2);
-      doc.text(line, margin + (opts.indent || 0), y);
-      y += lineH;
-    }
-    y += opts.after ?? 2;
-  };
-
-  const addBulletList = (items, bulletPrefix = '•') => {
-    for (const item of items) {
-      const lines = doc.splitTextToSize(`${bulletPrefix} ${sanitizeForPdf(item)}`, contentW - 4);
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.setTextColor(51, 65, 85);
-      for (let i = 0; i < lines.length; i++) {
-        checkPage(5);
-        doc.text(lines[i], margin + (i === 0 ? 2 : 5), y);
-        y += 4.3;
+      if (curY > 272) {
+        doc.addPage();
+        curY = 20;
       }
-      y += 1;
+      doc.text(line, x, curY);
+      curY += lineH;
     }
-    y += 1.5;
+    return curY;
   };
 
-  // Cabeçalho Editorial (Verde-Esmeralda & Ardósia)
-  doc.setFillColor(15, 23, 42); // #0f172a
-  doc.rect(0, 0, pageW, 28, 'F');
-  doc.setFillColor(5, 150, 105); // #059669
-  doc.rect(0, 26.5, pageW, 1.5, 'F');
+  // === CABEÇALHO EXECUTIVO (TOPO DA PÁGINA 1) ===
+  doc.setFillColor(15, 23, 42);
+  doc.rect(0, 0, pageW, 24, 'F');
+  doc.setFillColor(5, 150, 105);
+  doc.rect(0, 22.8, pageW, 1.2, 'F');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(14);
+  doc.setFontSize(13.5);
   doc.setTextColor(255, 255, 255);
-  doc.text('RigorAtlas — Parecer Técnico de Auditoria Pré-Submissão', margin, 12);
+  doc.text('RigorAtlas - Guia de Submissao e Auditoria Editorial', marginX, 10.5);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.8);
+  doc.setFontSize(8.5);
   doc.setTextColor(203, 213, 225);
-  const nowStr = new Date().toLocaleString('pt-BR');
-  doc.text(`Emitido em ${nowStr} | Processamento 100% Client-Side (Privacidade Preservada)`, margin, 19.5);
-  y = 35;
+  const nowStr = sanitizePdfText(new Date().toLocaleString('pt-BR'));
+  const wordCount = sanitizePdfText(meta.submittedText).split(/\s+/).filter(Boolean).length;
+  doc.text(`Emitido em ${nowStr} | ${sanitizePdfText(meta.designLabel)} | ${wordCount} palavras avaliadas`, marginX, 17.5);
+  y = 30;
 
-  // SEÇÃO 1: Identificação da Submissão & Parâmetros Analisados
-  addSectionTitle('1', 'Identificação da Submissão & Parâmetros Analisados');
-  const wordCount = sanitizeForPdf(meta.submittedText).split(/\s+/).filter(Boolean).length;
-  addParagraph(
-    `Desenho do Estudo: ${meta.designLabel}   |   Expectativa Principal: ${meta.expectationLabel}   |   Extensão: ${wordCount} palavras`,
-    { bold: true, size: 9.2, color: [15, 23, 42], after: 3 }
-  );
-  addParagraph('Texto / Resumo Analisado:', { bold: true, size: 9, color: [30, 58, 138], after: 1.5 });
-  addParagraph(meta.submittedText, { size: 8.6, color: [51, 65, 85], indent: 2, lineH: 4.1, after: 4 });
+  // === BLOCO 1: DOIS CARDS LADO A LADO (VEREDITO IMEDIATO) ===
+  const bestDiamond = result.diamondTop3?.[0]?.compact || null;
+  const allCandidates = [...(result.diamondTop3 || []), ...(result.impactTop3 || [])];
+  allCandidates.sort((a, b) => (b.compact?.adherencePct || 0) - (a.compact?.adherencePct || 0));
+  const bestOverall = allCandidates[0]?.compact || result.topVerdict?.compact || bestDiamond;
 
-  // SEÇÃO 2: Racional da Auditoria de Rigor (Score 0-100)
-  addSectionTitle('2', `Racional da Auditoria de Rigor (Score ${result.stageA.readinessScore}/100)`);
-  addParagraph(
-    `Índice de Prontidão: ${result.stageA.readinessScore}/100 — Prevenção de Desk Rejection (Critérios SciELO/CAPES 2025+ e Equator Network).`,
-    { bold: true, size: 9.5, color: [5, 150, 105], after: 2 }
-  );
-  addParagraph(
-    'Fundamentação Técnica: A pontuação pondera extensão estrutural (150–250 palavras), explicitação do objetivo, clareza do delineamento metodológico/estatístico, quantificação numérica de resultados (magnitudes e p-valores) e aderência a guias internacionais de relato.',
-    { size: 8.8, after: 3 }
-  );
-
-  addParagraph('Pontos Fortes Comprovados:', { bold: true, color: [4, 120, 87], after: 1.5 });
-  addBulletList(result.stageA.strengths);
-
-  addParagraph('Falhas Críticas & Riscos de Rejeição:', { bold: true, color: [180, 83, 9], after: 1.5 });
-  addBulletList(result.stageA.criticalFlaws);
-
-  addParagraph('Sugestões Práticas de Reescrita:', { bold: true, color: [30, 58, 138], after: 1.5 });
-  addBulletList(result.stageA.rewriteSuggestions);
-
-  addParagraph(`Análise de Sinais de Referências: ${result.stageA.citationSignals}`, { size: 8.8, after: 4 });
-
-  // SEÇÃO 3: Justificativa Racional das Recomendações de Periódicos
-  addSectionTitle('3', 'Justificativa Racional das Recomendações de Periódicos');
-  addParagraph(
-    'Lógica de Seleção em Camadas: O motor aplica trava estrita de domínio científico (bloqueando áreas incompatíveis), prioriza na Camada 1 periódicos Acesso Aberto Diamante confirmados no DOAJ (APC R$ 0,00) e complementa na Camada 2 com periódicos de alto impacto (≥ 50%) elegíveis aos Acordos Transformativos CAPES PADICT (Portaria nº 120/2024) ou Gold OA.',
-    { size: 8.8, after: 3 }
-  );
-
-  const renderPdfJournal = (label, entry, rationale) => {
-    if (!entry?.compact) return;
-    const j = entry.compact;
-    checkPage(22);
-    doc.setDrawColor(203, 213, 225);
+  const drawHighlightCard = (x, cardW, cardH, headerTitle, accentRgb, journal) => {
     doc.setFillColor(248, 250, 252);
-    doc.roundedRect(margin, y, contentW, 4, 1, 1, 'F');
+    doc.setDrawColor(...accentRgb);
+    doc.setLineWidth(0.4);
+    doc.roundedRect(x, y, cardW, cardH, 2.5, 2.5, 'FD');
+
+    doc.setFillColor(...accentRgb);
+    doc.roundedRect(x, y, cardW, 7.5, 2, 2, 'F');
+    doc.rect(x, y + 4, cardW, 3.5, 'F');
+
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.2);
-    doc.setTextColor(15, 23, 42);
-    doc.text(`${sanitizeForPdf(label)}: ${sanitizeForPdf(j.titulo)} (${j.adherencePct}% aderência)`, margin + 2, y + 3);
-    y += 6;
-    addParagraph(
-      `ISSN: ${j.issn}  |  Editora: ${j.editora}  |  ${j.sjr} (Percentil ${j.pct}%)  |  ${j.financialBadge}  |  Idiomas: ${j.idioma}`,
-      { size: 8.4, color: [71, 85, 105], indent: 2, after: 1.2 }
-    );
-    addParagraph(`Racional Editorial: ${rationale}`, { size: 8.6, indent: 2, after: 3 });
+    doc.setFontSize(8.2);
+    doc.setTextColor(255, 255, 255);
+    doc.text(sanitizePdfText(headerTitle), x + 3, y + 5.1);
+
+    let cy = y + 12;
+    if (!journal) {
+      drawTextLines('Nenhuma revista confirmada neste perfil para o tema atual.', x + 3, cy, cardW - 6, { size: 8.5 });
+      return;
+    }
+
+    cy = drawTextLines(journal.titulo, x + 3, cy, cardW - 6, { bold: true, size: 9.6, color: [15, 23, 42], lineH: 4.2 });
+    cy += 1;
+
+    // Aderencia + barra visual
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...accentRgb);
+    doc.text(`Aderencia ao seu estudo: ${journal.adherencePct}%`, x + 3, cy);
+    cy += 2;
+    doc.setFillColor(226, 232, 240);
+    doc.roundedRect(x + 3, cy, cardW - 6, 2.4, 1, 1, 'F');
+    doc.setFillColor(...accentRgb);
+    doc.roundedRect(x + 3, cy, Math.max(4, ((cardW - 6) * journal.adherencePct) / 100), 2.4, 1, 1, 'F');
+    cy += 6;
+
+    const pctTxt = typeof journal.pct === 'number'
+      ? `Percentil ${journal.pct}% (${journal.sjr}) - Esta entre os ${Math.max(1, 100 - journal.pct)}% melhores da area.`
+      : `${journal.sjr} - Periodico indexado na area.`;
+    cy = drawTextLines(`Impacto: ${pctTxt}`, x + 3, cy, cardW - 6, { size: 7.9, color: [51, 65, 85], lineH: 3.7 });
+    cy += 1;
+    cy = drawTextLines(`Custo: ${humanizeCost(journal)}`, x + 3, cy, cardW - 6, { size: 7.9, color: [15, 23, 42], lineH: 3.7 });
+    cy += 1.5;
+
+    if (journal.url && journal.url.startsWith('http')) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(30, 58, 138);
+      doc.textWithLink('Acessar site oficial da revista ->', x + 3, y + cardH - 4, { url: journal.url });
+    }
   };
 
-  if (result.topVerdict) {
-    renderPdfJournal(
-      '1ª Escolha Ideal (Veredito Principal)',
-      result.topVerdict,
-      `Maior equilíbrio entre aderência temática ao manuscrito, estrato bibliométrico (${result.topVerdict.compact.sjr}) e viabilidade financeira (${result.topVerdict.compact.financialBadge}). Escopo: ${result.topVerdict.compact.escopo}.`
-    );
-  }
-  result.diamondTop3.forEach((e, idx) => {
-    renderPdfJournal(
-      `Rota Diamante #${idx + 1} (APC Zero)`,
-      e,
-      `Periódico 100% gratuito confirmado no DOAJ (Camada 1), aderente ao domínio científico do estudo. Escopo: ${e.compact.escopo}.`
-    );
-  });
-  result.impactTop3.forEach((e, idx) => {
-    renderPdfJournal(
-      `Rota Alto Impacto #${idx + 1}`,
-      e,
-      `Selecionado na Camada 2 por alto percentil (${e.compact.pct}%) e alinhamento temático (${e.compact.capes}). Escopo: ${e.compact.escopo}.`
-    );
+  const cardGap = 6;
+  const cardW = (contentW - cardGap) / 2; // 84 mm
+  const cardH = 56;
+  drawHighlightCard(marginX, cardW, cardH, 'MELHOR OPCAO 100% GRATUITA (DIAMANTE)', [5, 150, 105], bestDiamond);
+  drawHighlightCard(marginX + cardW + cardGap, cardW, cardH, 'MELHOR ADERENCIA TEMATICA GERAL', [30, 58, 138], bestOverall);
+  y += cardH + 8;
+
+  // === BLOCO 2: TABELA COMPARATIVA COMPLETA (174 mm) ===
+  ensureSpace(26);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('Quadro Comparativo das Revistas Indicadas', marginX, y);
+  y += 4;
+
+  // Deduplica lista combinada mantendo selo de perfil
+  const tableItems = [];
+  const seenIssn = new Set();
+  const pushItem = (entry, tag) => {
+    const j = entry?.compact;
+    if (!j) return;
+    const key = `${j.issn}|${j.titulo}`;
+    if (seenIssn.has(key)) return;
+    seenIssn.add(key);
+    tableItems.push({ j, tag });
+  };
+  if (bestDiamond) pushItem({ compact: bestDiamond }, 'Melhor Gratuita');
+  if (bestOverall && bestOverall.titulo !== bestDiamond?.titulo) pushItem({ compact: bestOverall }, 'Maior Aderencia');
+  (result.diamondTop3 || []).forEach(e => pushItem(e, 'Gratuita (Diamante)'));
+  (result.impactTop3 || []).forEach(e => pushItem(e, e.compact.routeType === 'capes_padict' ? 'Alto Impacto CAPES' : 'Alto Impacto'));
+
+  const colW = [54, 38, 36, 46]; // total = 174 mm
+  const drawTableHeader = () => {
+    doc.setFillColor(15, 23, 42);
+    doc.rect(marginX, y, contentW, 7.5, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8);
+    doc.setTextColor(255, 255, 255);
+    const headers = ['Revista & ISSN', 'Aderencia & Impacto', 'Custo / Rota', 'Idioma & Link Direto'];
+    let cx = marginX + 2;
+    headers.forEach((h, i) => {
+      doc.text(h, cx, y + 5);
+      cx += colW[i];
+    });
+    y += 7.5;
+  };
+
+  drawTableHeader();
+
+  tableItems.forEach(({ j, tag }, rowIdx) => {
+    const c1Lines = doc.splitTextToSize(sanitizePdfText(`${j.titulo}\nISSN: ${j.issn} [${tag}]`), colW[0] - 4);
+    const pctLine = typeof j.pct === 'number' ? `Percentil ${j.pct}% - ${j.sjr}` : `${j.sjr}`;
+    const c2Lines = doc.splitTextToSize(sanitizePdfText(`Aderencia: ${j.adherencePct}%\n${pctLine}`), colW[1] - 4);
+    const c3Lines = doc.splitTextToSize(sanitizePdfText(shortCostLabel(j)), colW[2] - 4);
+    const c4LangLines = doc.splitTextToSize(sanitizePdfText(j.idioma), colW[3] - 4);
+    const maxLines = Math.max(c1Lines.length, c2Lines.length, c3Lines.length, c4LangLines.length + 1);
+    const rowH = Math.max(11, maxLines * 3.8 + 4);
+
+    if (y + rowH > 272) {
+      doc.addPage();
+      y = 20;
+      drawTableHeader();
+    }
+
+    if (rowIdx % 2 === 0) {
+      doc.setFillColor(248, 250, 252);
+      doc.rect(marginX, y, contentW, rowH, 'F');
+    }
+    doc.setDrawColor(226, 232, 240);
+    doc.rect(marginX, y, contentW, rowH, 'S');
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(15, 23, 42);
+    doc.text(c1Lines, marginX + 2, y + 4);
+    doc.setTextColor(51, 65, 85);
+    doc.text(c2Lines, marginX + colW[0] + 2, y + 4);
+    doc.text(c3Lines, marginX + colW[0] + colW[1] + 2, y + 4);
+
+    const x4 = marginX + colW[0] + colW[1] + colW[2] + 2;
+    doc.text(c4LangLines, x4, y + 4);
+    if (j.url && j.url.startsWith('http')) {
+      const linkY = y + 4 + c4LangLines.length * 3.8;
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(30, 58, 138);
+      doc.textWithLink(shortLinkLabel(j.url), x4, linkY, { url: j.url });
+    }
+    y += rowH;
   });
 
-  if (result.diamondRadar?.length) {
-    checkPage(16);
-    addParagraph('Outros Periódicos Diamante Relacionados (Radar Extra):', { bold: true, color: [4, 120, 87], after: 1.5 });
-    const radarLines = result.diamondRadar.slice(0, 8).map(
-      e => `${e.compact.titulo} | ISSN: ${e.compact.issn} | Pct: ${e.compact.pct}% | ${e.compact.idioma}`
-    );
-    addBulletList(radarLines, '▪');
-  }
+  y += 8;
 
-  // SEÇÃO 4: Checklist Obrigatório Pré-Submissão
-  addSectionTitle('4', 'Checklist Obrigatório Pré-Submissão');
-  const chkLines = result.stageA.checklist.map((item, i) => {
-    const mark = meta.checklistState?.[`chk_${i}`] ? '[x]' : '[ ]';
-    return `${mark} ${item}`;
-  });
-  addBulletList(chkLines, '');
+  // === BLOCO 3: O QUE ISSO SIGNIFICA NA PRÁTICA (GUIA HUMANIZADO) ===
+  const drawSectionBanner = title => {
+    ensureSpace(16);
+    doc.setFillColor(236, 253, 245);
+    doc.roundedRect(marginX, y, contentW, 8, 1.5, 1.5, 'F');
+    doc.setFillColor(5, 150, 105);
+    doc.rect(marginX, y, 1.4, 8, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(6, 78, 59);
+    doc.text(sanitizePdfText(title), marginX + 4, y + 5.4);
+    y += 11;
+  };
 
-  // SEÇÃO 5: Rodapé de Transparência & Aviso Metodológico
-  addSectionTitle('5', 'Transparência & Aviso Metodológico');
-  addParagraph(
-    'Os indicadores bibliométricos e financeiros exibidos neste parecer (DOAJ, Scopus CiteScore, Web of Science JCR/JCI e Acordos CAPES PADICT) constituem apoio técnico à decisão editorial. Recomenda-se conferir integralmente as diretrizes para autores, políticas de taxa (APC) e cobertura institucional vigente no portal oficial do periódico selecionado antes da submissão definitiva.',
-    { size: 8.4, color: [71, 85, 105], after: 2 }
+  drawSectionBanner('O Que Isso Significa na Pratica (Guia para Sua Submissao)');
+
+  y = drawTextLines('1. Por que indicamos essas revistas para voce', marginX, y, contentW, { bold: true, size: 9.5, color: [15, 23, 42] });
+  y = drawTextLines(
+    'Cruzamos o tema central do seu manuscrito com revistas de qualidade internacional reconhecida (situadas na metade superior de suas areas, com percentil >= 50%) e filtramos alternativas financeiramente viaveis. Priorizamos revistas 100% gratuitas (onde voce nao paga taxa de submissao nem de publicacao) e incluimos revistas de alto impacto elegiveis a isencao via acordos institucionais CAPES PADICT.',
+    marginX, y + 1, contentW, { size: 8.8, lineH: 4.2 }
   );
+  y += 3;
+
+  ensureSpace(24);
+  y = drawTextLines(
+    `2. Como funciona a avaliacao do seu resumo (Nota ${result.stageA.readinessScore}/100)`,
+    marginX, y, contentW, { bold: true, size: 9.5, color: [15, 23, 42] }
+  );
+  y += 1;
+  y = drawTextLines('O que ja esta otimo no seu texto:', marginX, y, contentW, { bold: true, size: 8.7, color: [4, 120, 87] });
+  for (const s of result.stageA.strengths) {
+    y = drawTextLines(`[OK] ${s}`, marginX + 2, y + 0.5, contentW - 4, { size: 8.5, lineH: 4 });
+  }
+  y += 1.5;
+
+  y = drawTextLines('O que ajustar antes de enviar:', marginX, y, contentW, { bold: true, size: 8.7, color: [180, 83, 9] });
+  for (const f of result.stageA.criticalFlaws) {
+    y = drawTextLines(`[!] ${f}`, marginX + 2, y + 0.5, contentW - 4, { size: 8.5, lineH: 4 });
+  }
+  for (const rw of result.stageA.rewriteSuggestions) {
+    y = drawTextLines(`Dica pratica: ${rw}`, marginX + 2, y + 0.5, contentW - 4, { size: 8.5, color: [30, 58, 138], lineH: 4 });
+  }
+  y += 3;
+
+  ensureSpace(32);
+  y = drawTextLines('3. Checklist Pratico Antes de Submeter (Passo a Passo)', marginX, y, contentW, { bold: true, size: 9.5, color: [15, 23, 42] });
+  y += 1.5;
+
+  const practicalSteps = [
+    'Conferir as Instrucoes aos Autores no link da tabela acima (formatacao, estilo de referencias e limite de palavras).',
+    'Garantir que voce e seus coautores tenham cadastro ativo no ORCID e, se usar acordo CAPES PADICT, submeter com e-mail institucional da universidade participante.',
+    'Verificar aderencia aos itens essenciais de relato do seu desenho de estudo (ex.: delineamento experimental, repeticoes e analise estatistica).',
+    'Confirmar aprovacao em comite de etica (CEP/CEUA, se aplicavel) e preparar a declaracao de disponibilidade dos dados (Zenodo, Figshare ou SciELO Data).',
+    'Confirmar na pagina oficial da revista que o ISSN e a politica de isencao de taxas estao vigentes no momento do envio.',
+  ];
+
+  practicalSteps.forEach((step, idx) => {
+    const isDone = Boolean(meta.checklistState?.[`chk_${idx}`]);
+    const lines = doc.splitTextToSize(sanitizePdfText(step), contentW - 8);
+    ensureSpace(lines.length * 4 + 3);
+    doc.setDrawColor(100, 116, 139);
+    doc.rect(marginX + 1, y - 2.8, 3.2, 3.2, 'S');
+    if (isDone) {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(5, 150, 105);
+      doc.text('X', marginX + 1.6, y - 0.3);
+    }
+    y = drawTextLines(step, marginX + 6.5, y, contentW - 7.5, { size: 8.5, lineH: 4 });
+    y += 1;
+  });
+
+  // === RODAPÉ EM TODAS AS PÁGINAS ===
+  const pageCount = doc.internal.getNumberOfPages();
+  for (let p = 1; p <= pageCount; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(226, 232, 240);
+    doc.line(marginX, 282, pageW - marginX, 282);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.6);
+    doc.setTextColor(100, 116, 139);
+    doc.text('RigorAtlas - Apoio editorial ao pesquisador. Confira sempre as diretrizes oficiais antes da submissao.', marginX, 287);
+    doc.text(`Pagina ${p} de ${pageCount}`, pageW - marginX - 18, 287);
+  }
 
   return doc.output('blob');
 }
@@ -262,7 +415,7 @@ export async function handleDownloadAuditPdf(result, meta, btnEl) {
   const origHtml = btnEl?.innerHTML;
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = 'Gerando PDF…';
+    btnEl.textContent = 'Gerando PDF...';
   }
   try {
     const blob = await generateAuditPdfBlob(result, meta);
@@ -291,7 +444,7 @@ export async function handleShareAuditWhatsApp(result, meta, btnEl) {
   const origHtml = btnEl?.innerHTML;
   if (btnEl) {
     btnEl.disabled = true;
-    btnEl.textContent = 'Preparando envio…';
+    btnEl.textContent = 'Preparando envio...';
   }
 
   try {
@@ -312,7 +465,6 @@ export async function handleShareAuditWhatsApp(result, meta, btnEl) {
       '\n📎 _Parecer completo em PDF anexo/baixado._',
     ].filter(Boolean).join('\n');
 
-    // Fluxo Híbrido: Web Share API Level 2 (anexa o PDF diretamente no mobile compatível)
     if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
       await navigator.share({
         files: [pdfFile],
@@ -323,7 +475,6 @@ export async function handleShareAuditWhatsApp(result, meta, btnEl) {
       return;
     }
 
-    // Fallback Desktop: baixa o PDF automaticamente + abre WhatsApp Web com resumo + toast
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

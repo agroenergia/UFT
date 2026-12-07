@@ -1,5 +1,5 @@
 // RigorAtlas — Matchmaking Duplo (Diamante vs CAPES PADICT/Pagos) & Auditoria Pré-Submissão
-import { handleDownloadAuditPdf, handleShareAuditWhatsApp } from './audit-export.js?v=20261207q';
+import { handleDownloadAuditPdf, handleShareAuditWhatsApp } from './audit-export.js?v=20261207r';
 
 const WORKER_URL = 'https://ppg-ia-gateway.mdqmichael.workers.dev/';
 const DATA_URL = './assets/data/revistas.json';
