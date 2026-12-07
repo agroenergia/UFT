@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207c">
 </head>
 <body class="nature-glass-site">
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
@@ -29,18 +29,15 @@
   <div class="header-subnav">
     <nav id="primary-navigation" class="header-term-nav" aria-label="Navegação principal">
       <a href="#inicio" class="on">Início</a>
-      <a href="#revistas">Catálogo de revistas</a>
-      <a href="apresentacao.html" class="nav-live-pill"><span class="live-dot-mini" aria-hidden="true"></span> Apresentação Ao Vivo</a>
+      <a href="#vitrine-diamante">Vitrine (&gt; 50%)</a>
+      <a href="#revistas">Catálogo</a>
       <a href="#comparar">Comparar</a>
-      <a href="#apresentacao">Aprendizado</a>
-      <a href="#sinais-alerta">Sinais de alerta</a>
+      <a href="#faq">Acordos CAPES</a>
       <a href="#sugerir">Contato</a>
       <div class="nav-dropdown" data-nav-dropdown>
-        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-more-menu">Mais recursos <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="nav-more-menu">Mais <span class="nav-caret" aria-hidden="true">▾</span></button>
         <div id="nav-more-menu" class="nav-dropdown-menu" role="menu">
-          <a href="#requisitos-publicacao" role="menuitem">Vídeo: 7 requisitos</a>
-          <a href="checklist.html" role="menuitem">Checklist completo (29 etapas)</a>
-          <a href="#faq" role="menuitem">Acordos CAPES &amp; FAQ</a>
+          <a href="#sinais-alerta" role="menuitem">Sinais de alerta</a>
           <a href="sobre.html" role="menuitem">Sobre e fontes</a>
           <a href="privacidade.html" role="menuitem">Segurança e Direitos</a>
         </div>
@@ -67,41 +64,13 @@
     </div>
     <div class="banner-actions">
       <a class="banner-primary" href="#vitrine-diamante">Ver revistas gratuitas <span aria-hidden="true">↓</span></a>
-      <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Painel BI Ao Vivo</a>
-      <button type="button" id="hero-play-btn" class="banner-secondary">▶ Guia em vídeo</button>
+      <a class="banner-secondary" href="#revistas">Explorar catálogo completo →</a>
     </div>
     <div class="hero-routing" aria-label="Trilhas por objetivo">
-      <span class="routing-label">Seu objetivo:</span>
-      <a href="#vitrine-diamante" class="route-pill" data-route="diamante">Quero publicar sem pagar taxas</a>
-      <a href="#revistas" class="route-pill" data-route="capes">Tenho vínculo IFES (CAPES)</a>
-      <a href="apresentacao.html" class="route-pill">Gestão de PPG / Power BI ↗</a>
+      <span class="routing-label">Atalhos:</span>
+      <a href="#vitrine-diamante" class="route-pill" data-route="diamante">Sem pagar taxas</a>
+      <a href="#revistas" class="route-pill" data-route="capes">Acordos CAPES (IFES)</a>
     </div>
-  </div>
-  <div id="apresentacao" class="banner-video-hero" aria-labelledby="hero-video-title">
-    <div class="hero-video-head">
-      <span class="hero-video-badge">APRENDIZADO · 5 MIN 11 S</span>
-      <h2 id="hero-video-title" class="hero-video-title">Guia prático do RigorAtlas</h2>
-    </div>
-    <figure class="hero-video-figure">
-      <video id="hero-video" controls controlsList="nodownload" disablePictureInPicture preload="metadata" poster="assets/img/video-poster.jpg?v=20261124nat8" playsinline aria-label="Guia em vídeo sobre o funcionamento do portal RigorAtlas">
-        <source src="assets/video/apresentacao-rigoratlas.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="pt-BR" label="Português (Brasil)" src="assets/video/apresentacao-rigoratlas.vtt" default>
-        <p>Seu navegador não suporta reprodução direta de vídeo MP4.</p>
-      </video>
-    </figure>
-    <div class="video-chapter-strip" role="group" aria-label="Capítulos do vídeo">
-      <button type="button" class="video-chapter-btn" data-seek="0">0:00 Visão geral</button>
-      <button type="button" class="video-chapter-btn" data-seek="34">0:34 Pesquisa</button>
-      <button type="button" class="video-chapter-btn" data-seek="84">1:24 Comparar</button>
-      <button type="button" class="video-chapter-btn" data-seek="128">2:08 CAPES</button>
-      <button type="button" class="video-chapter-btn" data-seek="201">3:21 Predatórias</button>
-      <button type="button" class="video-chapter-btn" data-seek="260">4:20 Contato</button>
-    </div>
-  </div>
-  <div class="banner-featured"><div class="featured-heading"><div><span class="eyebrow">DESTAQUES SCOPUS®</span><h2>5 revistas em destaque (&gt; 50%)</h2></div><a href="#revistas">Ver todas →</a></div>
-    <p id="featured-criteria" class="featured-criteria">Seleção por faixas de percentil CiteScore™ acima de 50% (faixa inicial, 75% e 99%).</p>
-    <div id="featured-journals" class="featured-journals" aria-describedby="featured-criteria"><p>Carregando destaques do catálogo…</p></div>
-    <noscript><p>Ative o JavaScript para carregar os destaques e filtros.</p></noscript>
   </div>
 </section>
 <section id="vitrine-diamante" class="bento-showcase site-stage" aria-label="Vitrine de periódicos em destaque">
@@ -119,90 +88,6 @@
   </div>
   <div id="bento-cards-grid" class="bento-cards-grid" aria-live="polite">
     <div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div>
-  </div>
-</section>
-<section id="tech-telemetry" class="tech-telemetry site-stage" aria-label="Painel gráfico e indicadores do catálogo">
-  <div class="telemetry-head">
-    <div>
-      <span class="eyebrow">OBSERVATÓRIO EM TEMPO REAL</span>
-      <h2>Radar Científico OpenAlex, Crossref &amp; CAPES</h2>
-    </div>
-    <div class="telemetry-actions">
-      <a href="apresentacao.html" class="banner-accent-live">📊 Ver gráficos ao vivo ↗</a>
-      <button type="button" class="primary telemetry-chat-btn" data-open-oa-chat>💬 Assistente de artigos</button>
-    </div>
-  </div>
-  <div class="telemetry-grid">
-    <article class="telemetry-card kpi-emerald">
-      <span class="telemetry-label">Base do portal</span>
-      <strong id="telemetry-total">412</strong>
-      <div class="kpi-mini-bar" aria-hidden="true"><span style="width:94%"></span></div>
-      <small>Periódicos científicos auditados</small>
-    </article>
-    <article class="telemetry-card kpi-teal">
-      <span class="telemetry-label">Scopus® &amp; WoS™</span>
-      <strong id="telemetry-scopus-wos">397 Scopus · 357 WoS</strong>
-      <div class="kpi-mini-bar" aria-hidden="true"><span style="width:88%"></span></div>
-      <small>Percentis CiteScore™ e JCR™</small>
-    </article>
-    <article class="telemetry-card kpi-amber">
-      <span class="telemetry-label">Acordos CAPES</span>
-      <strong id="telemetry-capes">270 confirmadas</strong>
-      <div class="kpi-mini-bar" aria-hidden="true"><span style="width:76%"></span></div>
-      <small id="telemetry-quarterly">Auditoria trimestral programada</small>
-    </article>
-    <article class="telemetry-card kpi-emerald">
-      <span class="telemetry-label">APIs Abertas</span>
-      <strong id="telemetry-weekly">Tempo real</strong>
-      <div class="kpi-mini-bar" aria-hidden="true"><span style="width:100%"></span></div>
-      <small>OpenAlex (CC0) · Crossref · DOAJ</small>
-    </article>
-  </div>
-</section>
-<section id="requisitos-publicacao" class="req-checklist-section site-stage" aria-labelledby="req-title">
-  <div class="section-heading req-heading">
-    <div>
-      <span class="eyebrow">CHECKLIST EM VÍDEO · 7 ETAPAS</span>
-      <h2 id="req-title">Seu artigo está pronto para a revista escolhida?</h2>
-    </div>
-    <p class="req-lead">Assista ao resumo de 1 min 39 s e marque os 7 critérios essenciais antes da submissão.</p>
-  </div>
-  <div class="req-layout">
-    <div class="req-video-box">
-      <figure class="req-video-figure">
-        <video id="checklist-video" controls controlsList="nodownload" disablePictureInPicture preload="metadata" poster="assets/img/checklist-video-poster.jpg?v=20261124nat8" playsinline aria-label="Vídeo checklist em sete etapas para confirmar se o artigo pode ser publicado na revista">
-          <source src="assets/video/checklist-requisitos.mp4" type="video/mp4">
-          <track kind="subtitles" srclang="pt-BR" label="Português (Brasil)" src="assets/video/checklist-requisitos.vtt" default>
-          <p>Seu navegador não suporta reprodução de vídeo MP4.</p>
-        </video>
-      </figure>
-      <div class="video-chapter-strip req-chapter-strip" role="group" aria-label="Capítulos do checklist em vídeo">
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="0">Início</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="9.8">1. Escopo</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="21">2. Scopus &amp; WoS</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="33.8">3. CAPES &amp; APC</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="45.5">4. Idioma</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="56.2">5. Prazos</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="66.7">6. Predatórias</button>
-        <button type="button" class="video-chapter-btn" data-seek-target="checklist-video" data-seek="79.7">7. Ética &amp; ORCID</button>
-      </div>
-      <p class="hero-video-foot">Com áudio em português e legendas integradas (CC) para revisão rápida antes da submissão.</p>
-    </div>
-    <div class="req-interactive-panel">
-      <div class="req-score-head">
-        <div>
-          <span id="req-score-text" class="req-score-text" role="status" aria-live="polite">0 de 7 requisitos conferidos (0%)</span>
-          <span id="req-readiness-badge" class="req-status-badge req-pending">Em verificação prévia</span>
-        </div>
-        <button type="button" id="req-checklist-reset" class="text-link">Limpar marcações</button>
-      </div>
-      <div class="req-progress-track" aria-hidden="true"><div id="req-score-fill" class="req-progress-fill" style="width:0%"></div></div>
-      <div id="req-checklist-grid" class="req-checklist-grid"></div>
-      <div class="req-panel-foot">
-        <a href="checklist.html" class="primary">Abrir Checklist completo (29 etapas) ↗</a>
-        <button type="button" class="btn" data-open-oa-chat>Buscar artigos e onde foram publicados 💬</button>
-      </div>
-    </div>
   </div>
 </section>
 <section class="catalog-section site-stage stage-catalog" id="revistas" aria-labelledby="titulo-revistas"><div class="section-heading catalog-heading"><div><span class="eyebrow">Catálogo</span><h2 id="titulo-revistas">Revistas acadêmicas</h2></div><p id="catalog-summary" class="catalog-summary" aria-live="polite">Carregando catálogo…</p></div>
@@ -436,20 +321,18 @@
 </section>
 <nav class="desktop-side-nav" aria-label="Menu lateral rápido para computador e notebook">
   <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
+  <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
-  <a href="apresentacao.html" class="side-nav-live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg><span>Ao Vivo</span></a>
   <a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg><span>Comparar</span></a>
-  <a href="#apresentacao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg><span>Vídeos</span></a>
-  <a href="#sinais-alerta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20L12 3zm0 6v5m0 3h.01"/></svg><span>Alerta</span></a>
+  <a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm1.5-6.2c-.6.6-1 1-1 1.7h-2v-.5c0-1 .5-1.7 1.2-2.3.7-.6 1-.9 1-1.5 0-.8-.7-1.4-1.6-1.4-.9 0-1.6.6-1.7 1.5h-2c.1-1.9 1.6-3.3 3.7-3.3 2 0 3.6 1.3 3.6 3.1 0 1.2-.6 2-1.2 2.7z"/></svg><span>CAPES</span></a>
   <a href="#sugerir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 2l8 6 8-6"/></svg><span>Contato</span></a>
-  <a class="side-nav-whatsapp" href="https://wa.me/5548996390391?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20portal%20RigorAtlas." target="_blank" rel="noopener noreferrer" aria-label="Atendimento via WhatsApp (48) 99639-0391"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.9a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 11.9z"/><path d="M9.4 8.8c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2.6 1 3.2.8 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4s-1.9-.9-2.2-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2z"/></svg><span>WhatsApp</span></a>
 </nav>
 <nav class="mobile-floating-nav" aria-label="Atalhos rápidos para dispositivos móveis">
   <a href="#inicio" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
+  <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
-  <a href="apresentacao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg><span>Ao Vivo</span></a>
-  <a href="#apresentacao"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5v-7z"/></svg><span>Vídeos</span></a>
-  <a class="mobile-nav-whatsapp" href="https://wa.me/5548996390391?text=Ol%C3%A1!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20portal%20RigorAtlas." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (48) 99639-0391"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.9a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 20.5 11.9z"/><path d="M9.4 8.8c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2.6 1 3.2.8 3.8.8.6-.1 1.9-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4s-1.9-.9-2.2-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.6-.9-2.2z"/></svg><span>WhatsApp</span></a>
+  <a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg><span>Comparar</span></a>
+  <a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2z"/></svg><span>CAPES</span></a>
 </nav>
 <aside id="home-shortlist-drawer" class="home-shortlist-drawer" aria-label="Gaveta de curadoria pessoal" aria-hidden="true">
   <div class="shortlist-head">
@@ -465,10 +348,10 @@
     <a href="apresentacao.html" class="banner-accent-live" style="width:100%;justify-content:center;margin-top:8px">Abrir no Painel BI ↗</a>
   </div>
 </aside>
-<script type="module" src="assets/js/app.js?v=20261207b"></script>
-<script type="module" src="assets/js/accessibility.js?v=20261207b"></script>
+<script type="module" src="assets/js/app.js?v=20261207c"></script>
+<script type="module" src="assets/js/accessibility.js?v=20261207c"></script>
 <script type="module" src="assets/js/contact.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/visitor-tracker.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
-<script type="module" src="assets/js/home-growth.js?v=20261207b"></script></body></html>
+<script type="module" src="assets/js/home-growth.js?v=20261207c"></script></body></html>
