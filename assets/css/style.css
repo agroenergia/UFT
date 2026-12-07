@@ -3498,6 +3498,40 @@ body.nature-glass-site { background: var(--bg-canvas); }
   .pre-audit-verdict-actions { width: 100%; flex-direction: row; flex-wrap: wrap; }
 }
 
+/* === Barra de Exportação PDF & WhatsApp Híbrido === */
+.pre-audit-share-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+}
+.pre-audit-share-bar--top {
+  margin-bottom: 14px; padding: 10px 12px; background: #f8fafc;
+  border: 1px solid #cbd5e1; border-radius: 12px;
+}
+.pre-audit-pdf-btn, .pre-audit-wa-btn {
+  display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 9px;
+  padding: 9px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+}
+.pre-audit-pdf-btn svg, .pre-audit-wa-btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.pre-audit-pdf-btn { background: #0f172a; color: #ffffff; }
+.pre-audit-pdf-btn:hover:not(:disabled) { background: #1e293b; transform: translateY(-1px); }
+.pre-audit-wa-btn { background: #25D366; color: #064e3b; }
+.pre-audit-wa-btn:hover:not(:disabled) { background: #1ebe5d; transform: translateY(-1px); }
+.pre-audit-pdf-btn:disabled, .pre-audit-wa-btn:disabled { opacity: 0.65; cursor: wait; transform: none; }
+
+.pre-audit-toast {
+  position: fixed; bottom: 24px; right: 20px; z-index: 9999; max-width: 360px;
+  background: #0f172a; color: #ffffff; padding: 12px 16px; border-radius: 12px;
+  border-left: 4px solid #25D366; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  font-size: 0.83rem; line-height: 1.4; opacity: 0; transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pre-audit-toast.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 720px) {
+  .pre-audit-share-bar--top { flex-direction: column; align-items: stretch; }
+  .pre-audit-pdf-btn, .pre-audit-wa-btn { justify-content: center; width: 100%; }
+  .pre-audit-toast { left: 16px; right: 16px; bottom: 72px; max-width: none; }
+}
+
 @media (max-width: 720px) {
   .pre-audit-controls, .pre-audit-cols { grid-template-columns: 1fr; }
   .pre-audit-summary { flex-direction: column; align-items: flex-start; }

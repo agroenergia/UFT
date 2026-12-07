@@ -1,4 +1,6 @@
 // RigorAtlas — Matchmaking Duplo (Diamante vs CAPES PADICT/Pagos) & Auditoria Pré-Submissão
+import { handleDownloadAuditPdf, handleShareAuditWhatsApp } from './audit-export.js?v=20261207q';
+
 const WORKER_URL = 'https://ppg-ia-gateway.mdqmichael.workers.dev/';
 const DATA_URL = './assets/data/revistas.json';
 const SHORTLIST_KEY = 'rigoratlas_shortlist_v1';
@@ -614,8 +616,24 @@ function renderAuditResult(result) {
   const checkedCount = result.stageA.checklist.filter((_, i) => chkState[`chk_${i}`]).length;
   const chkPct = Math.round((checkedCount / result.stageA.checklist.length) * 100);
 
+function shareActionBarHTML(pos) {
+  return `
+    <div class="pre-audit-share-bar pre-audit-share-bar--${pos}" role="group" aria-label="Exportar e compartilhar parecer">
+      <button type="button" class="pre-audit-pdf-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 7H15zm-3 8.5L8.5 14H11v-3h2v3h2.5L12 17.5z"/></svg>
+        <span>Baixar Parecer Completo (.PDF)</span>
+      </button>
+      <button type="button" class="pre-audit-wa-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.1L2 22l5.05-1.56A9.92 9.92 0 1 0 12.04 2zm5.77 14.07c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.73-.64-3.05-1.32-5.04-4.41-5.19-4.61-.15-.2-1.24-1.65-1.24-3.15s.78-2.23 1.06-2.54c.28-.3.61-.38.81-.38h.59c.19 0 .44-.07.69.53.25.61.87 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.32-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>
+        <span>Enviar Cópia no WhatsApp</span>
+      </button>
+    </div>
+  `;
+}
+
   wrap.hidden = false;
   wrap.innerHTML = `
+    ${shareActionBarHTML('top')}
     ${v ? `
       <section class="pre-audit-verdict-hero" aria-label="Veredito Principal">
         <div class="pre-audit-verdict-head">
@@ -743,7 +761,8 @@ function renderAuditResult(result) {
       </div>
 
       <div class="pre-audit-retention-bar">
-        <button type="button" id="pre-audit-export-md" class="pre-audit-link-btn">⬇ Exportar Parecer + Shortlist (.MD)</button>
+        ${shareActionBarHTML('footer')}
+        <button type="button" id="pre-audit-export-md" class="pre-audit-link-btn">⬇ Exportar (.MD)</button>
         <button type="button" id="pre-audit-compare-go" class="pre-audit-link-btn">⚖ Comparar Revistas Selecionadas</button>
         <button type="button" id="pre-audit-reset-btn" class="pre-audit-link-btn">↻ Testar Novo Resumo</button>
       </div>
@@ -796,6 +815,26 @@ function renderAuditResult(result) {
       const pct = Math.round((done / total) * 100);
       if ($('pre-audit-chk-progress-txt')) $('pre-audit-chk-progress-txt').textContent = `${done}/${total} concluídos (${pct}%)`;
       if ($('pre-audit-chk-fill')) $('pre-audit-chk-fill').style.width = `${pct}%`;
+    });
+  });
+
+  wrap.querySelectorAll('.pre-audit-pdf-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!lastRenderedResult) return;
+      handleDownloadAuditPdf(lastRenderedResult, {
+        ...lastRenderedResult.exportMeta,
+        checklistState: getChecklistState(),
+      }, btn);
+    });
+  });
+
+  wrap.querySelectorAll('.pre-audit-wa-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!lastRenderedResult) return;
+      handleShareAuditWhatsApp(lastRenderedResult, {
+        ...lastRenderedResult.exportMeta,
+        checklistState: getChecklistState(),
+      }, btn);
     });
   });
 
@@ -890,6 +929,11 @@ async function handleAuditSubmit() {
     const result = {
       ...dual,
       stageA,
+      exportMeta: {
+        submittedText: sanitized,
+        designLabel: DESIGN_LABELS[designKey] || designKey,
+        expectationLabel: EXPECTATION_LABELS[expectationKey] || expectationKey,
+      },
       aiUsed: Boolean(aiAnswer.trim().length > 20),
       aiRawProse: aiAnswer.trim().length > 20 ? aiAnswer.trim() : '',
     };
