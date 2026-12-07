@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apresentação Interativa — Agroenergia Digital &amp; Biocombustíveis | RigorAtlas</title>
-<meta name="description" content="Apresentação científica interativa com dados em tempo real das APIs OpenAlex, Crossref e ORCID sobre Agroenergia Digital, Biocombustíveis e Linhas de Pesquisa nos últimos 5 anos.">
+<title>Painel Executivo BI — Gestão de Pós-Graduação &amp; Periódicos | RigorAtlas</title>
+<meta name="description" content="Painel gerencial de Business Intelligence para Programas de Pós-Graduação com dados em tempo real das APIs OpenAlex, Crossref, DOAJ e Acordos CAPES.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
       </button>
       <button type="button" class="pres-rail-btn" data-slide="5">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span>Auditoria &amp; IA</span>
+        <span>DOAJ &amp; Consultor</span>
       </button>
       <a class="pres-rail-btn" href="index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -62,8 +62,8 @@
   <main class="pres-main">
     <header class="pres-topbar">
       <div class="pres-title-block">
-        <h1>Agroenergia Digital — Dados Científicos em Tempo Real</h1>
-        <p id="active-line-subtitle">Panorama Integrado — Bioenergia, Biocombustíveis &amp; Tecnologias Digitais (últimos 5 anos)</p>
+        <h1>Inteligência Acadêmica &amp; Gestão de Pós-Graduação (BI)</h1>
+        <p id="active-line-subtitle">Panorama Nacional Integrado — Indicadores Científicos, CAPES &amp; Acesso Aberto (últimos 5 anos)</p>
       </div>
       <div class="pres-live-bar">
         <span id="live-status-pill" class="pres-live-pill loading" role="status" aria-live="polite">
@@ -201,10 +201,10 @@
         <article class="glass-card">
           <div class="glass-card-head">
             <div>
-              <h2>Linhas de Pesquisa em Agroenergia &amp; Biocombustíveis</h2>
-              <p class="glass-card-sub">Clique em uma linha de pesquisa para filtrar todos os gráficos da apresentação em tempo real.</p>
+              <h2>Grandes Áreas Temáticas — Produção Comparada</h2>
+              <p class="glass-card-sub">Selecione um eixo temático para filtrar todos os gráficos e rankings do painel em tempo real.</p>
             </div>
-            <span class="api-source-tag">3 Eixos Temáticos</span>
+            <span class="api-source-tag">3 Eixos Nacionais</span>
           </div>
           <div id="research-lines-bars" class="line-bars"><p class="glass-card-sub">Carregando comparativo das linhas…</p></div>
         </article>
@@ -364,21 +364,21 @@
       </article>
     </section>
 
-    <!-- SEÇÃO 6: AUDITORIA CIENTÍFICA (DOAJ) & ASSISTENTE EXECUTIVO (WORKERS AI) -->
-    <section id="sec-auditoria-ia" class="pres-section" aria-label="Auditoria científica DOAJ e assistente de IA na borda">
+    <!-- SEÇÃO 6: VERIFICAÇÃO DOAJ & CONSULTOR EXECUTIVO -->
+    <section id="sec-auditoria-ia" class="pres-section" aria-label="Verificação de isenção de taxas e consultor de gestão">
       <div class="pres-two-col">
         <article class="glass-card">
           <div class="glass-card-head">
             <div>
-              <h2>Auditoria Científica — Heurística Diamante vs. DOAJ</h2>
-              <p class="glass-card-sub">Validação cruzada ao vivo na API oficial do DOAJ para detecção de falsos positivos de APC = 0.</p>
+              <h2>Verificação de Isenção de Taxas (DOAJ)</h2>
+              <p class="glass-card-sub">Conferência ao vivo no Directory of Open Access Journals para confirmar periódicos gratuitos aos autores.</p>
             </div>
-            <button type="button" id="btn-run-doaj-audit" class="pres-action-btn">▶ Auditar no DOAJ (Ao Vivo)</button>
+            <button type="button" id="btn-run-doaj-audit" class="pres-action-btn">▶ Verificar no DOAJ</button>
           </div>
           <div id="doaj-audit-summary" class="bi-audit-summary">
             <div id="doaj-donut-wrap" class="doaj-donut-wrap"></div>
             <div id="doaj-metrics-box" class="doaj-metrics-box">
-              <p class="glass-card-sub">Clique em <strong>Auditar no DOAJ (Ao Vivo)</strong> para consultar os ISSNs em tempo real na API do DOAJ.</p>
+              <p class="glass-card-sub">Clique em <strong>Verificar no DOAJ</strong> para validar em tempo real os periódicos gratuitos do catálogo.</p>
             </div>
           </div>
           <div class="pres-table-wrap" style="margin-top:12px">
@@ -387,12 +387,12 @@
                 <tr>
                   <th scope="col">Periódico</th>
                   <th scope="col">ISSN</th>
-                  <th scope="col">Status DOAJ</th>
-                  <th scope="col">Diagnóstico</th>
+                  <th scope="col">Situação no DOAJ</th>
+                  <th scope="col">Enquadramento</th>
                 </tr>
               </thead>
               <tbody id="doaj-audit-body">
-                <tr><td colspan="4">Aguardando execução da auditoria ao vivo…</td></tr>
+                <tr><td colspan="4">Clique em "Verificar no DOAJ" para consultar a base oficial.</td></tr>
               </tbody>
             </table>
           </div>
@@ -401,30 +401,24 @@
         <article class="glass-card">
           <div class="glass-card-head">
             <div>
-              <h2>Assistente Gerencial &amp; Guardrails LGPD (Workers AI)</h2>
-              <p class="glass-card-sub">Conectado ao vivo em <code>ppg-ia-gateway.mdqmichael.workers.dev</code> com RBAC, filtro PII e telemetria.</p>
+              <h2>Consultor de Gestão PPG &amp; Periódicos</h2>
+              <p class="glass-card-sub">Assistente inteligente para apoio a coordenadores, docentes e discentes sobre periódicos e regras CAPES.</p>
             </div>
-            <button type="button" id="btn-run-worker-bench" class="pres-action-btn ghost">🛡 Testar Guardrails</button>
-          </div>
-
-          <div class="worker-telemetry-bar">
-            <span class="tel-pill"><strong>Modelo:</strong> <span id="wk-model">@cf/meta/llama-3.2-3b-instruct</span></span>
-            <span class="tel-pill"><strong>Latência:</strong> <span id="wk-latency">—</span></span>
-            <span class="tel-pill"><strong>RBAC / LGPD:</strong> <span id="wk-status">Ativo</span></span>
+            <span class="api-source-tag">Atendimento Inteligente</span>
           </div>
 
           <div class="worker-chat-controls">
-            <select id="wk-role" class="pres-select" aria-label="Perfil RBAC">
-              <option value="coordenacao">Perfil: Coordenação</option>
-              <option value="docente">Perfil: Docente</option>
-              <option value="discente">Perfil: Discente</option>
+            <select id="wk-role" class="pres-select" aria-label="Perfil de consulta">
+              <option value="coordenacao">Visão: Coordenação de PPG</option>
+              <option value="docente">Visão: Docente / Pesquisador</option>
+              <option value="discente">Visão: Discente</option>
             </select>
-            <input type="text" id="wk-prompt" class="faculty-search" style="flex:1" placeholder="Pergunte sobre indicadores do PPG, CAPES ou periódicos Diamante…" value="Quais periódicos diamante foram verificados no DOAJ para o PPG-Alfa?">
-            <button type="button" id="btn-wk-send" class="pres-action-btn">Enviar</button>
+            <input type="text" id="wk-prompt" class="faculty-search" style="flex:1" placeholder="Faça uma pergunta sobre periódicos sem taxa, acordos CAPES ou indicadores…" value="O que significa acesso aberto diamante e qual o custo para o pesquisador?">
+            <button type="button" id="btn-wk-send" class="pres-action-btn">Consultar</button>
           </div>
 
           <div id="wk-response-box" class="wk-response-box">
-            <p class="glass-card-sub">Selecione o perfil RBAC e clique em <strong>Enviar</strong> para consultar o Assistente na Borda em tempo real, ou clique em <strong>Testar Guardrails</strong> para validar bloqueio de <em>prompt injection</em> e <em>over-refusal</em>.</p>
+            <p class="glass-card-sub">Selecione seu perfil de consulta e clique em <strong>Consultar</strong> para receber orientações gerenciais em tempo real.</p>
           </div>
         </article>
       </div>
