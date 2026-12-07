@@ -3214,3 +3214,127 @@ body.nature-glass-site { background: var(--bg-canvas); }
   .mobile-floating-nav svg { width: 16px !important; height: 16px !important; }
   .floating-compare-bar { bottom: 62px !important; font-size: .8rem !important; padding: 8px 14px !important; }
 }
+
+/* === Módulo Auditoria Pré-Submissão & Matchmaking Diamante === */
+.pre-audit-shell { margin: 14px 0 16px; }
+.pre-audit-details {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #059669;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+.pre-audit-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+.pre-audit-summary::-webkit-details-marker { display: none; }
+.pre-audit-summary-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pre-audit-kicker {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  color: #059669; text-transform: uppercase;
+}
+.pre-audit-summary-text strong { font-size: 0.98rem; color: #0f172a; }
+.pre-audit-summary-text small { font-size: 0.8rem; color: #475569; line-height: 1.35; }
+.pre-audit-chevron {
+  flex: none; font-size: 0.78rem; font-weight: 600; color: #059669;
+  background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 10px; border-radius: 999px;
+}
+.pre-audit-details[open] .pre-audit-chevron { background: #059669; color: #fff; border-color: #059669; }
+.pre-audit-body { padding: 4px 16px 16px; border-top: 1px solid #e2e8f0; }
+.pre-audit-label { display: block; font-size: 0.8rem; font-weight: 600; color: #1e293b; margin: 10px 0 6px; }
+.pre-audit-textarea {
+  width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+  font-size: 0.86rem; line-height: 1.45; color: #0f172a; background: #f8fafc; resize: vertical;
+}
+.pre-audit-textarea:focus { outline: none; border-color: #059669; background: #fff; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14); }
+.pre-audit-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.pre-audit-field label { display: block; font-size: 0.74rem; font-weight: 600; color: #475569; margin-bottom: 4px; }
+.pre-audit-field select {
+  width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px;
+  font-size: 0.83rem; background: #fff; color: #0f172a;
+}
+.pre-audit-action-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.pre-audit-submit-btn {
+  background: #059669; color: #fff; border: 0; border-radius: 9px; padding: 10px 16px;
+  font-size: 0.86rem; font-weight: 600; transition: background 0.15s ease;
+}
+.pre-audit-submit-btn:hover:not(:disabled) { background: #047857; }
+.pre-audit-submit-btn:disabled { opacity: 0.65; cursor: wait; }
+.pre-audit-status { font-size: 0.79rem; color: #475569; }
+.pre-audit-status.error { color: #b91c1c; font-weight: 500; }
+.pre-audit-status.ok { color: #047857; font-weight: 500; }
+
+.pre-audit-results { margin-top: 16px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+.pre-audit-score-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.pre-audit-score-pill {
+  flex: none; width: 66px; height: 66px; border-radius: 14px; display: flex;
+  align-items: baseline; justify-content: center; gap: 1px; padding-top: 16px;
+  font-variant-numeric: tabular-nums; border: 1px solid;
+}
+.pre-audit-score-pill strong { font-size: 1.55rem; line-height: 1; }
+.pre-audit-score-pill span { font-size: 0.74rem; opacity: 0.8; }
+.pre-audit-score-pill.tone-high { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.pre-audit-score-pill.tone-mid { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+.pre-audit-score-pill.tone-low { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.pre-audit-score-row h3 { margin: 0; font-size: 0.98rem; color: #0f172a; font-family: inherit; font-weight: 700; }
+.pre-audit-sub { margin: 2px 0 0; font-size: 0.78rem; color: #64748b; }
+
+.pre-audit-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.pre-audit-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.pre-audit-box.ok { border-left: 3px solid #059669; }
+.pre-audit-box.warn { border-left: 3px solid #d97706; }
+.pre-audit-box.rewrite { border-left: 3px solid #1e3a8a; }
+.pre-audit-box h4, .pre-audit-checklist h4 { margin: 0 0 6px; font-size: 0.82rem; color: #0f172a; font-weight: 700; }
+.pre-audit-box ul { margin: 0; padding-left: 16px; font-size: 0.8rem; color: #334155; }
+.pre-audit-box li { margin-bottom: 4px; }
+.pre-audit-citations { margin: 8px 0 0; font-size: 0.78rem; color: #334155; border-top: 1px dashed #cbd5e1; padding-top: 6px; }
+
+.pre-audit-checklist { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+.pre-audit-checklist ul { list-style: none; margin: 0; padding: 0; }
+.pre-audit-checklist li { font-size: 0.79rem; color: #334155; margin-bottom: 5px; }
+.pre-audit-checklist label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
+
+.pre-audit-recs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.pre-audit-recs-head h3 { margin: 0; font-size: 0.96rem; font-family: inherit; font-weight: 700; color: #0f172a; }
+.pre-audit-recs-head span { font-size: 0.76rem; font-weight: 600; color: #059669; }
+.pre-audit-rec-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.pre-audit-rec-card {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.pre-audit-rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.pre-audit-rank-badge {
+  font-size: 0.72rem; font-weight: 700; color: #1e3a8a; background: #eff6ff;
+  border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px;
+}
+.pre-audit-apc-badge {
+  font-size: 0.72rem; font-weight: 700; color: #059669; background: #ecfdf5;
+  border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 999px;
+}
+.pre-audit-rec-card h4 { margin: 0 0 2px; font-size: 0.95rem; color: #0f172a; font-family: Georgia, serif; }
+.pre-audit-rec-meta { margin: 0 0 8px; font-size: 0.76rem; color: #64748b; }
+.pre-audit-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.pre-audit-metrics span {
+  font-size: 0.72rem; font-weight: 600; color: #334155; background: #f1f5f9;
+  border: 1px solid #e2e8f0; padding: 2px 7px; border-radius: 6px;
+}
+.pre-audit-just { margin: 0 0 10px; font-size: 0.8rem; color: #334155; line-height: 1.42; }
+.pre-audit-rec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pre-audit-link-btn, .pre-audit-catalog-btn, .pre-audit-save-btn {
+  font-size: 0.76rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; text-decoration: none;
+  border: 1px solid #cbd5e1; background: #fff; color: #1e293b;
+}
+.pre-audit-link-btn:hover, .pre-audit-catalog-btn:hover { background: #f1f5f9; }
+.pre-audit-save-btn.saved { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+
+@media (max-width: 720px) {
+  .pre-audit-controls, .pre-audit-cols { grid-template-columns: 1fr; }
+  .pre-audit-summary { flex-direction: column; align-items: flex-start; }
+}

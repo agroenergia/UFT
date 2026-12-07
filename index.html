@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207g">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207h">
 </head>
 <body class="nature-glass-site">
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
@@ -55,6 +55,46 @@
       <button type="button" class="smart-chip" data-smart-query="a1">📊 Estrato A1 / A2</button>
       <button type="button" class="smart-chip" data-smart-query="rapida">⚡ Decisão Rápida</button>
     </div>
+    <section id="auditoria-pre-submissao" class="pre-audit-shell" aria-labelledby="pre-audit-toggle-title">
+      <details id="pre-audit-details" class="pre-audit-details">
+        <summary class="pre-audit-summary">
+          <div class="pre-audit-summary-text">
+            <span class="pre-audit-kicker">IA PRÉ-SUBMISSÃO · SCOPUS / WOS / DOAJ</span>
+            <strong id="pre-audit-toggle-title">Auditoria de Rigor &amp; Matchmaking Diamante</strong>
+            <small>Cole seu resumo ou metodologia para prevenir desk rejection e receber 3 revistas APC Zero (&ge; 50%).</small>
+          </div>
+          <span class="pre-audit-chevron" aria-hidden="true">Abrir auditoria ▾</span>
+        </summary>
+        <div class="pre-audit-body">
+          <label class="pre-audit-label" for="pre-audit-text">Resumo (Abstract), Introdução, Metodologia ou trecho com citações</label>
+          <textarea id="pre-audit-text" class="pre-audit-textarea" rows="4" maxlength="2200" placeholder="Cole aqui o Resumo/Abstract, objetivo, método ou trecho do seu manuscrito (máx. 1.800 caracteres analisados)..."></textarea>
+          <div class="pre-audit-controls">
+            <div class="pre-audit-field">
+              <label for="pre-audit-design">Desenho do Estudo</label>
+              <select id="pre-audit-design">
+                <option value="experimental">Artigo Original (Experimental / Campo)</option>
+                <option value="revisao">Revisão Sistemática / Meta-análise</option>
+                <option value="observacional">Estudo Observacional</option>
+                <option value="relato">Relato de Caso / Experiência</option>
+              </select>
+            </div>
+            <div class="pre-audit-field">
+              <label for="pre-audit-expectation">Expectativa Principal</label>
+              <select id="pre-audit-expectation">
+                <option value="impacto">Maior Impacto (Percentil &ge; 50%)</option>
+                <option value="rapida">Publicação Rápida / Fluxo Contínuo</option>
+                <option value="nacional">Aceita Português / Nacional</option>
+              </select>
+            </div>
+          </div>
+          <div class="pre-audit-action-bar">
+            <button type="button" id="pre-audit-submit" class="pre-audit-submit-btn">Auditar Manuscrito e Recomendar 3 Revistas</button>
+            <span id="pre-audit-status" class="pre-audit-status" role="status" aria-live="polite"></span>
+          </div>
+          <div id="pre-audit-results" class="pre-audit-results" aria-live="polite" hidden></div>
+        </div>
+      </details>
+    </section>
     <div class="banner-actions">
       <a class="banner-primary" href="#vitrine-diamante">Ver revistas gratuitas <span aria-hidden="true">↓</span></a>
       <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Abrir Painel BI ↗</a>
@@ -228,4 +268,5 @@
 <script type="module" src="assets/js/visitor-tracker.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
-<script type="module" src="assets/js/home-growth.js?v=20261207f"></script></body></html>
+<script type="module" src="assets/js/home-growth.js?v=20261207f"></script>
+<script type="module" src="assets/js/pre-submission-audit.js?v=20261207c"></script></body></html>
