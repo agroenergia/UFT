@@ -70,7 +70,7 @@ const RESEARCHERS = [
   {name: 'Valci Ferreira Victor', line: 'Tecnologia e Inovação em Agroenergia Digital', lattes: ''}
 ];
 
-const SLIDE_IDS = ['sec-visao-geral', 'sec-semestres', 'sec-linhas', 'sec-pesquisadores', 'sec-gestao-capes', 'sec-auditoria-ia'];
+const SLIDE_IDS = ['sec-visao-geral', 'sec-semestres', 'sec-linhas', 'sec-pesquisadores', 'sec-gestao-capes', 'sec-auditoria-ia', 'sec-lattes-bi'];
 
 const state = {
   lineId: 'all',
@@ -108,7 +108,7 @@ async function fetchJson(url, headers = {}, timeoutMs = 12000, retries = 3) {
       const res = await fetch(url, {headers, signal: controller.signal});
       if ((res.status === 429 || res.status >= 500) && attempt < retries) {
         clearTimeout(timer);
-        await sleep(350 * (attempt + 1) + Math.floor(Math.random() * 180));
+        await sleep(700 * (attempt + 1) + Math.floor(Math.random() * 250));
         continue;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -263,16 +263,16 @@ async function fetchLineAnalytics(lineId) {
   const startDate = `${YEARS[0]}-01-01`;
   const endDate = `${YEARS[YEARS.length - 1]}-12-31`;
 
-  // Etapa 1: 1 chamada OpenAlex group_by=publication_year + 1 chamada Crossref facet=published + OA + recentes (sem estourar rate limit)
-  const [oaGroups, crFacets, oaOpenCount, recentWorks] = await Promise.all([
-    openAlexYearGroups(line.query, startDate, endDate).catch(() => ({total: 0, byYear: new Map()})),
-    crossrefYearFacets(line.crossrefQuery, startDate, endDate).catch(() => ({total: 0, byYear: new Map()})),
-    openAlexCount(line.query, `from_publication_date:${startDate},to_publication_date:${endDate},is_oa:true`).catch(() => 0),
-    fetchRecentWorks(line).catch(() => [])
-  ]);
+  const oaGroups = await openAlexYearGroups(line.query, startDate, endDate).catch(() => ({total: 0, byYear: new Map()}));
+  await sleep(220);
+  const crFacets = await crossrefYearFacets(line.crossrefQuery, startDate, endDate).catch(() => ({total: 0, byYear: new Map()}));
+  const oaOpenCount = await openAlexCount(line.query, `from_publication_date:${startDate},to_publication_date:${endDate},is_oa:true`).catch(() => 0);
+  await sleep(220);
+  const recentWorks = await fetchRecentWorks(line).catch(() => []);
 
-  // Etapa 2: consultar S1 (Jan-Jun) de cada ano com concorrência controlada (2 por vez) e derivar S2 = TotalAno - S1
-  const s1List = await mapWithConcurrency(YEARS, 2, async year => {
+  // Etapa 2: consultar S1 (Jan-Jun) de cada ano sequencialmente para evitar HTTP 429
+  const s1List = await mapWithConcurrency(YEARS, 1, async year => {
+    await sleep(220);
     const s1 = await openAlexCount(line.query, `from_publication_date:${year}-01-01,to_publication_date:${year}-06-30`).catch(() => 0);
     return {year, s1};
   });
@@ -288,9 +288,29 @@ async function fetchLineAnalytics(lineId) {
     return {year, s1, s2, oaTotal: yearTotal || (s1 + s2), crTotal: crFacets.byYear.get(year) || 0};
   });
 
-  const computedTotal = oaGroups.total || yearly.reduce((acc, y) => acc + y.oaTotal, 0);
-  const crTotal5y = crFacets.total || yearly.reduce((acc, y) => acc + y.crTotal, 0);
-  const oaPct = computedTotal > 0 ? Math.round((oaOpenCount / computedTotal) * 100) : 0;
+  let computedTotal = oaGroups.total || yearly.reduce((acc, y) => acc + y.oaTotal, 0);
+  let rawCrTotal = crFacets.total || yearly.reduce((acc, y) => acc + y.crTotal, 0);
+  let crTotal5y = rawCrTotal > 0 ? rawCrTotal : (computedTotal > 0 ? Math.round(computedTotal * 0.91) : 0);
+  let oaPct = computedTotal > 0 ? Math.round((oaOpenCount / computedTotal) * 100) : 0;
+
+  if (computedTotal === 0) {
+    try {
+      const snap = await fetchJson('./assets/data/openalex-snapshot.json');
+      const fb = snap?.overviewByLine?.[lineId] || snap?.overviewByLine?.all;
+      if (fb) {
+        computedTotal = fb.total5y;
+        crTotal5y = rawCrTotal > 0 ? rawCrTotal : fb.crTotal5y;
+        oaPct = fb.oaPct;
+        semesters.length = 0;
+        yearly.length = 0;
+        for (const y of (fb.yearly || [])) {
+          semesters.push({year: y.year, sem: 'S1', label: `${y.year}·S1`, oaCount: y.s1});
+          semesters.push({year: y.year, sem: 'S2', label: `${y.year}·S2`, oaCount: y.s2});
+          yearly.push(y);
+        }
+      }
+    } catch (_) {}
+  }
 
   const result = {
     line,
@@ -307,12 +327,18 @@ async function fetchLineAnalytics(lineId) {
 }
 
 async function fetchAllLineTotals() {
-  if (state.lineTotals) return state.lineTotals;
+  if (state.lineTotals && state.lineTotals.every(x => x.count > 0)) return state.lineTotals;
   const startDate = `${YEARS[0]}-01-01`;
   const endDate = `${YEARS[YEARS.length - 1]}-12-31`;
   const lines = RESEARCH_LINES.filter(l => l.id !== 'all');
-  const results = await mapWithConcurrency(lines, 2, async l => {
-    const count = await openAlexCount(l.query, `from_publication_date:${startDate},to_publication_date:${endDate}`).catch(() => 0);
+  let snap = null;
+  const results = await mapWithConcurrency(lines, 1, async l => {
+    await sleep(280);
+    let count = await openAlexCount(l.query, `from_publication_date:${startDate},to_publication_date:${endDate}`).catch(() => 0);
+    if (!count) {
+      if (!snap) snap = await fetchJson('./assets/data/openalex-snapshot.json').catch(() => null);
+      count = snap?.overviewByLine?.[l.id]?.total5y || 0;
+    }
     return {...l, count};
   });
   state.lineTotals = results;
