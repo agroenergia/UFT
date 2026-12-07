@@ -31,8 +31,16 @@
         <span>Linhas</span>
       </button>
       <button type="button" class="pres-rail-btn" data-slide="3">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Docentes</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span>Estados &amp; Rankings</span>
+      </button>
+      <button type="button" class="pres-rail-btn" data-slide="4">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M4 15l4-4 4 3 6-7"/><circle cx="18" cy="7" r="2"/></svg>
+        <span>Gestão CAPES</span>
+      </button>
+      <button type="button" class="pres-rail-btn" data-slide="5">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span>Auditoria &amp; IA</span>
       </button>
       <a class="pres-rail-btn" href="index.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
@@ -83,7 +91,7 @@
       </div>
       <div class="pres-slide-pager" aria-label="Navegação por seções">
         <button type="button" id="btn-prev-slide" aria-label="Seção anterior">‹</button>
-        <span id="slide-counter">Seção 1 / 4</span>
+        <span id="slide-counter">Seção 1 / 6</span>
         <button type="button" id="btn-next-slide" aria-label="Próxima seção">›</button>
       </div>
     </section>
@@ -214,25 +222,212 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 4: DIRETÓRIO DE PESQUISADORES (SEM QUANTITATIVOS INDIVIDUAIS) -->
-    <section id="sec-pesquisadores" class="pres-section" aria-label="Diretório de pesquisadores e links oficiais">
-      <article class="glass-card">
+    <!-- SEÇÃO 4: PANORAMA NACIONAL — RANKING POR ESTADOS (UFs) & MAIORES PUBLICADORES (ANÔNIMO) -->
+    <section id="sec-pesquisadores" class="pres-section" aria-label="Panorama nacional por estados e maiores publicadores">
+      <div class="pres-two-col">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Ranking por Estados (UFs) — Produção Temática</h2>
+              <p class="glass-card-sub">Distribuição geográfica agregada e anônima no Brasil (últimos 5 anos), sem exposição nominal de pesquisadores.</p>
+            </div>
+            <span id="bi-states-badge" class="api-source-tag">OpenAlex Brasil (Ao Vivo)</span>
+          </div>
+          <div id="bi-states-chart" class="pres-chart-wrap"><p class="glass-card-sub">Consultando distribuição por UF…</p></div>
+        </article>
+
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Maiores Publicadores &amp; Veículos Científicos</h2>
+              <p class="glass-card-sub">Ranking agregado dos principais periódicos e repositórios que concentram publicações na temática.</p>
+            </div>
+            <span class="api-source-tag">OpenAlex Sources (Ao Vivo)</span>
+          </div>
+          <div id="bi-top-publishers-chart" class="pres-chart-wrap"><p class="glass-card-sub">Consultando maiores publicadores…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: GESTÃO CAPES & BI EXECUTIVO (POWER BI STYLE) -->
+    <section id="sec-gestao-capes" class="pres-section" aria-label="Painel gerencial CAPES e curadoria de periódicos">
+      <div class="pres-kpi-grid pres-kpi-grid-4">
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Periódicos Auditados</span>
+            <span class="kpi-badge">Catálogo PPG</span>
+          </div>
+          <div class="kpi-value-row">
+            <strong id="bi-kpi-total" class="kpi-value">…</strong>
+            <span id="bi-kpi-total-meta" class="kpi-meta">Base consolidada</span>
+          </div>
+        </article>
+
+        <article class="kpi-card teal">
+          <div class="kpi-top">
+            <span class="kpi-label">Acordos CAPES (PADICT)</span>
+            <span class="kpi-badge neutral">Portaria 120/2024</span>
+          </div>
+          <div class="kpi-value-row">
+            <strong id="bi-kpi-capes" class="kpi-value">…</strong>
+            <span id="bi-kpi-capes-meta" class="kpi-meta">Isenção APC Read &amp; Publish</span>
+          </div>
+        </article>
+
+        <article class="kpi-card amber">
+          <div class="kpi-top">
+            <span class="kpi-label">Acesso Aberto Diamante</span>
+            <span class="kpi-badge amber">APC = R$ 0,00</span>
+          </div>
+          <div class="kpi-value-row">
+            <strong id="bi-kpi-diamante" class="kpi-value">…</strong>
+            <span id="bi-kpi-diamante-meta" class="kpi-meta">Sem taxa para autor/leitor</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Estrato Superior (A1 / A2)</span>
+            <span class="kpi-badge">Qualis / JCR</span>
+          </div>
+          <div class="kpi-value-row">
+            <strong id="bi-kpi-estrato" class="kpi-value">…</strong>
+            <span id="bi-kpi-estrato-meta" class="kpi-meta">Percentis ≥ 75% (CiteScore/JIF)</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="pres-two-col" style="margin-top:18px">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Elegibilidade por Editora — Acordos CAPES (PADICT)</h2>
+              <p class="glass-card-sub">Distribuição de periódicos cobertos por contratos Read &amp; Publish vigentes (auditoria trimestral).</p>
+            </div>
+            <span id="bi-capes-date" class="api-source-tag">CAPES Portaria 120/2024</span>
+          </div>
+          <div id="bi-capes-publishers-chart" class="pres-chart-wrap"><p class="glass-card-sub">Carregando matriz CAPES…</p></div>
+        </article>
+
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Matriz Estrato CAPES × Modelo de Custo (APC)</h2>
+              <p class="glass-card-sub">Visão gerencial para priorização de submissões sem custo orçamentário ao PPG.</p>
+            </div>
+            <span class="api-source-tag">Power BI · Gestão PPG</span>
+          </div>
+          <div id="bi-estrato-cost-chart" class="pres-chart-wrap"><p class="glass-card-sub">Calculando distribuição por estrato…</p></div>
+        </article>
+      </div>
+
+      <article class="glass-card" style="margin-top:18px">
         <div class="glass-card-head">
           <div>
-            <h2>Diretório de Pesquisadores — Perfis Públicos</h2>
-            <p class="glass-card-sub">Acesso direto aos currículos e bases públicas oficiais (Google Scholar, Plataforma Lattes e ORCID).</p>
+            <h2>Painel Gerencial de Periódicos — Coordenação &amp; Planejamento</h2>
+            <p class="glass-card-sub">Filtre por editora CAPES, estrato ou isenção de taxa (Diamante) e exporte para Power BI / Excel.</p>
           </div>
-          <span class="api-source-tag">ORCID Public API v3.0</span>
+          <div class="bi-toolbar">
+            <select id="bi-filter-estrato" class="pres-select" aria-label="Filtrar por estrato">
+              <option value="all">Todos os Estratos</option>
+              <option value="A1">Estrato A1</option>
+              <option value="A2">Estrato A2</option>
+              <option value="A3">Estrato A3</option>
+              <option value="A4">Estrato A4</option>
+            </select>
+            <select id="bi-filter-custo" class="pres-select" aria-label="Filtrar por modelo de custo">
+              <option value="all">Todos os Custos</option>
+              <option value="capes">Coberto Acordo CAPES</option>
+              <option value="diamante">Diamante (APC = R$ 0,00)</option>
+            </select>
+            <input type="search" id="bi-filter-search" class="faculty-search" placeholder="Buscar periódico, ISSN ou editora…" aria-label="Buscar periódico, ISSN ou editora">
+            <button type="button" id="bi-export-csv" class="pres-action-btn">⬇ Exportar CSV (Power BI)</button>
+          </div>
         </div>
-        <div class="ethics-notice">
-          <strong>Diretriz Ética de Apresentação:</strong> esta seção disponibiliza exclusivamente links para perfis científicos públicos (<strong>Google Scholar</strong>, <strong>Lattes</strong> e <strong>ORCID</strong>), <strong>sem associar nomes individuais a quantidades de publicações, citações ou rankings pessoais</strong>. Todos os gráficos quantitativos da apresentação refletem exclusivamente o volume agregado das áreas temáticas.
+        <div class="pres-table-wrap">
+          <table class="pres-table">
+            <thead>
+              <tr>
+                <th scope="col">Periódico</th>
+                <th scope="col">ISSN</th>
+                <th scope="col">Editora</th>
+                <th scope="col">Estrato</th>
+                <th scope="col">CiteScore / JIF</th>
+                <th scope="col">Enquadramento Financeiro</th>
+              </tr>
+            </thead>
+            <tbody id="bi-journals-body">
+              <tr><td colspan="6">Carregando painel gerencial…</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="faculty-toolbar">
-          <input type="search" id="faculty-search" class="faculty-search" placeholder="Filtrar pesquisador por nome ou linha temática…" aria-label="Filtrar pesquisador por nome ou linha temática">
-          <span id="faculty-count" class="glass-card-sub"></span>
-        </div>
-        <div id="faculty-grid" class="faculty-grid"></div>
       </article>
+    </section>
+
+    <!-- SEÇÃO 6: AUDITORIA CIENTÍFICA (DOAJ) & ASSISTENTE EXECUTIVO (WORKERS AI) -->
+    <section id="sec-auditoria-ia" class="pres-section" aria-label="Auditoria científica DOAJ e assistente de IA na borda">
+      <div class="pres-two-col">
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Auditoria Científica — Heurística Diamante vs. DOAJ</h2>
+              <p class="glass-card-sub">Validação cruzada ao vivo na API oficial do DOAJ para detecção de falsos positivos de APC = 0.</p>
+            </div>
+            <button type="button" id="btn-run-doaj-audit" class="pres-action-btn">▶ Auditar no DOAJ (Ao Vivo)</button>
+          </div>
+          <div id="doaj-audit-summary" class="bi-audit-summary">
+            <div id="doaj-donut-wrap" class="doaj-donut-wrap"></div>
+            <div id="doaj-metrics-box" class="doaj-metrics-box">
+              <p class="glass-card-sub">Clique em <strong>Auditar no DOAJ (Ao Vivo)</strong> para consultar os ISSNs em tempo real na API do DOAJ.</p>
+            </div>
+          </div>
+          <div class="pres-table-wrap" style="margin-top:12px">
+            <table class="pres-table">
+              <thead>
+                <tr>
+                  <th scope="col">Periódico</th>
+                  <th scope="col">ISSN</th>
+                  <th scope="col">Status DOAJ</th>
+                  <th scope="col">Diagnóstico</th>
+                </tr>
+              </thead>
+              <tbody id="doaj-audit-body">
+                <tr><td colspan="4">Aguardando execução da auditoria ao vivo…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="glass-card-head">
+            <div>
+              <h2>Assistente Gerencial &amp; Guardrails LGPD (Workers AI)</h2>
+              <p class="glass-card-sub">Conectado ao vivo em <code>ppg-ia-gateway.mdqmichael.workers.dev</code> com RBAC, filtro PII e telemetria.</p>
+            </div>
+            <button type="button" id="btn-run-worker-bench" class="pres-action-btn ghost">🛡 Testar Guardrails</button>
+          </div>
+
+          <div class="worker-telemetry-bar">
+            <span class="tel-pill"><strong>Modelo:</strong> <span id="wk-model">@cf/meta/llama-3.2-3b-instruct</span></span>
+            <span class="tel-pill"><strong>Latência:</strong> <span id="wk-latency">—</span></span>
+            <span class="tel-pill"><strong>RBAC / LGPD:</strong> <span id="wk-status">Ativo</span></span>
+          </div>
+
+          <div class="worker-chat-controls">
+            <select id="wk-role" class="pres-select" aria-label="Perfil RBAC">
+              <option value="coordenacao">Perfil: Coordenação</option>
+              <option value="docente">Perfil: Docente</option>
+              <option value="discente">Perfil: Discente</option>
+            </select>
+            <input type="text" id="wk-prompt" class="faculty-search" style="flex:1" placeholder="Pergunte sobre indicadores do PPG, CAPES ou periódicos Diamante…" value="Quais periódicos diamante foram verificados no DOAJ para o PPG-Alfa?">
+            <button type="button" id="btn-wk-send" class="pres-action-btn">Enviar</button>
+          </div>
+
+          <div id="wk-response-box" class="wk-response-box">
+            <p class="glass-card-sub">Selecione o perfil RBAC e clique em <strong>Enviar</strong> para consultar o Assistente na Borda em tempo real, ou clique em <strong>Testar Guardrails</strong> para validar bloqueio de <em>prompt injection</em> e <em>over-refusal</em>.</p>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 </div>
@@ -253,5 +448,6 @@
 
 <div id="chart-tooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
 <script type="module" src="assets/js/apresentacao.js?v=20261124v2"></script>
+<script type="module" src="assets/js/apresentacao-bi.js?v=20261206"></script>
 </body>
 </html>
