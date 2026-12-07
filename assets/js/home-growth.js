@@ -251,7 +251,35 @@ async function initHomeGrowth() {
       e.preventDefault();
       $('ai-question')?.focus();
       $('ai-question')?.select();
+    } else if (e.key === 'Escape') {
+      if (!$('compare-modal')?.hidden) {
+        $('compare-modal').hidden = true;
+        return;
+      }
+      if ($('ai-question')?.value) $('ai-question').value = '';
+      $('limpar')?.click();
     }
+  });
+
+  // Floating Compare Bar & Modal sync with #lista checkboxes
+  const syncCompareBar = () => {
+    const checked = document.querySelectorAll('#lista .cmp input[type="checkbox"]:checked').length;
+    const bar = $('floating-compare-bar');
+    if ($('floating-compare-count')) $('floating-compare-count').textContent = checked;
+    if (bar) bar.hidden = checked === 0;
+  };
+  $('lista')?.addEventListener('change', e => {
+    if (e.target.matches('.cmp input[type="checkbox"]')) setTimeout(syncCompareBar, 40);
+  });
+  $('floating-compare-open')?.addEventListener('click', () => {
+    if ($('compare-modal')) $('compare-modal').hidden = false;
+  });
+  $('compare-modal-close')?.addEventListener('click', () => {
+    if ($('compare-modal')) $('compare-modal').hidden = true;
+  });
+  $('floating-compare-clear')?.addEventListener('click', () => {
+    document.querySelectorAll('#lista .cmp input[type="checkbox"]:checked').forEach(cb => cb.click());
+    setTimeout(syncCompareBar, 40);
   });
 
   // Catalog Quick Pills & Shortlist delegation in #lista
