@@ -147,7 +147,7 @@ test('header displays search hint, clean navigation, removes .a11y-bar, and prov
   const navMatch = indexHtml.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/i);
   assert.ok(navMatch, '#primary-navigation must exist');
   const navBlock = navMatch[0];
-  for (const mainTerm of ['>Matchmaking<', '>Catálogo<', '>Comparar<', 'Painel BI', '>FAQ<', '>Contato<']) {
+  for (const mainTerm of ['>Onde Publicar<', '>Catálogo<', '>Comparar<', 'Painel BI', '>FAQ<', '>Contato<']) {
     assert.ok(navBlock.includes(mainTerm), `primary top-level nav must include ${mainTerm}`);
   }
   assert.match(indexHtml, /<nav class="desktop-side-nav"/i, 'index.html must provide desktop left sidebar navigation');

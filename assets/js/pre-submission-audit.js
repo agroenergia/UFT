@@ -678,7 +678,7 @@ function renderTrackCard(entry, rankLabel) {
 
 function exportMarkdownReport(result) {
   const lines = [
-    '# Parecer Editorial & Matchmaking — RigorAtlas',
+    '# Relatório de Revistas Recomendadas — RigorAtlas',
     '',
     `- **Score de Prontidão:** ${result.stageA.readinessScore}/100`,
     `- **1ª Escolha Ideal:** ${result.topVerdict?.compact.titulo || '—'} (ISSN: ${result.topVerdict?.compact.issn || '—'}) · ${result.topVerdict?.compact.financialBadge || ''}`,
@@ -861,14 +861,14 @@ function shareActionBarHTML(pos) {
     ` : ''}
 
     <details class="pre-audit-disclosure">
-      <summary>+ Auditoria Metodológica (EQUATOR/PRISMA) &amp; Checklist Pré-Envio (${result.stageA.readinessScore}/100)</summary>
-    <section class="pre-audit-diag" aria-label="Auditoria Crítica de Rigor" style="margin-top:12px">
+      <summary>+ Adequação do Artigo (EQUATOR/PRISMA) &amp; Checklist de Submissão (${result.stageA.readinessScore}/100)</summary>
+    <section class="pre-audit-diag" aria-label="Análise do Resumo e Adequação" style="margin-top:12px">
       <div class="pre-audit-score-row">
         <div class="pre-audit-score-pill tone-${scoreTone}">
           <strong>${result.stageA.readinessScore}</strong><span>/100</span>
         </div>
         <div>
-          <h3>Auditoria Crítica de Rigor &amp; Prevenção de Desk Rejection</h3>
+          <h3>Análise do Resumo &amp; Dicas para Evitar Recusa</h3>
           <p class="pre-audit-sub">Critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Análise Editorial' : '· Regras Editoriais'}.</p>
         </div>
       </div>
