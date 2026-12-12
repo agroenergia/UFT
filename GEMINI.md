@@ -17,7 +17,8 @@ O **RigorAtlas** (`https://agroenergia.github.io/UFT/` | repositório `agroenerg
 ## 3. Princípios Invioláveis
 1. **Rigor Epistemológico e Rastreabilidade:**
    - **Nunca** inventar, estimar ou preencher com `0` ou `false` métricas ausentes de periódicos (`CiteScore`, `JIF`, `percentilCiteScore`, `percentilJif`, `percentilH`, `estrato`, `acordoCapes`, `apcBRL`). Campos desconhecidos devem permanecer explicitamente como `null`.
-   - Rota por assinatura **não** é APC Zero; classificação como periódico **Diamante** exige `apcBRL === 0` e `apc_confirmado === true` verificados no DOAJ ou portal oficial.
+   - Rota por assinatura **não** é APC Zero; classificação como periódico **Diamante** exige `apcBRL === 0`, `apc_confirmado === true`, ausência de `quarentenaComercial` (editoras comerciais/híbridas exigem conferência manual) e validação em **4 camadas** (DOAJ triplo + OpenAlex `apc_usd` = 0/`null` + Quarentena Comercial + comprovação de **Percentil ≥ 50% / Q1-Q2** ou impacto OpenAlex `2yr_mean_citedness >= 2.0` / `h_index >= 25`).
+   - **Proibição de Entrada Sem Estrato/Impacto:** periódicos `< 50%` (Q3/Q4) ou sem impacto comprovado (como cadernos/boletins OJS sem indexação ou citação mínima) **não** podem permanecer no recorte Diamante elegível.
    - Todo dado incorporado deve preservar rastreabilidade por origem (planilha/aba/linha, URL oficial, data de consulta e hash SHA-256 quando aplicável em `evidenciasMetricas` / `fontes`).
 2. **Consistência Numérica:**
    - Qualquer número exibido em textos estáticos de HTML, manuais ou relatórios deve corresponder exatamente aos contadores reais computados a partir de `assets/data/revistas.json`.

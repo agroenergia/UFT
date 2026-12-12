@@ -160,6 +160,12 @@ function isDiamante(r) {
   return !r.quarentenaComercial && r.apcBRL === 0 && r.apc_confirmado === true;
 }
 
+function hasDiamanteQuality(r) {
+  if (getPercentil(r) >= 50) return true;
+  const act = r.evidenciasMetricas?.atividade;
+  return Boolean(act && ((Number(act.openAlexMean2yr) || 0) >= 2.0 || (Number(act.openAlexHIndex) || 0) >= 25));
+}
+
 function getPercentil(r) {
   const p = Number(r.maiorPercentil);
   if (Number.isFinite(p) && p > 0) return p;
@@ -387,7 +393,8 @@ export function buildDualTrackCandidates(revistas, manuscriptText, expectation, 
     if (!evalRes.allowed) continue;
 
     if (isDiamante(r)) {
-      const pctBoost = getPercentil(r) >= 50 ? 40 : 0;
+      if (!hasDiamanteQuality(r)) continue;
+      const pctBoost = getPercentil(r) >= 50 ? 40 : 15;
       diamondMatches.push({
         raw: r,
         ...evalRes,

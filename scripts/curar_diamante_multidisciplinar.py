@@ -103,11 +103,10 @@ def validate_impact(cand):
         h_idx = ss.get("h_index")
         works_count = oa.get("works_count")
 
-    # Quality gate: strong open citation signal or established Crossref output
-    if mean2yr is not None:
-        if float(mean2yr) < 0.8 and (h_idx or 0) < 15:
-            return None
-    elif total_dois < 150:
+    # Quality gate: strong open citation signal (>=2.0 2yr or H>=25)
+    if mean2yr is None and h_idx is None:
+        return None
+    if float(mean2yr or 0) < 2.0 and int(h_idx or 0) < 25:
         return None
 
     score = (float(mean2yr or 0) * 30.0) + min(float(h_idx or 0), 60.0) + min(total_dois / 120.0, 25.0)

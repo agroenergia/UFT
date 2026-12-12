@@ -7,12 +7,12 @@ Projeto estático, independente e sem fins lucrativos voltado para pesquisadores
 
 > **Independência institucional:** o RigorAtlas não possui vínculo institucional, representação oficial, patrocínio ou endosso de universidades, programas de pós-graduação, órgãos públicos ou editoras científicas.
 
-## Números Atuais da Base (`assets/data/revistas.json` — 11/12/2026)
-- **557** periódicos científicos catalogados
+## Números Atuais da Base (`assets/data/revistas.json` — 12/12/2026)
+- **483** periódicos científicos catalogados
 - **410** indexados na **Scopus®**
 - **357** indexados na **Web of Science™**
 - **334** com cobertura confirmada em **Acordos CAPES PADICT (Read & Publish)**
-- **133** periódicos **Diamante confirmados (`apcBRL: 0`, `apc_confirmado: true` via DOAJ, fora de quarentena comercial)** + **15** em quarentena comercial
+- **74** periódicos **Diamante auditados (`apcBRL: 0`, `apc_confirmado: true`, fora de quarentena comercial e com ≥ 50% ou alto impacto OpenAlex `2yr >= 2.0 / H >= 25`)**
 - **32** itens no **Checklist de Submissão** (`assets/data/checklist.json`: 29 pré-submissão + 3 pós-envio)
 
 ## Estrutura
