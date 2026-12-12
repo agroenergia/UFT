@@ -7,16 +7,15 @@
 
 ## 1. Métricas Reais Auditadas na Base (`assets/data/`)
 
-### 1.1 `assets/data/revistas.json` (`atualizadoEm: "2026-12-07"`, `schemaVersao: 3`)
+### 1.1 `assets/data/revistas.json` (`atualizadoEm: "2026-12-11"`, `schemaVersao: 3`)
 | Métrica Auditada | Valor Real em Disco | Observação |
 | :--- | :---: | :--- |
-| **Total de periódicos (`revistas[]`)** | **433** | *Divergência:* `atualizacoes-log.json` registra 428 e `capes-relatorio-trimestral.json` (18/11) registra 404. |
-| **Indexados na Scopus (`indexacaoScopus === true`)** | **410** | `atualizacoes-log.json` ainda lista 397. |
-| **Indexados na Web of Science (`indexacaoWos === true`)** | **357** | Consistente com `atualizacoes-log.json`. |
-| **Com Acordo CAPES (`acordoCapes === true`)** | **334** | Consistente com `atualizacoes-log.json`. |
-| **Modelo de custo: `com_apc`** | **368** | — |
-| **Modelo de custo: `a_confirmar`** | **41** | Fora do DOAJ e sem APC explícito. |
-| **Modelo de custo: `diamante`** | **24** | Todos com `apc_confirmado === true` e `apcBRL === 0`. |
+| **Total de periódicos (`revistas[]`)** | **557** | Expansão multidisciplinar auditada em 11/12/2026 (+124 novos registros líquidos sobre a base de 433). |
+| **Indexados na Scopus (`indexacaoScopus === true`)** | **410** | — |
+| **Indexados na Web of Science (`indexacaoWos === true`)** | **357** | — |
+| **Com Acordo CAPES (`acordoCapes === true`)** | **334** | — |
+| **Diamante Confirmados (`!quarentenaComercial && apc_confirmado === true`)** | **133** | Validados pelas 4 camadas (`auditoria-revistas-diamante-capes`). |
+| **Quarentena Comercial (`quarentenaComercial === true`)** | **15** | Editoras comerciais/híbridas ou `OpenAlex apc_usd > 0` aguardando conferência manual. |
 
 ### 1.2 `assets/data/checklist.json` (`version: 1`)
 - **Total de itens em `items[]`:** **32** (distribuídos em 5 grupos: *Escolha da revista*, *Preparação do manuscrito*, *Autoria, ética e documentos*, *Conferência antes do envio*, *Após o envio*). *Nota:* o `README.md` ainda menciona "29 etapas".

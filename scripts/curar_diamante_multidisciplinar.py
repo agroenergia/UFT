@@ -23,13 +23,15 @@ CTX = ssl.create_default_context()
 HEADERS = {"User-Agent": "RigorAtlas-CuratorMulti/1.0 (mailto:mdqmichael@gmail.com)"}
 
 AREA_QUERIES = [
-    ("Computação & IA", 'bibjson.apc.has_apc:false AND ("computer science" OR "artificial intelligence" OR "software engineering" OR "data science")'),
-    ("Engenharias", 'bibjson.apc.has_apc:false AND ("mechanical engineering" OR "electrical engineering" OR "civil engineering" OR "materials science")'),
-    ("Saúde & Medicina", 'bibjson.apc.has_apc:false AND ("public health" OR "medicine" OR "biomedical" OR "nursing" OR "pharmacology")'),
-    ("Química, Física & Matemática", 'bibjson.apc.has_apc:false AND ("chemistry" OR "physics" OR "mathematics" OR "applied mathematics")'),
-    ("Agrárias, Energia & Ambiente", 'bibjson.apc.has_apc:false AND ("renewable energy" OR "environmental science" OR "agriculture" OR "biotechnology")'),
-    ("Sociais Aplicadas & Humanas", 'bibjson.apc.has_apc:false AND ("economics" OR "management" OR "education" OR "law" OR "information science")'),
-    ("Brasil / Ibero-América (Diamante)", 'bibjson.apc.has_apc:false AND bibjson.publisher.country:"BR" AND (ciencia OR engenharia OR saude OR educacao OR tecnologia)'),
+    ("Computação & IA", 'bibjson.apc.has_apc:false AND ("computer science" OR "artificial intelligence" OR "software engineering" OR "data science" OR "cybersecurity")'),
+    ("Engenharias", 'bibjson.apc.has_apc:false AND ("mechanical engineering" OR "electrical engineering" OR "civil engineering" OR "materials science" OR "chemical engineering")'),
+    ("Saúde & Medicina", 'bibjson.apc.has_apc:false AND ("public health" OR "medicine" OR "biomedical" OR "nursing" OR "pharmacology" OR "epidemiology")'),
+    ("Química, Física & Matemática", 'bibjson.apc.has_apc:false AND ("chemistry" OR "physics" OR "mathematics" OR "applied mathematics" OR "statistics")'),
+    ("Agrárias, Energia & Ambiente", 'bibjson.apc.has_apc:false AND ("renewable energy" OR "environmental science" OR "agriculture" OR "biotechnology" OR "ecology")'),
+    ("Sociais Aplicadas & Humanas", 'bibjson.apc.has_apc:false AND ("economics" OR "management" OR "education" OR "law" OR "information science" OR "sociology")'),
+    ("Geociências & Arquitetura", 'bibjson.apc.has_apc:false AND ("geology" OR "geography" OR "earth science" OR "architecture" OR "urban planning")'),
+    ("Brasil / Ibero-América (Diamante)", 'bibjson.apc.has_apc:false AND bibjson.publisher.country:"BR" AND (ciencia OR engenharia OR saude OR educacao OR tecnologia OR direito OR administracao)'),
+    ("Multidisciplinar & Ciência Aberta", 'bibjson.apc.has_apc:false AND ("multidisciplinary" OR "interdisciplinary" OR "open science" OR "innovation")'),
 ]
 
 
@@ -132,7 +134,7 @@ def main():
 
     candidates = {}
     for area_label, q in AREA_QUERIES:
-        url = f"https://doaj.org/api/search/journals/{urllib.parse.quote(q)}?pageSize=45"
+        url = f"https://doaj.org/api/search/journals/{urllib.parse.quote(q)}?pageSize=75"
         res = fetch_json(url)
         if not res:
             continue
@@ -196,18 +198,20 @@ def main():
 
     validated.sort(key=lambda x: x["score"], reverse=True)
     # Balance across macro areas first, then top score up to 50
+    TARGET = int(os.environ.get("RIGORATLAS_DIAMANTE_TARGET", "100"))
     selected = []
     used_issns = set()
     by_area = {}
     for c in validated:
         by_area.setdefault(c["areaMacro"], []).append(c)
+    per_area = max(8, TARGET // max(1, len(AREA_QUERIES)) + 2)
     for area_label, _ in AREA_QUERIES:
-        for c in by_area.get(area_label, [])[:8]:
-            if len(selected) < 50 and c["issn"] not in used_issns:
+        for c in by_area.get(area_label, [])[:per_area]:
+            if len(selected) < TARGET and c["issn"] not in used_issns:
                 selected.append(c)
                 used_issns.add(c["issn"])
     for c in validated:
-        if len(selected) >= 50:
+        if len(selected) >= TARGET:
             break
         if c["issn"] not in used_issns:
             selected.append(c)
