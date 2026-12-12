@@ -1,36 +1,40 @@
 # RigorAtlas — Portal independente de apoio à publicação científica
 
-Projeto estático, independente e sem fins lucrativos voltado para pesquisadores e estudantes consultarem, filtrarem e compararem periódicos científicos em regime **exclusivamente online (downloads desativados)**.
+Projeto estático, independente e sem fins lucrativos voltado para pesquisadores e estudantes consultarem, filtrarem, auditarem manuscritos e compararem periódicos científicos.
 
 **Desenvolvimento e pesquisa:** Michael Oliveira (`mdqmichael@gmail.com`) e Neiber Garcia  
 **Orientação acadêmica:** Prof. Dr. Guilherme Benko Siqueira
 
 > **Independência institucional:** o RigorAtlas não possui vínculo institucional, representação oficial, patrocínio ou endosso de universidades, programas de pós-graduação, órgãos públicos ou editoras científicas.
 
-## Objetivo
-Organizar informações referenciais sobre periódicos científicos (escopo, idioma, custos/APC, Acordos CAPES, indicadores Scopus® e Web of Science™ e sinais antipredatórios), permitindo busca, filtros, comparação lado a lado e checklist interativo online.
+## Números Atuais da Base (`assets/data/revistas.json` — 07/12/2026)
+- **433** periódicos científicos catalogados
+- **410** indexados na **Scopus®**
+- **357** indexados na **Web of Science™**
+- **334** com cobertura confirmada em **Acordos CAPES PADICT (Read & Publish)**
+- **24** periódicos **Diamante (`apcBRL: 0` e `apc_confirmado: true` via DOAJ)**
+- **32** itens no **Checklist de Submissão** (`assets/data/checklist.json`: 29 pré-submissão + 3 pós-envio)
 
 ## Estrutura
-- `index.html` — interface principal com busca, navegação horizontal, catálogo, comparador e documentação jurídica fixa.
+- `index.html` — Matchmaking protagonista (Veredito Principal + Trilha Dupla Diamante/CAPES), catálogo completo, comparador, FAQ e documentação jurídica fixa.
+- `apresentacao.html` — Painel Executivo BI (gestão CAPES PADICT, auditoria DOAJ ao vivo, parser XML Lattes e séries históricas).
 - `privacidade.html` — Política de Segurança, Independência Institucional, Direitos, Regras de Uso, APIs, IA, Scopus®, Web of Science™ e LGPD.
-- `ficha-revista.html` — ficha detalhada individual de cada periódico.
-- `checklist.html` — checklist interativo online de 29 etapas antes da submissão.
-- `sobre.html` — metodologia editorial, fontes de indicadores e governança.
-- `assets/css/style.css` — identidade visual científica limpa, responsividade e modos de acessibilidade.
-- `assets/js/` — busca local, filtros, comparação, acessibilidade e assistente integrado às APIs abertas (Crossref, OpenAlex, ORCID e NCBI PubMed).
-- `assets/data/revistas.json` — catálogo editorial de consulta online.
-- `scripts/` — rotinas automatizadas de ampliação semanal (OpenAlex/DOAJ) e auditoria trimestral de Acordos CAPES.
-- `tests/` — suíte automatizada de testes (`node --test tests/*.test.mjs`) incluindo auditoria de conformidade e independência.
+- `ficha-revista.html` — Ficha detalhada individual de cada periódico.
+- `checklist.html` — Checklist interativo online (32 itens: 29 pré-submissão + 3 pós-envio).
+- `sobre.html` — Metodologia editorial, fontes de indicadores e governança.
+- `assets/css/style.css` & `assets/css/apresentacao.css` — Estética multidisciplinar limpa (fundo branco, tipografia preta de alto contraste).
+- `assets/js/` — Matchmaking (`pre-submission-audit.js`), parecer pontual em PDF (`audit-export.js`), busca/filtros (`app.js`), Painel BI (`apresentacao-bi.js`) e assistente (`openalex-chat.js`).
+- `assets/data/revistas.json` — Catálogo editorial auditado.
+- `scripts/` — Rotinas automatizadas de ampliação semanal (OpenAlex/DOAJ) e auditoria trimestral de Acordos CAPES.
+- `tests/` — Suíte automatizada de testes (`node --test tests/*.test.mjs`).
 
 ## Segurança, APIs e LGPD
-- **Regime somente consulta online:** todas as opções de download e exportação em massa (XLS, CSV, PDF, JSON, TXT e MP4) estão desativadas.
+- **Sem exportação em massa da base:** downloads em massa de planilhas/catálogos (`.xlsx`, `.csv` do catálogo completo) permanecem desativados; apenas a emissão pontual do parecer individual de auditoria pré-submissão em PDF A4 (`audit-export.js`) é executada 100% client-side.
 - **APIs públicas abertas:** Crossref REST API (com `mailto`), OpenAlex (CC0 1.0), DOAJ (CC0 1.0), ORCID Public API (CC0/ToS) e NCBI PubMed E-utilities (`tool=RigorAtlas`).
-- **Sem envio a IA generativa externa:** busca assistida e síntese de voz rodam localmente no navegador.
+- **Resiliência do Gateway IA:** em caso de timeout ou `HTTP 429`, a heurística local assume sem exibir erro ao usuário.
 - Nunca coloque senhas, tokens ou chaves de API diretamente no repositório.
 
 ## GitHub Pages e Testes
-O projeto usa HTML, CSS e JavaScript estáticos compatíveis com GitHub Pages. Para validar todas as regras antes de publicar:
-
 ```bash
 node --test tests/*.test.mjs
 ```

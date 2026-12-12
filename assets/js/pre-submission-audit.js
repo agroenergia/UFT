@@ -157,7 +157,7 @@ export function extractKeywords(text) {
 }
 
 function isDiamante(r) {
-  return r.apcBRL === 0 && r.apc_confirmado === true;
+  return !r.quarentenaComercial && r.apcBRL === 0 && r.apc_confirmado === true;
 }
 
 function getPercentil(r) {
@@ -375,7 +375,7 @@ function buildOtherTenRelated(revistas, domain, keywords, excludeIds) {
   return pool.slice(0, 10);
 }
 
-export function buildDualTrackCandidates(revistas, manuscriptText, expectation) {
+export function buildDualTrackCandidates(revistas, manuscriptText, expectation, financeKey = 'todas_sem_taxa') {
   const keywords = extractKeywords(manuscriptText);
   const domain = detectManuscriptDomain(manuscriptText);
 
@@ -396,6 +396,7 @@ export function buildDualTrackCandidates(revistas, manuscriptText, expectation) 
       });
     } else if (getPercentil(r) >= 50) {
       const routeType = isCapesPadictEligible(r) ? 'capes_padict' : 'paid_apc';
+      if (financeKey === 'capes' && routeType !== 'capes_padict') continue;
       const padictBoost = routeType === 'capes_padict' ? 22 : 0;
       impactMatches.push({
         raw: r,
@@ -414,7 +415,9 @@ export function buildDualTrackCandidates(revistas, manuscriptText, expectation) 
   const impactTop3 = impactMatches.slice(0, 3);
 
   let topVerdict = diamondTop3[0] || impactTop3[0];
-  if (diamondTop3[0] && diamondTop3[0].compact.pctNum < 50 && impactTop3[0] && impactTop3[0].compact.pctNum >= 75) {
+  if (financeKey === 'capes' && impactTop3[0]) {
+    topVerdict = impactTop3[0];
+  } else if (financeKey !== 'diamante' && diamondTop3[0] && diamondTop3[0].compact.pctNum < 50 && impactTop3[0] && impactTop3[0].compact.pctNum >= 75) {
     topVerdict = impactTop3[0];
   }
 
@@ -675,7 +678,7 @@ function renderTrackCard(entry, rankLabel) {
 
 function exportMarkdownReport(result) {
   const lines = [
-    '# Parecer Editorial & Matchmaking — RigorAtlas',
+    '# Relatório de Revistas Recomendadas — RigorAtlas',
     '',
     `- **Score de Prontidão:** ${result.stageA.readinessScore}/100`,
     `- **1ª Escolha Ideal:** ${result.topVerdict?.compact.titulo || '—'} (ISSN: ${result.topVerdict?.compact.issn || '—'}) · ${result.topVerdict?.compact.financialBadge || ''}`,
@@ -772,11 +775,11 @@ function shareActionBarHTML(pos) {
               <span>${esc(v.capes)}</span>
               <span>${esc(v.idioma)}</span>
             </div>
-            <p class="pre-audit-just"><strong>Justificativa Editorial:</strong> Melhor equilíbrio entre aderência temática ao manuscrito, rigor bibliométrico (${esc(v.sjr)}) e viabilidade financeira (${esc(v.financialBadge)}).</p>
+            <p class="pre-audit-just"><strong>Justificativa do Match:</strong> Radicais detectados no texto (<code>${esc((result.keywords || []).slice(0, 6).join(', ') || 'escopo geral')}</code>) alinhados ao domínio <em>${esc(result.domainLabel)}</em>, rigor bibliométrico (${esc(v.sjr)}) e viabilidade financeira (${esc(v.financialBadge)}).</p>
           </div>
           <div class="pre-audit-verdict-actions">
-            <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="pre-audit-submit-btn" style="text-decoration:none;text-align:center">Site Oficial ↗</a>
-            <button type="button" class="pre-audit-catalog-btn" data-find-title="${esc(v.titulo)}">Ver no Catálogo</button>
+            <a href="ficha-revista.html?id=${encodeURIComponent(v.id)}" class="pre-audit-submit-btn" style="text-decoration:none;text-align:center">Ficha Completa ↗</a>
+            <a href="${esc(result.topVerdict?.raw?.urlInstrucoes || v.url)}" target="_blank" rel="noopener noreferrer" class="pre-audit-catalog-btn" style="text-decoration:none;text-align:center">Instruções / Site Oficial ↗</a>
             <button type="button" class="pre-audit-save-btn ${isVerdictSaved ? 'saved' : ''}" data-save-id="${esc(v.id)}">
               ${isVerdictSaved ? '★ Salva na Shortlist' : '☆ Salvar na Shortlist'}
             </button>
@@ -857,13 +860,15 @@ function shareActionBarHTML(pos) {
       </details>
     ` : ''}
 
-    <section class="pre-audit-diag" aria-label="Auditoria Crítica de Rigor">
+    <details class="pre-audit-disclosure">
+      <summary>+ Adequação do Artigo (EQUATOR/PRISMA) &amp; Checklist de Submissão (${result.stageA.readinessScore}/100)</summary>
+    <section class="pre-audit-diag" aria-label="Análise do Resumo e Adequação" style="margin-top:12px">
       <div class="pre-audit-score-row">
         <div class="pre-audit-score-pill tone-${scoreTone}">
           <strong>${result.stageA.readinessScore}</strong><span>/100</span>
         </div>
         <div>
-          <h3>Auditoria Crítica de Rigor &amp; Prevenção de Desk Rejection</h3>
+          <h3>Análise do Resumo &amp; Dicas para Evitar Recusa</h3>
           <p class="pre-audit-sub">Critérios SciELO/CAPES 2025+ e Equator Network ${result.aiUsed ? '· Análise Editorial' : '· Regras Editoriais'}.</p>
         </div>
       </div>
@@ -918,11 +923,12 @@ function shareActionBarHTML(pos) {
 
       <div class="pre-audit-retention-bar">
         ${shareActionBarHTML('footer')}
-        <button type="button" id="pre-audit-export-md" class="pre-audit-link-btn">⬇ Exportar (.MD)</button>
+        <a href="checklist.html" class="pre-audit-link-btn" style="text-decoration:none">Checklist Completo (32 itens) ↗</a>
         <button type="button" id="pre-audit-compare-go" class="pre-audit-link-btn">⚖ Comparar Revistas Selecionadas</button>
         <button type="button" id="pre-audit-reset-btn" class="pre-audit-link-btn">↻ Testar Novo Resumo</button>
       </div>
     </section>
+    </details>
   `;
 
   wrap.querySelectorAll('.pre-audit-save-btn').forEach(btn => {
@@ -1034,6 +1040,7 @@ async function handleAuditSubmit() {
   }
 
   const designKey = designEl?.value || 'experimental';
+  const financeKey = $('pre-audit-finance')?.value || 'todas_sem_taxa';
   const expectationKey = expEl?.value || 'impacto';
 
   btn.disabled = true;
@@ -1045,7 +1052,7 @@ async function handleAuditSubmit() {
 
   try {
     const revistas = await loadCatalog();
-    const dual = buildDualTrackCandidates(revistas, sanitized, expectationKey);
+    const dual = buildDualTrackCandidates(revistas, sanitized, expectationKey, financeKey);
 
     if (dual.impactTop3.length < 3) {
       const existingIssns = new Set([...dual.diamondTop3, ...dual.impactTop3].map(x => x.compact.issn));
@@ -1095,6 +1102,7 @@ async function handleAuditSubmit() {
     };
 
     renderAuditResult(result);
+    $('pre-audit-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     if (statusEl) {
       statusEl.textContent = 'Auditoria concluída: Veredito Principal, Trilha Dupla e Checklist prontos abaixo.';
@@ -1107,7 +1115,7 @@ async function handleAuditSubmit() {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Encontrar Revistas & Auditar Artigo ✦';
+    btn.textContent = 'Encontrar Melhores Revistas';
   }
 }
 
@@ -1137,6 +1145,21 @@ function updateWordMeter() {
   fillEl.style.width = `${pct}%`;
   fillEl.className = `pre-audit-quality-fill state-${cls}`;
   labelEl.textContent = msg;
+
+  const stemsEl = $('pre-audit-stems-meter');
+  if (stemsEl) {
+    const stems = extractKeywords(textEl.value).slice(0, 8);
+    stemsEl.textContent = '';
+    const lead = document.createElement('span');
+    lead.textContent = `${stems.length} ${stems.length === 1 ? 'radical temático detectado' : 'radicais temáticos detectados'}${stems.length ? ':' : ''}`;
+    stemsEl.appendChild(lead);
+    for (const s of stems) {
+      const chip = document.createElement('span');
+      chip.className = 'pre-audit-stem-chip';
+      chip.textContent = s;
+      stemsEl.appendChild(chip);
+    }
+  }
 }
 
 function initSegmentedControls() {
@@ -1157,9 +1180,33 @@ function initPreSubmissionAudit() {
   const btn = $('pre-audit-submit');
   if (!btn) return;
   btn.addEventListener('click', handleAuditSubmit);
-  $('pre-audit-text')?.addEventListener('input', updateWordMeter);
+  const textEl = $('pre-audit-text');
+  textEl?.addEventListener('input', updateWordMeter);
+  textEl?.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      handleAuditSubmit();
+    }
+  });
+  $('pre-audit-example-btn')?.addEventListener('click', () => {
+    if (!textEl) return;
+    textEl.value = 'Avaliação da produção de etanol de segunda geração e biogás a partir da biomassa residual de mandioca e macaúba em biorrefinaria integrada. O delineamento experimental em blocos ao acaso avaliou diferentes concentrações enzimáticas, rendimento fermentativo (p < 0,05) e balanço energético sustentável para agroenergia renovável.';
+    updateWordMeter();
+    handleAuditSubmit();
+  });
   updateWordMeter();
   initSegmentedControls();
+
+  loadCatalog().then(revistas => {
+    const statsEl = $('hero-live-stats');
+    if (!statsEl || !Array.isArray(revistas)) return;
+    const total = revistas.length;
+    const diam = revistas.filter(isDiamante).length;
+    const capes = revistas.filter(r => r.acordoCapes === true).length;
+    const scopus = revistas.filter(r => r.indexacaoScopus === true).length;
+    const wos = revistas.filter(r => r.indexacaoWos === true).length;
+    statsEl.innerHTML = `Base auditada: <strong>${total}</strong> periódicos · <strong>${diam}</strong> Diamante (APC R$ 0) · <strong>${capes}</strong> Acordo CAPES · <strong>${scopus}</strong> Scopus® · <strong>${wos}</strong> Web of Science™`;
+  }).catch(() => {});
 
   document.querySelectorAll('a[href="#auditoria-pre-submissao"]').forEach(link => {
     link.addEventListener('click', () => {

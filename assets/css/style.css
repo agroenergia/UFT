@@ -2767,18 +2767,12 @@ html[data-a11y-contrast="true"] .oa-chat-fab *{color:#ffff00!important}
    Unificado visualmente com apresentacao.html
    ========================================================================== */
 body.nature-glass-site{
-  background:#193e2c url("../img/bg-bioenergia-campo.jpg") center top / cover fixed no-repeat!important;
+  background:#ffffff!important;
+  color:#0a0a0a;
   position:relative;
 }
 body.nature-glass-site::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background:linear-gradient(180deg,rgba(244,249,245,.52) 0%,rgba(232,243,235,.40) 48%,rgba(16,44,31,.42) 100%);
-  backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(2px);
-  pointer-events:none;
-  z-index:0;
+  display:none!important;
 }
 body.nature-glass-site>.site-header,
 body.nature-glass-site>.ai-response-wrap,
@@ -3553,4 +3547,263 @@ body.nature-glass-site { background: var(--bg-canvas); }
 @media (max-width: 720px) {
   .pre-audit-controls, .pre-audit-cols { grid-template-columns: 1fr; }
   .pre-audit-summary { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   RigorAtlas — Estética Multidisciplinar Web of Science / Clarivate
+   Fundo branco puro, tipografia preta nítida, bordas estruturais 1px, acento índigo
+   ========================================================================== */
+:root {
+  --wos-bg: #ffffff;
+  --wos-surface: #ffffff;
+  --wos-subtle: #f8f9fa;
+  --wos-ink: #0a0a0a;
+  --wos-body: #1f2937;
+  --wos-muted: #4b5563;
+  --wos-border: #d1d5db;
+  --wos-accent: #5e33bf;
+  --wos-accent-hover: #4c1d95;
+}
+
+body, body.nature-glass-site {
+  background: var(--wos-bg) !important;
+  color: var(--wos-ink) !important;
+}
+
+body.nature-glass-site .site-header {
+  background: #ffffff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 3px solid var(--wos-accent) !important;
+  border-bottom: 1px solid var(--wos-border) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.nature-glass-site .header-subnav {
+  background: var(--wos-subtle) !important;
+  border-top: 1px solid #e5e7eb !important;
+}
+
+body.nature-glass-site .brand-text strong,
+body.nature-glass-site .brand-text small,
+body.nature-glass-site h1,
+body.nature-glass-site h2,
+body.nature-glass-site h3,
+body.nature-glass-site h4 {
+  color: var(--wos-ink) !important;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+body.nature-glass-site .brand-text strong span {
+  color: var(--wos-accent) !important;
+}
+
+body.nature-glass-site p,
+body.nature-glass-site li,
+body.nature-glass-site label,
+body.nature-glass-site .banner-lead {
+  color: var(--wos-body) !important;
+}
+
+body.nature-glass-site .site-header nav.header-term-nav > a {
+  color: var(--wos-ink) !important;
+  border-radius: 4px !important;
+}
+
+body.nature-glass-site .site-header nav.header-term-nav > a:hover {
+  background: #f3f4f6 !important;
+  border-color: var(--wos-border) !important;
+  color: var(--wos-accent) !important;
+}
+
+body.nature-glass-site .site-header nav.header-term-nav > a.on {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #111827 !important;
+}
+
+body.nature-glass-site .site-header nav.header-term-nav > a.nav-live-pill {
+  background: #f5f3ff !important;
+  border: 1px solid #c4b5fd !important;
+  color: var(--wos-accent-hover) !important;
+}
+
+body.nature-glass-site .site-header nav.header-term-nav > a.nav-live-pill:hover {
+  background: var(--wos-accent) !important;
+  border-color: var(--wos-accent) !important;
+  color: #ffffff !important;
+}
+
+body.nature-glass-site .discovery-banner {
+  grid-template-columns: 1fr !important;
+  background: #ffffff !important;
+  border: 1px solid var(--wos-border) !important;
+  border-left: 4px solid var(--wos-accent) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  backdrop-filter: none !important;
+}
+
+body.nature-glass-site main > section.site-stage,
+body.nature-glass-site main > section.compare-section,
+body.nature-glass-site main > section.faq-section,
+body.nature-glass-site main > section.suggest-section,
+body.nature-glass-site .pre-audit-spotlight .pre-audit-details {
+  background: #ffffff !important;
+  border: 1px solid var(--wos-border) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  backdrop-filter: none !important;
+}
+
+body.nature-glass-site .pre-audit-spotlight .pre-audit-details {
+  border-top: 3px solid var(--wos-accent) !important;
+}
+
+body.nature-glass-site .banner-primary,
+body.nature-glass-site .primary,
+body.nature-glass-site .suggest-submit,
+body.nature-glass-site .pre-audit-submit-btn,
+body.nature-glass-site #ai-search-button {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #111827 !important;
+  border-radius: 4px !important;
+}
+
+body.nature-glass-site .banner-primary:hover,
+body.nature-glass-site .primary:hover,
+body.nature-glass-site .suggest-submit:hover,
+body.nature-glass-site .pre-audit-submit-btn:hover,
+body.nature-glass-site #ai-search-button:hover {
+  background: var(--wos-accent) !important;
+  border-color: var(--wos-accent) !important;
+}
+
+body.nature-glass-site .eyebrow,
+body.nature-glass-site .banner-kicker {
+  color: var(--wos-accent) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+}
+
+body.nature-glass-site .apc-zero-highlight {
+  color: var(--wos-accent) !important;
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+body.nature-glass-site .site-footer,
+body.nature-glass-site .legal-compliance-footer {
+  background: var(--wos-subtle) !important;
+  border-top: 1px solid var(--wos-border) !important;
+  color: var(--wos-ink) !important;
+}
+
+body.nature-glass-site .desktop-side-nav {
+  background: #ffffff !important;
+  border: 1px solid var(--wos-border) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.nature-glass-site .desktop-side-nav a {
+  color: var(--wos-ink) !important;
+}
+
+body.nature-glass-site .desktop-side-nav a.on {
+  background: #111827 !important;
+  color: #ffffff !important;
+}
+
+/* === Hero Protagonista 1-Linha & Pílulas de 1 Toque === */
+.hero-headline-strip {
+  margin: 18px 0 12px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-left: 4px solid #5e33bf;
+  border-radius: 6px;
+}
+.hero-one-liner {
+  margin: 0 0 6px;
+  font-family: "Inter", system-ui, sans-serif !important;
+  font-size: clamp(1.18rem, 2.2vw, 1.56rem);
+  line-height: 1.28;
+  font-weight: 700 !important;
+  color: #0a0a0a !important;
+}
+.hero-live-stats {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #374151 !important;
+}
+.hero-live-stats strong {
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.pre-audit-stems-meter {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #4b5563;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.pre-audit-stem-chip {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+.pre-audit-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+.pre-audit-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.pre-audit-example-btn {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pre-audit-example-btn:hover {
+  background: #f3f4f6;
+  border-color: #5e33bf;
+  color: #5e33bf;
+}
+.pre-audit-disclosure {
+  margin-top: 14px;
+  background: #f8f9fa;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+.pre-audit-disclosure > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #0a0a0a;
+}
+@media (max-width: 768px) {
+  body.nature-glass-site { padding-bottom: 84px; }
+  .oa-chat-fab { bottom: 68px !important; right: 14px !important; }
+  .pre-audit-cta-row { flex-direction: column; align-items: stretch; }
 }

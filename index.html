@@ -2,18 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RigorAtlas | Escolha sua revista com rigor científico</title>
-<meta name="description" content="Descubra periódicos científicos gratuitos (Acesso Aberto Diamante / APC Zero) e elegíveis aos Acordos CAPES PADICT. Compare indicadores Scopus®, Web of Science™ e DOAJ no RigorAtlas.">
+<title>RigorAtlas | Descubra onde publicar sem pagar APC</title>
+<meta name="description" content="Descubra em segundos onde publicar sem pagar APC — com percentil Scopus®, Web of Science™ e Acordo CAPES PADICT auditados no RigorAtlas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261207s">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211wos3">
 </head>
 <body class="nature-glass-site">
 <a class="skip-link" href="#inicio">Ir para o conteúdo principal</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand-lockup" href="#inicio" aria-label="RigorAtlas — início"><img class="brand-logo" src="assets/img/logo-rigoratlas.svg?v=20261124" alt="Símbolo do RigorAtlas: lupa, globo e folhas verdes"><span class="brand-text"><strong>Rigor<span>Atlas</span></strong><small>Acesso Aberto Diamante &amp; BI</small></span></a>
+    <a class="brand-lockup" href="#inicio" aria-label="RigorAtlas — início"><img class="brand-logo" src="assets/img/logo-rigoratlas.svg?v=20261124" alt="Símbolo do RigorAtlas"><span class="brand-text"><strong>Rigor<span>Atlas</span></strong><small>Recomendador de Periódicos &amp; BI</small></span></a>
     <form id="ai-search-form" class="header-search" role="search">
       <label class="sr-only" for="ai-question">Pesquise por tema do artigo, nome da revista, ISSN, editora ou área científica</label>
       <div class="search-field-group">
@@ -28,11 +28,11 @@
   </div>
   <div class="header-subnav">
     <nav id="primary-navigation" class="header-term-nav" aria-label="Navegação principal">
-      <a href="#inicio" class="on">Início</a>
-      <a href="#vitrine-diamante">Vitrine (&gt; 50%)</a>
+      <a href="#inicio" class="on">Onde Publicar</a>
       <a href="#revistas">Catálogo</a>
       <a href="#comparar">Comparar</a>
       <a href="apresentacao.html" class="nav-live-pill"><span class="live-dot-mini" aria-hidden="true"></span> Painel BI</a>
+      <a href="checklist.html">Checklist (32)</a>
       <a href="#faq">FAQ</a>
       <a href="#sugerir">Contato</a>
     </nav>
@@ -44,12 +44,17 @@
   <div id="ai-answer" class="ai-answer" aria-live="polite"></div>
 </div>
 <main id="inicio">
+<section class="hero-headline-strip" aria-labelledby="banner-title">
+  <h1 id="banner-title" class="hero-one-liner">Descubra em segundos onde publicar sem pagar APC — com percentil Scopus/WoS e Acordo CAPES auditados</h1>
+  <p id="hero-live-stats" class="hero-live-stats" aria-live="polite">Base auditada: <strong>433</strong> periódicos · <strong>24</strong> Diamante (APC R$ 0) · <strong>334</strong> Acordo CAPES · <strong>410</strong> Scopus® · <strong>357</strong> Web of Science™</p>
+</section>
+
 <section id="auditoria-pre-submissao" class="pre-audit-shell pre-audit-spotlight" aria-labelledby="pre-audit-toggle-title">
   <details id="pre-audit-details" class="pre-audit-details" open>
     <summary class="pre-audit-summary">
       <div class="pre-audit-summary-text">
-        <strong id="pre-audit-toggle-title">Encontre a revista ideal e audite seu artigo</strong>
-        <small>Obtenha indicação precisa das melhores revistas gratuitas (APC Zero), rotas CAPES PADICT e prevenção contra desk rejection.</small>
+        <strong id="pre-audit-toggle-title">Onde Publicar Seu Artigo</strong>
+        <small>Cole seu título, resumo ou palavras-chave (ou pressione <strong>Ctrl+Enter</strong>) para ver a Melhor Escolha e comparar rotas gratuitas.</small>
       </div>
       <span class="pre-audit-chevron" aria-hidden="true"></span>
     </summary>
@@ -58,109 +63,76 @@
         <strong>Ferramenta experimental de apoio editorial:</strong> as recomendações, estimativas de aderência e alertas de risco servem como orientação inicial e devem ser confirmados nas diretrizes oficiais da revista antes da submissão.
       </p>
       <div class="pre-audit-textarea-wrap">
-        <label class="pre-audit-label sr-only" for="pre-audit-text">Título, resumo ou metodologia do projeto</label>
-        <textarea id="pre-audit-text" class="pre-audit-textarea" rows="4" maxlength="2200" placeholder="Cole aqui o título, resumo ou metodologia do seu projeto para descobrir revistas compatíveis (≥ 50%) e receber auditoria editorial..."></textarea>
+        <label class="pre-audit-label sr-only" for="pre-audit-text">Cole o título, resumo ou palavras-chave do seu artigo</label>
+        <textarea id="pre-audit-text" class="pre-audit-textarea" rows="5" maxlength="2200" placeholder="Cole o título, resumo ou palavras-chave do seu artigo..."></textarea>
         <div class="pre-audit-meter-row" aria-live="polite">
           <span id="pre-audit-word-count" class="pre-audit-word-count">0 palavras</span>
           <div class="pre-audit-quality-track" aria-hidden="true"><div id="pre-audit-quality-fill" class="pre-audit-quality-fill"></div></div>
-          <span id="pre-audit-quality-label" class="pre-audit-quality-label">Cole seu resumo para iniciar</span>
+          <span id="pre-audit-quality-label" class="pre-audit-quality-label">Cole seu texto para iniciar</span>
         </div>
+        <div id="pre-audit-stems-meter" class="pre-audit-stems-meter" aria-live="polite">0 radicais temáticos detectados</div>
       </div>
-      <div class="pre-audit-toolbar">
-        <div class="pre-audit-controls">
-          <div class="pre-audit-field">
-            <label for="pre-audit-design">Desenho do Estudo</label>
-            <select id="pre-audit-design" class="sr-only" aria-hidden="true" tabindex="-1">
-              <option value="experimental">Artigo Original (Experimental / Campo)</option>
-              <option value="revisao">Revisão Sistemática / Meta-análise</option>
-              <option value="observacional">Estudo Observacional</option>
-              <option value="relato">Relato de Caso / Experiência</option>
-            </select>
-            <div class="pre-audit-seg-group" role="group" aria-label="Desenho do Estudo" data-target-select="pre-audit-design">
-              <button type="button" class="pre-audit-seg-btn active" data-value="experimental">Experimental / Campo</button>
-              <button type="button" class="pre-audit-seg-btn" data-value="revisao">Revisão Sistemática</button>
-              <button type="button" class="pre-audit-seg-btn" data-value="observacional">Observacional</button>
-              <button type="button" class="pre-audit-seg-btn" data-value="relato">Relato de Caso</button>
-            </div>
-          </div>
-          <div class="pre-audit-field">
-            <label for="pre-audit-expectation">Expectativa Principal</label>
-            <select id="pre-audit-expectation" class="sr-only" aria-hidden="true" tabindex="-1">
-              <option value="impacto">Maior Impacto (Percentil &ge; 50%)</option>
-              <option value="rapida">Publicação Rápida / Fluxo Contínuo</option>
-              <option value="nacional">Aceita Português / Nacional</option>
-            </select>
-            <div class="pre-audit-seg-group" role="group" aria-label="Expectativa Principal" data-target-select="pre-audit-expectation">
-              <button type="button" class="pre-audit-seg-btn active" data-value="impacto">Maior Impacto (&ge; 50%)</button>
-              <button type="button" class="pre-audit-seg-btn" data-value="rapida">Publicação Rápida</button>
-              <button type="button" class="pre-audit-seg-btn" data-value="nacional">Português / Nacional</button>
-            </div>
+
+      <div class="pre-audit-pills-grid">
+        <div class="pre-audit-field">
+          <label for="pre-audit-design">Tipo de estudo</label>
+          <select id="pre-audit-design" class="sr-only" aria-hidden="true" tabindex="-1">
+            <option value="experimental">Artigo Original</option>
+            <option value="revisao">Revisão Sistemática</option>
+            <option value="observacional">Observacional</option>
+            <option value="relato">Relato</option>
+          </select>
+          <div class="pre-audit-seg-group" role="group" aria-label="Tipo de estudo" data-target-select="pre-audit-design">
+            <button type="button" class="pre-audit-seg-btn active" data-value="experimental">Artigo Original</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="revisao">Revisão Sistemática</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="observacional">Observacional</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="relato">Relato</button>
           </div>
         </div>
-        <button type="button" id="pre-audit-submit" class="pre-audit-submit-btn">Encontrar Revistas &amp; Auditar Artigo ✦</button>
+
+        <div class="pre-audit-field">
+          <label for="pre-audit-finance">Rota financeira</label>
+          <select id="pre-audit-finance" class="sr-only" aria-hidden="true" tabindex="-1">
+            <option value="todas_sem_taxa">Todas sem taxa</option>
+            <option value="diamante">Só Diamante (APC R$ 0)</option>
+            <option value="capes">Isento Acordo CAPES</option>
+          </select>
+          <div class="pre-audit-seg-group" role="group" aria-label="Rota financeira" data-target-select="pre-audit-finance">
+            <button type="button" class="pre-audit-seg-btn active" data-value="todas_sem_taxa">Todas sem taxa</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="diamante">Só Diamante (APC R$ 0)</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="capes">Isento Acordo CAPES</button>
+          </div>
+        </div>
+
+        <div class="pre-audit-field">
+          <label for="pre-audit-expectation">Prioridade</label>
+          <select id="pre-audit-expectation" class="sr-only" aria-hidden="true" tabindex="-1">
+            <option value="impacto">Percentil &ge; 50%</option>
+            <option value="rapida">Decisão Rápida</option>
+            <option value="nacional">Aceita Português</option>
+          </select>
+          <div class="pre-audit-seg-group" role="group" aria-label="Prioridade" data-target-select="pre-audit-expectation">
+            <button type="button" class="pre-audit-seg-btn active" data-value="impacto">Percentil &ge; 50%</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="rapida">Decisão Rápida</button>
+            <button type="button" class="pre-audit-seg-btn" data-value="nacional">Aceita Português</button>
+          </div>
+        </div>
       </div>
-      <span id="pre-audit-status" class="pre-audit-status" role="status" aria-live="polite"></span>
+
+      <div class="pre-audit-cta-row">
+        <button type="button" id="pre-audit-submit" class="pre-audit-submit-btn">Encontrar Melhores Revistas</button>
+        <button type="button" id="pre-audit-example-btn" class="pre-audit-example-btn">Testar com exemplo real</button>
+        <span id="pre-audit-status" class="pre-audit-status" role="status" aria-live="polite"></span>
+      </div>
+
       <div id="pre-audit-results" class="pre-audit-results" aria-live="polite" hidden></div>
     </div>
   </details>
 </section>
-<section class="intro discovery-banner" aria-labelledby="banner-title">
-  <div class="banner-copy">
-    <p class="banner-kicker"><span aria-hidden="true"></span> ACESSO ABERTO DIAMANTE · APC ZERO &amp; RIGOR EDITORIAL</p>
-    <h1 id="banner-title">Publique em Periódicos Qualificados com <em class="apc-zero-highlight">APC Zero</em>.</h1>
-    <p class="banner-lead">Descubra revistas científicas 100% gratuitas (Acesso Aberto Diamante) e elegíveis aos Acordos CAPES PADICT, com métricas Scopus®, Web of Science™ e verificação no DOAJ.</p>
-    <div class="hero-smart-chips" role="group" aria-label="Filtros rápidos de busca">
-      <button type="button" class="smart-chip featured-chip" data-smart-query="diamante">💎 100% Gratuito / Diamante</button>
-      <button type="button" class="smart-chip" data-smart-query="capes">🏛️ Isento via CAPES PADICT</button>
-      <button type="button" class="smart-chip" data-smart-query="a1">📊 Estrato A1 / A2</button>
-      <button type="button" class="smart-chip" data-smart-query="rapida">⚡ Decisão Rápida</button>
-    </div>
-    <div class="banner-actions banner-actions--secondary">
-      <a class="banner-primary" href="#vitrine-diamante">Ver revistas gratuitas <span aria-hidden="true">↓</span></a>
-      <a class="banner-accent-live" href="apresentacao.html"><span class="live-dot-mini" aria-hidden="true"></span> Abrir Painel BI ↗</a>
-    </div>
-  </div>
-  <div id="apresentacao" class="banner-video-hero" aria-labelledby="hero-video-title">
-    <div class="hero-video-head">
-      <span class="hero-video-badge">GUIA RÁPIDO · 5 MIN 11 S</span>
-      <h2 id="hero-video-title" class="hero-video-title">Como usar o RigorAtlas</h2>
-    </div>
-    <figure class="hero-video-figure">
-      <video id="hero-video" controls controlsList="nodownload" disablePictureInPicture preload="metadata" poster="assets/img/video-poster.jpg?v=20261124nat8" playsinline aria-label="Guia em vídeo sobre o funcionamento do portal RigorAtlas">
-        <source src="assets/video/apresentacao-rigoratlas.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="pt-BR" label="Português (Brasil)" src="assets/video/apresentacao-rigoratlas.vtt" default>
-        <p>Seu navegador não suporta reprodução direta de vídeo MP4.</p>
-      </video>
-    </figure>
-    <div class="video-chapter-strip" role="group" aria-label="Capítulos do vídeo">
-      <button type="button" class="video-chapter-btn" data-seek="0">0:00 Visão geral</button>
-      <button type="button" class="video-chapter-btn" data-seek="34">0:34 Pesquisa</button>
-      <button type="button" class="video-chapter-btn" data-seek="84">1:24 Comparar</button>
-      <button type="button" class="video-chapter-btn" data-seek="128">2:08 CAPES</button>
-      <button type="button" class="video-chapter-btn" data-seek="201">3:21 Predatórias</button>
-      <button type="button" class="video-chapter-btn" data-seek="260">4:20 Contato</button>
-    </div>
-  </div>
-</section>
-<section id="vitrine-diamante" class="bento-showcase site-stage" aria-label="Vitrine de periódicos em destaque">
-  <div class="bento-head">
-    <div>
-      <span class="eyebrow">VITRINE DE RIGOR · ESCORE &gt; 50% &amp; ACESSO ABERTO</span>
-      <h2>Periódicos em Destaque — Qualidade &amp; Custo Transparente</h2>
-      <p class="bento-sub">Seleção curada com percentil superior a 50% na Scopus/WoS, priorizando rotas gratuitas (Diamante), periódicos nacionais e acordos CAPES.</p>
-    </div>
-    <div class="bento-tabs" role="tablist" aria-label="Recortes da vitrine">
-      <button type="button" class="bento-tab active" data-bento-tab="diamante">💎 Diamante (&gt; 50%)</button>
-      <button type="button" class="bento-tab" data-bento-tab="nacionais">🇧🇷 Nacionais &amp; APC (R$)</button>
-      <button type="button" class="bento-tab" data-bento-tab="impacto">🏛️ Top CAPES (&gt; 50%)</button>
-    </div>
-  </div>
-  <div id="bento-cards-grid" class="bento-cards-grid" aria-live="polite">
-    <div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div><div class="bento-skeleton"></div>
-  </div>
-</section>
-<section class="catalog-section site-stage stage-catalog" id="revistas" aria-labelledby="titulo-revistas"><div class="section-heading catalog-heading"><div><span class="eyebrow">Catálogo</span><h2 id="titulo-revistas">Revistas acadêmicas</h2></div><p id="catalog-summary" class="catalog-summary" aria-live="polite">Carregando catálogo…</p></div>
-<div class="catalog-filter-panel" aria-labelledby="catalog-filter-title"><div class="catalog-filter-heading"><div><h3 id="catalog-filter-title">Encontre revistas para o seu artigo</h3><p>Busque por tema, título ou ISSN, ou ative um filtro rápido abaixo. Todos os resultados atualizam na hora.</p></div><button id="limpar" type="button">Limpar escolhas</button></div><label class="catalog-filter-field catalog-query" for="q"><span>O que você procura?</span><input id="q" data-filter-label="Busca" type="search" placeholder="Ex.: inteligência artificial, sustentabilidade, nome da revista ou ISSN" aria-label="Pesquisar revistas"></label><div class="catalog-quick-pills" role="group" aria-label="Filtros rápidos do catálogo"><button type="button" class="cat-pill" data-cat-quick="sem">💎 Sem APC / Rota Gratuita</button><button type="button" class="cat-pill" data-cat-quick="capes">🏛️ Acordo CAPES PADICT</button><button type="button" class="cat-pill" data-cat-quick="q1">📊 Percentil ≥ 50 (A1/A2)</button><button type="button" class="cat-pill" data-cat-quick="pt">🇧🇷 Aceita Português</button></div><div class="program-filter"><label><input id="program-only" type="checkbox"> Mostrar somente revistas com percentil CiteScore/JIF ≥ 50 na Scopus/WoS</label><small>Filtra automaticamente as revistas de maior impacto para pós-graduação.</small></div><details class="catalog-advanced-filters"><summary>Filtros avançados (Área, Estrato/Percentil, CAPES, Indexação, SJR, Idioma) ▾</summary><div class="catalog-filter-list"><label class="catalog-filter-field" for="area"><span>Área de pesquisa</span><select id="area" data-filter-label="Área de pesquisa"><option value="">Todas as áreas</option></select></label><label class="catalog-filter-field" for="percentil"><span>Posição ou faixa de percentil</span><select id="percentil" data-filter-label="Faixa de percentil" aria-describedby="percentil-help"><option value="">Qualquer percentil</option><option value="90">Top 10% (Percentil ≥ 90)</option><option value="80">Top 20% (Percentil ≥ 80)</option><option value="50">Percentil a partir de 50 (Critério CAPES)</option><option value="90-100">Faixa 90% a 100% (Altíssimo impacto)</option><option value="75-89">Faixa 75% a 89% (Alto impacto / Q1)</option><option value="50-74">Faixa 50% a 74% (Mediana a alto / Q2)</option><option value="0-49">Abaixo de 50% (Demais revistas)</option></select><small id="percentil-help">Usa o maior percentil informado entre CiteScore e JIF.</small></label><label class="catalog-filter-field" for="acordoCapes"><span>Apoio CAPES (Acordo de publicação)</span><select id="acordoCapes" data-filter-label="Apoio CAPES" aria-describedby="acordoCapes-help"><option value="">Todos os periódicos</option><option value="sim">Com acordo CAPES confirmado</option><option value="nao">Sem acordo CAPES confirmado</option></select><small id="acordoCapes-help">Isenção de taxa APC condicionada às regras vigentes da CAPES.</small></label><label class="catalog-filter-field" for="custo"><span>Forma de publicação / Custo</span><select id="custo" data-filter-label="Forma de publicação" aria-describedby="custo-help"><option value="">Qualquer opção</option><option value="sem">Sem APC ou pela rota de assinatura (gratuito)</option><option value="oa">Com taxa de publicação informada (Acesso Aberto)</option><option value="confirmar">Custos a confirmar</option></select><small id="custo-help">Rota de assinatura permite publicar sem pagar taxa de APC.</small></label><label class="catalog-filter-field" for="indexacao"><span>Indexação internacional</span><select id="indexacao" data-filter-label="Indexação" aria-describedby="indexacao-help"><option value="">Qualquer base</option><option value="scopus">Indexada na Scopus</option><option value="wos">Indexada na Web of Science</option><option value="either">Scopus ou Web of Science</option></select><small id="indexacao-help">Presença comprovada em bases bibliográficas oficiais.</small></label><label class="catalog-filter-field" for="sjr"><span>Quartil da revista (SJR)</span><select id="sjr" data-filter-label="Quartil (SJR)" aria-describedby="sjr-help"><option value="">Qualquer quartil</option><option value="Q1">Q1 (Primeiro quartil)</option><option value="Q2">Q2 (Segundo quartil)</option><option value="Q1/Q2">Q1 ou Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select><small id="sjr-help">Quartil de impacto SCImago Journal Rank.</small></label><label class="catalog-filter-field" for="score"><span>Pontuação CiteScore</span><select id="score" data-filter-label="CiteScore" aria-describedby="score-help"><option value="">Qualquer pontuação</option><option value="5">CiteScore a partir de 5</option><option value="10">CiteScore a partir de 10</option><option value="15">CiteScore a partir de 15</option><option value="20">CiteScore a partir de 20</option></select><small id="score-help">Pontuação absoluta da métrica oficial Scopus.</small></label><label class="catalog-filter-field" for="idioma"><span>Idioma de submissão</span><select id="idioma" data-filter-label="Idioma"><option value="">Todos os idiomas</option><option value="Português">Aceita Português</option><option value="Inglês">Aceita Inglês</option></select><small id="idioma-help">Idiomas aceitos pelo conselho editorial da revista.</small></label><label class="catalog-filter-field" for="criterio"><span>Recorte do catálogo</span><select id="criterio" data-filter-label="Recorte do catálogo" aria-describedby="criterio-help"><option value="">Todo o catálogo</option><option value="selecao" id="selecao-option">Seleção da equipe</option><option value="abaixo">Demais registros</option><option value="confirmar">Em conferência</option></select><small id="criterio-help">Classificação da curadoria do projeto.</small></label></div></details><details class="catalog-data-details"><summary>Sobre os dados e cobertura das métricas</summary><p id="metric-coverage" role="status"></p><p>Confirme escopo, taxas e indicadores com as fontes oficiais e seu orientador. <a href="sobre.html">Entenda os indicadores</a> · <a href="#sinais-alerta">Veja sinais de alerta editorial</a>.</p></details></div><div class="catalog-results-bar"><span id="count" role="status" aria-live="polite"></span><label for="ord">Mostrar primeiro<select id="ord"><option value="nome">Nome A–Z</option><option value="percentil">Maior percentil informado</option><option value="citescore">Maior CiteScore</option><option value="tier">Prioridade da equipe</option></select></label></div><div id="active-filters" class="active-filters" aria-label="Suas escolhas"></div><div id="lista" class="journal-grid"></div><nav class="catalog-pagination" id="catalog-pagination" aria-label="Navegação de páginas do catálogo"><div class="pagination-info"><span class="pagination-summary" id="pagination-summary" role="status" aria-live="polite"></span></div><div class="pagination-controls"><button type="button" class="pagination-btn pagination-nav" id="pagination-prev" aria-label="Página anterior">← Anterior</button><div class="pagination-numbers" id="pagination-numbers"></div><button type="button" class="pagination-btn pagination-nav" id="pagination-next" aria-label="Próxima página">Próxima →</button></div><div class="pagination-size"><label for="per-page-select"><span>Por página:</span><select id="per-page-select" aria-label="Revistas por página"><option value="12">12</option><option value="24" selected>24</option><option value="48">48</option><option value="all">Todas</option></select></label></div></nav></section>
+
+<section class="catalog-section site-stage stage-catalog" id="revistas" aria-labelledby="titulo-revistas"><div class="section-heading catalog-heading"><div><span class="eyebrow">Catálogo Completo</span><h2 id="titulo-revistas">Revistas acadêmicas auditadas</h2></div><p id="catalog-summary" class="catalog-summary" aria-live="polite">Carregando catálogo…</p></div>
+<div class="catalog-filter-panel" aria-labelledby="catalog-filter-title"><div class="catalog-filter-heading"><div><h3 id="catalog-filter-title">Explore toda a base ou refine filtros</h3><p>Busque por tema, título ou ISSN, ou ative um filtro rápido abaixo. Todos os resultados atualizam na hora.</p></div><button id="limpar" type="button">Limpar escolhas</button></div><label class="catalog-filter-field catalog-query" for="q"><span>O que você procura?</span><input id="q" data-filter-label="Busca" type="search" placeholder="Ex.: inteligência artificial, sustentabilidade, nome da revista ou ISSN" aria-label="Pesquisar revistas"></label><div class="catalog-quick-pills" role="group" aria-label="Filtros rápidos do catálogo"><button type="button" class="cat-pill" data-cat-quick="sem">💎 Sem APC / Rota Gratuita</button><button type="button" class="cat-pill" data-cat-quick="capes">🏛️ Acordo CAPES PADICT</button><button type="button" class="cat-pill" data-cat-quick="q1">📊 Percentil ≥ 50 (A1/A2)</button><button type="button" class="cat-pill" data-cat-quick="pt">🇧🇷 Aceita Português</button></div><div class="program-filter"><label><input id="program-only" type="checkbox"> Mostrar somente revistas com percentil CiteScore/JIF ≥ 50 na Scopus/WoS</label><small>Filtra automaticamente as revistas de maior impacto para pós-graduação.</small></div><details class="catalog-advanced-filters"><summary>Filtros avançados (Área, Estrato/Percentil, CAPES, Indexação, SJR, Idioma) ▾</summary><div class="catalog-filter-list"><label class="catalog-filter-field" for="area"><span>Área de pesquisa</span><select id="area" data-filter-label="Área de pesquisa"><option value="">Todas as áreas</option></select></label><label class="catalog-filter-field" for="percentil"><span>Posição ou faixa de percentil</span><select id="percentil" data-filter-label="Faixa de percentil" aria-describedby="percentil-help"><option value="">Qualquer percentil</option><option value="90">Top 10% (Percentil ≥ 90)</option><option value="80">Top 20% (Percentil ≥ 80)</option><option value="50">Percentil a partir de 50 (Critério CAPES)</option><option value="90-100">Faixa 90% a 100% (Altíssimo impacto)</option><option value="75-89">Faixa 75% a 89% (Alto impacto / Q1)</option><option value="50-74">Faixa 50% a 74% (Mediana a alto / Q2)</option><option value="0-49">Abaixo de 50% (Demais revistas)</option></select><small id="percentil-help">Usa o maior percentil informado entre CiteScore e JIF.</small></label><label class="catalog-filter-field" for="acordoCapes"><span>Apoio CAPES (Acordo de publicação)</span><select id="acordoCapes" data-filter-label="Apoio CAPES" aria-describedby="acordoCapes-help"><option value="">Todos os periódicos</option><option value="sim">Com acordo CAPES confirmado</option><option value="nao">Sem acordo CAPES confirmado</option></select><small id="acordoCapes-help">Isenção de taxa APC condicionada às regras vigentes da CAPES.</small></label><label class="catalog-filter-field" for="custo"><span>Forma de publicação / Custo</span><select id="custo" data-filter-label="Forma de publicação" aria-describedby="custo-help"><option value="">Qualquer opção</option><option value="sem">Sem APC ou pela rota de assinatura (gratuito)</option><option value="oa">Com taxa de publicação informada (Acesso Aberto)</option><option value="confirmar">Custos a confirmar</option></select><small id="custo-help">Rota de assinatura permite publicar sem pagar taxa de APC.</small></label><label class="catalog-filter-field" for="indexacao"><span>Indexação internacional</span><select id="indexacao" data-filter-label="Indexação" aria-describedby="indexacao-help"><option value="">Qualquer base</option><option value="scopus">Indexada na Scopus</option><option value="wos">Indexada na Web of Science</option><option value="either">Scopus ou Web of Science</option></select><small id="indexacao-help">Presença comprovada em bases bibliográficas oficiais.</small></label><label class="catalog-filter-field" for="sjr"><span>Quartil da revista (SJR)</span><select id="sjr" data-filter-label="Quartil (SJR)" aria-describedby="sjr-help"><option value="">Qualquer quartil</option><option value="Q1">Q1 (Primeiro quartil)</option><option value="Q2">Q2 (Segundo quartil)</option><option value="Q1/Q2">Q1 ou Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select><small id="sjr-help">Quartil de impacto SCImago Journal Rank.</small></label><label class="catalog-filter-field" for="score"><span>Pontuação CiteScore</span><select id="score" data-filter-label="CiteScore" aria-describedby="score-help"><option value="">Qualquer pontuação</option><option value="5">CiteScore a partir de 5</option><option value="10">CiteScore a partir de 10</option><option value="15">CiteScore a partir de 15</option><option value="20">CiteScore a partir de 20</option></select><small id="score-help">Pontuação absoluta da métrica oficial Scopus.</small></label><label class="catalog-filter-field" for="idioma"><span>Idioma de submissão</span><select id="idioma" data-filter-label="Idioma"><option value="">Todos os idiomas</option><option value="Português">Aceita Português</option><option value="Inglês">Aceita Inglês</option></select><small id="idioma-help">Idiomas aceitos pelo conselho editorial da revista.</small></label><label class="catalog-filter-field" for="criterio"><span>Recorte do catálogo</span><select id="criterio" data-filter-label="Recorte do catálogo" aria-describedby="criterio-help"><option value="">Todo o catálogo</option><option value="selecao" id="selecao-option">Seleção da equipe</option><option value="abaixo">Demais registros</option><option value="confirmar">Em conferência</option></select><small id="criterio-help">Classificação da curadoria do projeto.</small></label></div></details><details class="catalog-data-details"><summary>Sobre os dados e cobertura das métricas</summary><p id="metric-coverage" role="status"></p><p>Confirme escopo, taxas e indicadores com as fontes oficiais e seu orientador. <a href="sobre.html">Entenda os indicadores</a> · <a href="#sinais-alerta">Veja sinais de alerta editorial</a>.</p></details></div><div class="catalog-results-bar"><span id="count" role="status" aria-live="polite"></span><label for="ord">Mostrar primeiro<select id="ord"><option value="nome">Nome A–Z</option><option value="percentil">Maior percentil informado</option><option value="citescore">Maior CiteScore</option><option value="tier">Prioridade da equipe</option></select></label></div><div id="active-filters" class="active-filters" aria-label="Suas escolhas"></div><div id="lista" class="journal-grid"></div><nav class="catalog-pagination" id="catalog-pagination" aria-label="Navegação de páginas do catálogo"><div class="pagination-info"><span class="pagination-summary" id="pagination-summary" role="status" aria-live="polite"></span></div><div class="pagination-controls"><button type="button" class="pagination-btn pagination-nav" id="pagination-prev" aria-label="Página anterior">← Anterior</button><div class="pagination-numbers" id="pagination-numbers"></div><button type="button" class="pagination-btn pagination-nav" id="pagination-next" aria-label="Próxima página">Próxima →</button></div><div class="pagination-size"><label for="per-page-select"><span>Por página:</span><select id="per-page-select" aria-label="Revistas por página"><option value="12">12</option><option value="24" selected>24</option><option value="48">48</option><option value="all">Todas</option></select></label></div></nav></section>
+
 <section class="compare-section site-stage stage-compare" id="comparar" aria-labelledby="titulo-comparar">
   <div class="section-heading">
     <div>
@@ -170,6 +142,7 @@
   </div>
   <div class="scroll" id="cmp-tabela" aria-live="polite"></div>
 </section>
+
 <section id="faq" class="site-stage stage-faq faq-section" aria-labelledby="faq-title">
   <div class="section-heading">
     <div>
@@ -194,17 +167,18 @@
     <details class="faq-item" id="faq-portugues">
       <summary class="faq-question"><span class="faq-q-text">3. Há revistas nacionais e em português com boa avaliação?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
       <div class="faq-answer">
-        <p>Sim. Use a aba <strong>🇧🇷 Nacionais &amp; APC (R$)</strong> na Vitrine ou o filtro rápido <strong>🇧🇷 Aceita Português</strong> no Catálogo para localizar periódicos brasileiros com percentil &gt; 50% e taxas transparentes em reais ou isenção total.</p>
+        <p>Sim. Selecione a pílula <strong>Aceita Português</strong> no buscador acima ou no Catálogo para localizar periódicos brasileiros com percentil &gt; 50% e taxas transparentes ou isenção total.</p>
       </div>
     </details>
     <details class="faq-item" id="faq-combina">
       <summary class="faq-question"><span class="faq-q-text">4. Como saber se meu artigo combina com a revista escolhida?</span><span class="faq-icon" aria-hidden="true">+</span></summary>
       <div class="faq-answer">
-        <p>Compare o percentil CiteScore™/JIF™, o escopo editorial na <strong>Ficha completa</strong> e os prazos estimados lado a lado na seção <strong>Comparar</strong>, validando sempre a escolha final no site oficial da revista e com seu orientador.</p>
+        <p>Compare o percentil CiteScore™/JIF™, o escopo editorial na <strong>Ficha completa</strong> e os prazos estimados lado a lado na seção <strong>Comparar</strong>, validando sempre a escolha final no site oficial da revista.</p>
       </div>
     </details>
   </div>
 </section>
+
 <section id="sugerir" class="suggest-section site-stage stage-suggest contact-panel" aria-labelledby="sugerir-titulo">
   <div class="suggest-header">
     <div>
@@ -234,17 +208,26 @@
   </form>
 </section>
 </main>
+
 <footer class="site-footer compact-footer">
   <div class="footer-inner" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px">
-    <span><strong>RigorAtlas</strong> · Acesso Aberto Diamante &amp; BI Científico</span>
+    <span><strong>RigorAtlas</strong> · Recomendador de Periódicos &amp; BI · Equipe: Michael Oliveira e Neiber Garcia · Orientação: Prof. Dr. Guilherme Benko Siqueira</span>
     <nav style="display:flex;flex-wrap:wrap;gap:16px;font-size:.86rem">
       <a href="apresentacao.html">Painel BI</a>
+      <a href="checklist.html">Checklist</a>
       <a href="sobre.html">Sobre &amp; Regras CAPES</a>
       <a href="privacidade.html">Segurança &amp; LGPD</a>
       <a href="mailto:mdqmichael@gmail.com">Contato</a>
     </nav>
   </div>
 </footer>
+
+<aside class="legal-compliance-footer" aria-label="Documentação Jurídica Fixa">
+  <div class="legal-compliance-inner">
+    <strong>DOCUMENTAÇÃO JURÍDICA FIXA:</strong> Projeto independente, sem fins lucrativos e <strong>sem vínculo institucional</strong>. Indicadores referenciais atribuídos a Scopus® (Elsevier B.V.) e Web of Science™ (Clarivate™). Conformidade com a <strong>LGPD</strong> (Lei nº 13.709/2018): sem coleta de dados pessoais ou cookies de rastreamento. <a href="privacidade.html">Ler política completa</a>.
+  </div>
+</aside>
+
 <div id="floating-compare-bar" class="floating-compare-bar" hidden>
   <span><strong id="floating-compare-count">0</strong> revista(s) para comparar</span>
   <div style="display:flex;gap:8px">
@@ -252,23 +235,24 @@
     <button type="button" id="floating-compare-clear" class="shortlist-close">Limpar</button>
   </div>
 </div>
+
 <nav class="desktop-side-nav" aria-label="Menu lateral flutuante para desktop">
-  <a href="#auditoria-pre-submissao" class="side-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2zm7 13l1.2 2.8L23 19l-2.8 1.2L19 23l-1.2-2.8L15 19l2.8-1.2L19 15z"/></svg><span>Auditoria</span></a>
-  <a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Início</span></a>
-  <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
+  <a href="#auditoria-pre-submissao" class="side-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg><span>Onde Publicar</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
   <a href="#comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg><span>Comparar</span></a>
   <a href="apresentacao.html" class="side-nav-live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg><span>Painel BI</span></a>
-  <a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm1.5-6.2c-.6.6-1 1-1 1.7h-2v-.5c0-1 .5-1.7 1.2-2.3.7-.6 1-.9 1-1.5 0-.8-.7-1.4-1.6-1.4-.9 0-1.6.6-1.7 1.5h-2c.1-1.9 1.6-3.3 3.7-3.3 2 0 3.6 1.3 3.6 3.1 0 1.2-.6 2-1.2 2.7z"/></svg><span>FAQ</span></a>
+  <a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg><span>FAQ</span></a>
   <a href="#sugerir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 2l8 6 8-6"/></svg><span>Contato</span></a>
+  <a href="https://wa.me/5548996390391" target="_blank" rel="noopener noreferrer" class="side-nav-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l5-1.5A10 10 0 1 0 12 2z"/></svg><span>WhatsApp</span></a>
 </nav>
+
 <nav class="mobile-floating-nav" aria-label="Menu fixo inferior para dispositivos móveis">
-  <a href="#auditoria-pre-submissao" class="mobile-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg><span>Auditoria</span></a>
-  <a href="#vitrine-diamante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"/></svg><span>Vitrine</span></a>
+  <a href="#auditoria-pre-submissao" class="mobile-nav-audit on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4L12 2z"/></svg><span>Buscar</span></a>
   <a href="#revistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-1.5H4.5A2.5 2.5 0 0 1 2 16v-10.5zm20 0A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-1.5h5.5A2.5 2.5 0 0 0 22 16v-10.5z"/></svg><span>Catálogo</span></a>
   <a href="apresentacao.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-5m4 5V8m4 8v-3m4 3V5"/></svg><span>Painel BI</span></a>
   <a href="#sugerir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm0 2l8 6 8-6"/></svg><span>Contato</span></a>
 </nav>
+
 <aside id="home-shortlist-drawer" class="home-shortlist-drawer" aria-label="Gaveta de curadoria pessoal" aria-hidden="true">
   <div class="shortlist-head">
     <div>
@@ -279,15 +263,17 @@
   </div>
   <div id="home-shortlist-items" class="shortlist-items"></div>
   <div class="shortlist-foot">
-    <button type="button" id="home-shortlist-export" class="banner-primary" style="width:100%">⬇ Exportar Shortlist (CSV)</button>
     <a href="apresentacao.html" class="banner-accent-live" style="width:100%;justify-content:center;margin-top:8px">Abrir no Painel BI ↗</a>
   </div>
 </aside>
-<script type="module" src="assets/js/app.js?v=20261207i"></script>
+
+<script type="module" src="assets/js/app.js?v=20261211wos3"></script>
 <script type="module" src="assets/js/accessibility.js?v=20261207f"></script>
 <script type="module" src="assets/js/contact.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/visitor-tracker.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/tech-status.js?v=20261124indep3"></script>
 <script type="module" src="assets/js/openalex-chat.js?v=20261124v6"></script>
 <script type="module" src="assets/js/home-growth.js?v=20261207i"></script>
-<script type="module" src="assets/js/pre-submission-audit.js?v=20261207s"></script></body></html>
+<script type="module" src="assets/js/pre-submission-audit.js?v=20261211wos3"></script>
+</body>
+</html>

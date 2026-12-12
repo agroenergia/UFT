@@ -1,17 +1,17 @@
-/* RigorAtlas — Apresentação Interativa (Alternativa 2: Vidro Translúcido sobre Plantação) */
+/* RigorAtlas — Painel Executivo BI (Estética Web of Science / Clarivate: Branco Puro, Tipografia Preta, Multidisciplinar) */
 :root{
-  --pres-ink:#0f241c;
-  --pres-muted:#425b50;
-  --pres-green:#14533c;
-  --pres-emerald:#15803d;
-  --pres-teal:#0e7490;
+  --pres-ink:#0a0a0a;
+  --pres-muted:#374151;
+  --pres-green:#5e33bf;
+  --pres-emerald:#111827;
+  --pres-teal:#0369a1;
   --pres-amber:#b45309;
-  --pres-glass:rgba(255,255,255,.88);
-  --pres-glass-strong:rgba(255,255,255,.94);
-  --pres-glass-border:rgba(255,255,255,.72);
-  --pres-line:rgba(20,83,60,.14);
-  --pres-rail:rgba(13,44,31,.88);
-  --pres-shadow:0 14px 36px rgba(10,36,24,.15);
+  --pres-glass:#ffffff;
+  --pres-glass-strong:#ffffff;
+  --pres-glass-border:#d1d5db;
+  --pres-line:#d1d5db;
+  --pres-rail:#111827;
+  --pres-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
 }
 
 *{box-sizing:border-box}
@@ -21,18 +21,11 @@ body.pres-body{
   min-height:100vh;
   font-family:"Inter",system-ui,-apple-system,sans-serif;
   color:var(--pres-ink);
-  background:#173d2b url("../img/bg-bioenergia-campo.jpg") center center / cover fixed no-repeat;
+  background:#ffffff;
   -webkit-font-smoothing:antialiased;
 }
 body.pres-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  background:linear-gradient(180deg,rgba(12,38,26,.42) 0%,rgba(18,52,36,.22) 45%,rgba(12,36,25,.38) 100%);
-  backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(2px);
-  pointer-events:none;
-  z-index:0;
+  display:none;
 }
 
 .pres-shell{
@@ -877,3 +870,127 @@ html,body.pres-body{overflow-x:hidden;max-width:100%}
 .drawer-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .drawer-chip { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 600; color: #0f172a; cursor: pointer; }
 .drawer-chip:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+
+/* === Estética Multidisciplinar Web of Science / Clarivate (BI Branco Puro & Preto Nítido) === */
+body.pres-body {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+.pres-rail {
+  background: #111827 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-right: 1px solid #1f2937 !important;
+}
+.pres-rail-btn.is-active,
+.pres-rail-btn:hover {
+  background: #5e33bf !important;
+  color: #ffffff !important;
+}
+.pres-topbar,
+.pres-hero,
+.pres-card,
+.pres-panel,
+.kpi-card,
+.bi-card,
+.pres-chart-card,
+.pres-section > div {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.pres-topbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #d1d5db !important;
+  border-top: 3px solid #5e33bf !important;
+  color: #0a0a0a !important;
+}
+.pres-hero,
+.pres-card,
+.pres-panel,
+.kpi-card,
+.bi-card,
+.pres-chart-card {
+  background: #ffffff !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+.pres-body h1,
+.pres-body h2,
+.pres-body h3,
+.pres-body h4,
+.pres-kpi-val,
+.kpi-val {
+  color: #0a0a0a !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em;
+}
+.pres-body p,
+.pres-body li,
+.pres-body td,
+.pres-body th,
+.pres-body label {
+  color: #1f2937 !important;
+}
+.pres-body th {
+  background: #f8f9fa !important;
+  color: #0a0a0a !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #d1d5db !important;
+}
+.pres-eyebrow,
+.pres-badge-live {
+  color: #5e33bf !important;
+  font-weight: 700 !important;
+}
+.pres-tab-btn.active,
+.pres-btn-primary {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #111827 !important;
+}
+.pres-tab-btn.active:hover,
+.pres-btn-primary:hover {
+  background: #5e33bf !important;
+  border-color: #5e33bf !important;
+}
+.pres-action-btn {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 1px solid #111827 !important;
+  border-radius: 4px !important;
+}
+.pres-action-btn:hover {
+  background: #5e33bf !important;
+  border-color: #5e33bf !important;
+}
+.pres-action-btn.ghost {
+  background: #ffffff !important;
+  color: #111827 !important;
+  border: 1px solid #d1d5db !important;
+}
+.pres-action-btn.ghost:hover {
+  background: #f3f4f6 !important;
+  border-color: #5e33bf !important;
+  color: #5e33bf !important;
+}
+.pres-live-badge,
+.pres-sync-status,
+.pres-topbar-meta,
+.pres-topbar small,
+#live-sync-status {
+  color: #1f2937 !important;
+}
+.pres-live-badge {
+  background: #f5f3ff !important;
+  border: 1px solid #c4b5fd !important;
+  color: #4c1d95 !important;
+}
+.bi-table-wrap table,
+.pres-table-wrap table {
+  font-size: 0.84rem;
+}
+.bi-table-wrap th,
+.bi-table-wrap td {
+  padding: 8px 10px;
+}

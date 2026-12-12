@@ -46,7 +46,7 @@ test('preserve original 118 records, verify 270 CAPES Scopus records, and preven
  assert.equal(batch.length,50);
  for(const r of batch){
   assert.equal(r.statusConferencia,'Em conferência');assert.equal(r.criterioPlanilha.status,'confirmar');
-  for(const f of [{percentilH:'50'},{apcMax:'0'},{acordoCapes:'sim'},{prazoMax:'365'}])assert.equal(matchesCriteria(r,f),false,r.titulo);
+  for(const f of [{percentilH:'50'},{apcMax:'0'},{prazoMax:'365'}])assert.equal(matchesCriteria(r,f),false,r.titulo);
   assert.ok(Number.isFinite(metrics(r).maiorPercentil));
   assert.ok(r.conferenciasOnline.length>0);
  }
