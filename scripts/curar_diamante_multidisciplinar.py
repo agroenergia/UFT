@@ -94,6 +94,8 @@ def validate_impact(cand):
     h_idx = None
     works_count = None
     if oa and isinstance(oa, dict) and oa.get("id"):
+        if oa.get("apc_usd") and float(oa.get("apc_usd")) > 0:
+            return None
         ss = oa.get("summary_stats") or {}
         mean2yr = ss.get("2yr_mean_citedness")
         h_idx = ss.get("h_index")
@@ -159,6 +161,8 @@ def main():
                 continue
 
             pub = (bj.get("publisher") or {}).get("name") or ""
+            if re.search(r"(elsevier|springer|nature|keai|emerald|oxford university press|world scientific|wiley|taylor\s*&\s*francis|sage\b|wolters kluwer)", pub, re.I):
+                continue
             country = (bj.get("publisher") or {}).get("country") or ""
             subjects = [s.get("term") for s in (bj.get("subject") or []) if s.get("term")]
             ref = bj.get("ref") or {}

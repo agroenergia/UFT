@@ -78174,7 +78174,7 @@
       "area": "Agricultura digital e sensores",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Elsevier) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Candidata auditada pelo DOAJ descoberta na rotina semanal automática (Agricultura digital e sensores); validar aderência ao seu programa de pós-graduação e métricas Scopus/WoS.",
       "url": "https://www.sciencedirect.com/journal/agricultural-environment-and-sustainability",
       "urlInstrucoes": "https://www.sciencedirect.com/journal/agricultural-environment-and-sustainability/publish/guide-for-authors",
@@ -78184,14 +78184,14 @@
       "editora": "Elsevier",
       "origem": "Ampliação semanal automática (OpenAlex/DOAJ)",
       "origemCadastro": "Ampliação semanal automática (OpenAlex/DOAJ)",
-      "statusConferencia": "Em conferência",
+      "statusConferencia": "Quarentena Comercial",
       "observacoes": "Indexada no DOAJ (Single anonymous peer review) em 2026-11-18. Conferir CiteScore Scopus e JIF WoS oficiais.",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Candidata automática DOAJ/OpenAlex aguardando auditoria Scopus/WoS"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Em conferência",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "escopo": "Periódico auditado pelo DOAJ (Agricultura digital e sensores).",
       "issn": "3117-4094",
       "atualizadoEm": "2026-12-07",
@@ -78212,9 +78212,10 @@
         "criterioInstituicaoParticipante": "Exige autor correspondente vinculado a instituição participante, ORCID validado em meusdados.capes.gov.br e e-mail institucional."
       },
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
-      "apcBRL": 0,
-      "apc_confirmado": true,
-      "doajAuditadoEm": "2026-12-07"
+      "apcBRL": null,
+      "apc_confirmado": false,
+      "doajAuditadoEm": "2026-12-07",
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-2835-5075",
@@ -79805,7 +79806,7 @@
       "area": "Energy industries. Energy policy. Fuel trade, Renewable energy sources",
       "sjr": "Q1",
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Custos a confirmar (Quarentena: OpenAlex apc_usd > 0 / possível isenção temporária)",
       "alinhamento": "Tier COMPLEMENTAR — renewable energy, energy storage, energy conversion, energy harvesting, energy policy",
       "url": "https://www.sciencedirect.com/journal/next-energy",
       "tier": "ALTO",
@@ -79816,11 +79817,11 @@
       "pais": "GB",
       "observacoes": "Confirmado APC Zero e ausência de taxa de submissão na API oficial do DOAJ",
       "criterioPlanilha": {
-        "status": "selecao",
-        "criterio": "Diamante (> 50%) verificado via DOAJ + Crossref"
+        "status": "confirmar",
+        "criterio": "Removido de Diamante pela auditoria 4 camadas (OpenAlex apc_usd > 0)"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Energy industries. Energy policy. Fuel trade, Renewable energy sources",
       "issn": "2949-821X",
@@ -79828,11 +79829,13 @@
       "atualizadoEm": "2026-12-07",
       "doajAuditadoEm": "2026-12-07",
       "maiorPercentil": 82,
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": true,
-      "indexacaoWos": null
+      "indexacaoWos": null,
+      "quarentenaComercial": true,
+      "statusConferencia": "Quarentena Comercial"
     },
     {
       "id": "doaj-diamante-1848-9672",
@@ -80015,7 +80018,7 @@
       "area": "Computação & IA",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (SpringerOpen) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Electrical engineering. Electronics. Nuclear engineering; Information technology",
       "url": "https://jesit.springeropen.com/",
       "tier": "MÉDIO",
@@ -80030,10 +80033,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Electrical engineering. Electronics. Nuclear engineering; Information technology",
       "issn": "2314-7172",
@@ -80042,12 +80045,12 @@
       "fonteAPC": "https://doaj.org/toc/2314-7172",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80062,7 +80065,8 @@
           "openAlexHIndex": 58,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2097-406X",
@@ -80180,7 +80184,7 @@
       "area": "Computação & IA",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Springer) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Electronic computers. Computer science; Urban groups. The city. Urban sociology",
       "url": "https://link.springer.com/journal/44212",
       "tier": "MÉDIO",
@@ -80195,10 +80199,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Electronic computers. Computer science; Urban groups. The city. Urban sociology",
       "issn": "2731-6963",
@@ -80207,12 +80211,12 @@
       "fonteAPC": "https://doaj.org/toc/2731-6963",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80227,7 +80231,8 @@
           "openAlexHIndex": 22,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-3050-5852",
@@ -80235,7 +80240,7 @@
       "area": "Computação & IA",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Custos a confirmar (Quarentena: OpenAlex apc_usd > 0 / possível isenção temporária)",
       "alinhamento": "Multidisciplinar — Physics; Information technology",
       "url": "https://www.sciencedirect.com/journal/ai-thermal-fluids",
       "tier": "MÉDIO",
@@ -80250,10 +80255,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Removido de Diamante pela auditoria 4 camadas (OpenAlex apc_usd > 0)"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Physics; Information technology",
       "issn": "3050-5852",
@@ -80262,12 +80267,12 @@
       "fonteAPC": "https://doaj.org/toc/3050-5852",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80282,7 +80287,8 @@
           "openAlexHIndex": 8,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-1860-5974",
@@ -80455,7 +80461,7 @@
       "area": "Engenharias",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (KeAi Communications Co., Ltd.) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Polymers and polymer manufacture; Engineering (General). Civil engineering (General)",
       "url": "https://www.keaipublishing.com/en/journals/advanced-industrial-and-engineering-polymer-research/",
       "tier": "MÉDIO",
@@ -80470,10 +80476,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Polymers and polymer manufacture; Engineering (General). Civil engineering (General)",
       "issn": "2542-5048",
@@ -80482,12 +80488,12 @@
       "fonteAPC": "https://doaj.org/toc/2542-5048",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80502,7 +80508,8 @@
           "openAlexHIndex": 59,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2536-9512",
@@ -80510,7 +80517,7 @@
       "area": "Engenharias",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (SpringerOpen) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Engineering (General). Civil engineering (General)",
       "url": "https://jeas.springeropen.com/",
       "tier": "MÉDIO",
@@ -80525,10 +80532,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Engineering (General). Civil engineering (General)",
       "issn": "2536-9512",
@@ -80537,12 +80544,12 @@
       "fonteAPC": "https://doaj.org/toc/2536-9512",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80557,7 +80564,8 @@
           "openAlexHIndex": 45,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-1869-0238",
@@ -80577,7 +80585,7 @@
       "editora": "Brazilian Computing Society (SBC)",
       "origem": "BR",
       "pais": "BR",
-      "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review).",
+      "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review). Nota de auditoria: OpenAlex retém apc_usd legado da antiga fase Springer; SBC opera sem APC.",
       "criterioPlanilha": {
         "status": "confirmar",
         "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
@@ -80895,7 +80903,7 @@
       "area": "Saúde & Medicina",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (SpringerOpen) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Neoplasms. Tumors. Oncology. Including cancer and carcinogens",
       "url": "https://jenci.springeropen.com",
       "tier": "MÉDIO",
@@ -80910,10 +80918,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Neoplasms. Tumors. Oncology. Including cancer and carcinogens",
       "issn": "2589-0409",
@@ -80922,12 +80930,12 @@
       "fonteAPC": "https://doaj.org/toc/2589-0409",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -80942,7 +80950,8 @@
           "openAlexHIndex": 39,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2160-9381",
@@ -81005,7 +81014,7 @@
       "area": "Saúde & Medicina",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Wolters Kluwer Medknow Publications) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Medical physics. Medical radiology. Nuclear medicine",
       "url": "https://journals.lww.com/JOMP/pages/default.aspx",
       "tier": "MÉDIO",
@@ -81020,10 +81029,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Medical physics. Medical radiology. Nuclear medicine",
       "issn": "1998-3913",
@@ -81032,12 +81041,12 @@
       "fonteAPC": "https://doaj.org/toc/1998-3913",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81052,7 +81061,8 @@
           "openAlexHIndex": 42,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2236-1960",
@@ -81225,7 +81235,7 @@
       "area": "Saúde & Medicina",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Wolters Kluwer Medknow Publications) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Neoplasms. Tumors. Oncology. Including cancer and carcinogens",
       "url": "https://journals.lww.com/crst/Pages/default.aspx",
       "tier": "MÉDIO",
@@ -81240,10 +81250,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Neoplasms. Tumors. Oncology. Including cancer and carcinogens",
       "issn": "2590-3225",
@@ -81252,12 +81262,12 @@
       "fonteAPC": "https://doaj.org/toc/2590-3225",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81272,7 +81282,8 @@
           "openAlexHIndex": 30,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2629-9968",
@@ -81335,7 +81346,7 @@
       "area": "Química, Física & Matemática",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (SpringerOpen) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Atomic physics. Constitution and properties of matter",
       "url": "https://www.springer.com/physics/theoretical%2C+mathematical+%26+computational+physics/journal/41114",
       "tier": "MÉDIO",
@@ -81350,10 +81361,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Atomic physics. Constitution and properties of matter",
       "issn": "1433-8351",
@@ -81362,12 +81373,12 @@
       "fonteAPC": "https://doaj.org/toc/1433-8351",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81382,7 +81393,8 @@
           "openAlexHIndex": 126,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-1995-8226",
@@ -81390,7 +81402,7 @@
       "area": "Química, Física & Matemática",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (KeAi Communications Co., Ltd.) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Science; Petrology",
       "url": "https://www.keaipublishing.com/en/journals/petroleum-science/",
       "tier": "MÉDIO",
@@ -81405,10 +81417,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Science; Petrology",
       "issn": "1995-8226",
@@ -81417,12 +81429,12 @@
       "fonteAPC": "https://doaj.org/toc/1995-8226",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81437,7 +81449,8 @@
           "openAlexHIndex": 86,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2363-8761",
@@ -81500,7 +81513,7 @@
       "area": "Química, Física & Matemática",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (World Scientific Publishing) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Electricity",
       "url": "http://www.worldscientific.com/worldscinet/jad",
       "tier": "MÉDIO",
@@ -81515,10 +81528,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Unspecified peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Electricity",
       "issn": "2010-1368",
@@ -81527,12 +81540,12 @@
       "fonteAPC": "https://doaj.org/toc/2010-1368",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81547,7 +81560,8 @@
           "openAlexHIndex": 45,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2451-2699",
@@ -81775,7 +81789,7 @@
       "area": "Agrárias, Energia & Ambiente",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Springer Nature) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Plant culture; Botany",
       "url": "https://link.springer.com/journal/44372",
       "tier": "MÉDIO",
@@ -81790,10 +81804,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Single anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Plant culture; Botany",
       "issn": "3005-1207",
@@ -81802,12 +81816,12 @@
       "fonteAPC": "https://doaj.org/toc/3005-1207",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -81822,7 +81836,8 @@
           "openAlexHIndex": 24,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-2063-0476",
@@ -82270,7 +82285,7 @@
       "area": "Sociais Aplicadas & Humanas",
       "sjr": null,
       "idioma": "Inglês",
-      "custo": "Sem APC (Acesso Aberto Diamante — gratuito para autores e leitores, verificado no DOAJ)",
+      "custo": "Quarentena Comercial (Emerald Publishing) — confirmar ausência de APC temporário no site oficial",
       "alinhamento": "Multidisciplinar — Social sciences (General)",
       "url": "https://www.emeraldgrouppublishing.com/journal/trc",
       "tier": "MÉDIO",
@@ -82285,10 +82300,10 @@
       "observacoes": "Confirmado APC Zero, sem taxa de submissão ou taxas extras via DOAJ (Double anonymous peer review).",
       "criterioPlanilha": {
         "status": "confirmar",
-        "criterio": "Diamante multidisciplinar auditado via DOAJ + Crossref/OpenAlex (CiteScore/JIF pendente)"
+        "criterio": "Quarentena obrigatória para editora comercial/híbrida"
       },
       "enquadramento": "Acesso Aberto Diamante (APC Zero · DOAJ Verificado)",
-      "modeloCusto": "diamante",
+      "modeloCusto": "a_confirmar",
       "modeloPublicacao": "Acesso Aberto Diamante (DOAJ)",
       "escopo": "Social sciences (General)",
       "issn": "2633-1233",
@@ -82297,12 +82312,12 @@
       "fonteAPC": "https://doaj.org/toc/2633-1233",
       "atualizadoEm": "2026-12-11",
       "doajAuditadoEm": "2026-12-11",
-      "apcBRL": 0,
-      "apc_confirmado": true,
+      "apcBRL": null,
+      "apc_confirmado": false,
       "acordoCapes": null,
       "indexacaoScopus": null,
       "indexacaoWos": null,
-      "statusConferencia": "Auditado DOAJ/OpenAlex",
+      "statusConferencia": "Quarentena Comercial",
       "evidenciasMetricas": {
         "apc": {
           "fonte": "DOAJ API",
@@ -82317,7 +82332,8 @@
           "openAlexHIndex": 20,
           "consultadoEm": "2026-12-11"
         }
-      }
+      },
+      "quarentenaComercial": true
     },
     {
       "id": "doaj-diamante-1390-8626",

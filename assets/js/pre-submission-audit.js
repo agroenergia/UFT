@@ -157,7 +157,7 @@ export function extractKeywords(text) {
 }
 
 function isDiamante(r) {
-  return r.apcBRL === 0 && r.apc_confirmado === true;
+  return !r.quarentenaComercial && r.apcBRL === 0 && r.apc_confirmado === true;
 }
 
 function getPercentil(r) {
