@@ -1,7 +1,21 @@
 {
-  "ultimaAtualizacaoSemanal": "2026-12-07",
+  "ultimaAtualizacaoSemanal": "2026-12-15",
   "ultimaAuditoriaTrimestralCapes": "2026-11-18",
   "historico": [
+    {
+      "tipo": "semanal_openalex",
+      "data": "2026-12-15",
+      "fonte": "OpenAlex REST API",
+      "enriquecidas": 19,
+      "novasAdicionadas": 5,
+      "exemplosAdicionados": [
+        "Caraka Tani Journal of Sustainable Agriculture",
+        "Water and Environment Journal",
+        "Agricultural Environment and Sustainability",
+        "Frontiers in Environmental Science",
+        "Horticulturae"
+      ]
+    },
     {
       "tipo": "semanal_openalex",
       "data": "2026-12-07",
@@ -85,9 +99,9 @@
   ],
   "proximaAuditoriaTrimestralCapes": "2027-02-16",
   "totaisAtuais": {
-    "totalRevistas": 428,
-    "comScopus": 397,
-    "comWos": 357,
+    "totalRevistas": 488,
+    "comScopus": 404,
+    "comWos": 353,
     "comAcordoCapes": 334
   },
   "fonteSemanal": "OpenAlex REST API"
